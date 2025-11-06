@@ -1,0 +1,20 @@
+FROM node:20
+
+# Рабочая директория внутри контейнера
+WORKDIR /app
+
+# Копируем только package.json и package-lock.json
+COPY package*.json ./
+
+# Устанавливаем зависимости
+RUN npm install
+
+# Пробрасываем порт, который использует Vite
+EXPOSE 5173
+
+# Запуск режима разработки
+CMD ["npm", "run", "dev", "--", "--host"]
+
+
+
+
