@@ -1,0 +1,56 @@
+.time_column {
+    height: 100%;
+    width: fit-content;
+}
+
+.timezone {
+    height: 48px;
+    color: #aeb2b7;
+    font-size: .8rem;
+    padding-right: 8px;
+    text-align: right;
+    /* margin-top: 3.4rem; */
+    margin-top: 72px;
+    position: relative;
+}
+
+.timezone span {
+    display: block;
+    position: relative;
+    text-wrap-mode: nowrap;
+    top: -28px;
+    right: -10px;
+}
+
+.time_labels_wrapper {
+    display: flex;
+}
+
+.time_label {
+    color: #aeb2b7;
+    font-size: .9rem;
+    position: relative;
+    height: var(--time-slot_height);
+    min-width: 35px;
+    padding-right: 8px;
+    text-align: right;
+}
+
+.time_label span {
+    display: block;
+    position: relative;
+    top: -12px;
+}
+
+.separator {
+    position: relative
+}
+
+.separator::after {
+    content: "";
+    height: 96%;
+    border-right: solid 1px #dde3ea;
+    position: absolute;
+    bottom: 0;
+    right: -8px;
+}

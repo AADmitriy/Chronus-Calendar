@@ -1,0 +1,14 @@
+.week_calendar {
+    width: 100%;
+    display:flex;
+}
+
+
+.week_calendar > *::after {
+    content: "";
+    height: 96%;
+    border-right: solid 1px #dde3ea;
+    position: absolute;
+    bottom: 0;
+    right:0;
+}
