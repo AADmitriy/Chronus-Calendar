@@ -18,7 +18,11 @@
     "mysql2": "^3.14.1",
     "nodemailer": "^7.0.6"
   },
+  "devDependencies": {
+    "nodemon": "^3.0.0"
+  },
   "scripts": {
-    "start": "node main.js"
+    "start": "node main.js",
+    "dev": "nodemon --watch . --legacy-watch main.js"
   }
 }

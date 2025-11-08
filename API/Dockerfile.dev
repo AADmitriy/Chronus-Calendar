@@ -28,12 +28,16 @@ WORKDIR /app
 # 3. Копируем только package.json и package-lock.json
 COPY package*.json ./
 
-# 4. Устанавливаем зависимости
-RUN npm install
+# 4. Устанавливаем зависимости + nodemon глобально
+RUN npm install -g nodemon && npm install
 
-# 5. Пробрасываем порт, который использует Vite
-EXPOSE 5173
+# 5. Копируем entrypoint скрипт
+COPY docker-entrypoint.sh /app/docker-entrypoint.sh
+RUN chmod +x /app/docker-entrypoint.sh
 
-# 6. Запускаем dev-сервер Vite с параметрами для работы внутри контейнера
-CMD ["npm", "run", "dev", "--", "--host", "--force"]
+# 6. Пробрасываем порт (для документации, реально нужен только run)
+EXPOSE 3001
+
+# 7. Используем entrypoint скрипт, который установит зависимости если нужно
+CMD ["/app/docker-entrypoint.sh"]
 
