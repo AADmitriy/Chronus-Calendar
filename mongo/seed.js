@@ -9,7 +9,11 @@ async function addUser() {
         const db = client.db(config.dbName);
         const users = db.collection('users');
 
-        await users.insertOne({ name: 'John', email: 'john@example.com' });
+        await users.insertOne({ 
+            login: 'john_doe', 
+            email: 'john@example.com', 
+            password: 'hashed_password_here' 
+        });
         console.log('One user added to "users"');
     } finally {
         await client.close();
