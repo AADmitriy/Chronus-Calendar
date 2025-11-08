@@ -1,15 +1,20 @@
 .footer {
-    height: 40px;
+    height: auto;
+    min-height: 50px;
     width: 100%;
-    background: linear-gradient(145deg, #3b3b3b, #222);
-    color: #fff;
+    background: linear-gradient(145deg, #2d4a6f, #243447);
+    color: #e8f0f7;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 0.9rem;
+    font-size: clamp(0.85rem, 2vw, 0.95rem);
+    padding: 1.25rem;
+    border-top: 2px solid #3d5a7f;
+    box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.3);
 }
 
 .footer-content {
-    max-width: 80%;
+    max-width: 90%;
     margin: 0 auto;
+    text-align: center;
 }
