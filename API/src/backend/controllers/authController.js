@@ -126,6 +126,8 @@ export class AuthController {
         } catch (error) {
             return res.status(400).json(err_resp(error.message));
         }
+        // Normalize _id to id for frontend compatibility
+        newUser.id = newUser._id;
         const payload = {
             _id: newUser["_id"],
         };
@@ -158,6 +160,8 @@ export class AuthController {
         } else {
             delete user["password"];
         }
+        // Normalize _id to id for frontend compatibility
+        user.id = user._id;
         const payload = {
             _id: user["_id"],
         };
@@ -173,32 +177,30 @@ export class AuthController {
     };
 
 
-    // static async refresh(req, res) {
-    //     const result = await TokenController.updateTokens(req.cookies);
-    //     if (result.success) {
-    //         res.cookie("refresh_token", result.tokens.refresh, {
-    //             httpOnly: true,
-    //             secure: false,
-    //             sameSite: "strict",
-    //             path: "/api/auth/refresh",
-    //             maxAge: 2 * 60 * 60 * 1000
-    //         });
-    //         return res.status(200).json({success: true, token: result.tokens.access});
-    //     }
-    //     return res.status(401).json(result);
-    //
-    // }
-    //
-    //
-    // static async logout(req, res) {
-    //     res.clearCookie("refresh_token", {
-    //         httpOnly: true,
-    //         path: "/api/auth/refresh",
-    //         sameSite: "strict"
-    //     });
-    //
-    //     return res.status(200).json({success: true, message: "Logged out"});
-    // }
+    static async refresh(req, res) {
+        const result = await TokenController.updateTokens(req.cookies);
+        if (result.success) {
+            res.cookie("refresh_token", result.tokens.refresh, {
+                httpOnly: true,
+                secure: false,
+                sameSite: "strict",
+                path: "/api/auth/refresh",
+                maxAge: 2 * 60 * 60 * 1000
+            });
+            return res.status(200).json({success: true, token: result.tokens.access});
+        }
+        return res.status(401).json(result);
+    }
+
+    static async logout(req, res) {
+        res.clearCookie("refresh_token", {
+            httpOnly: true,
+            path: "/api/auth/refresh",
+            sameSite: "strict"
+        });
+
+        return res.status(200).json({success: true, message: "Logged out"});
+    }
     //
     //
     // static async password_reset(req, res) {
