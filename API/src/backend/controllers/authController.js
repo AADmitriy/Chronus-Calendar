@@ -4,11 +4,11 @@ import {User} from "../models/userModel.js";
 // import {Post} from "../models/postModel.js";
 import {EmailModel} from "../models/emailModel.js";
 import {TokenController} from "./tokenController.js";
+import {Calendar} from "../models/calendarModel.js";
 
 
 const SECRET_KEY = Buffer.from("supersecretkey123456789012345665", "utf-8");
 export const saltRounds = 5;
-
 
 
 function encrypt(payload) {
@@ -120,10 +120,23 @@ export class AuthController {
             }
         }
         newUser.password = await bcrypt.hash(newUser.password, saltRounds);
+        let main_calendar = null;
         try {
             await newUser.create();
             delete newUser.password;
+            main_calendar = new Calendar(
+                {name: "Main",
+                owner_id: newUser._id,
+                events:[]}
+            );
+            await main_calendar.create();
+            newUser.main_calendar = main_calendar._id;
+            await newUser.update(newUser._id);
         } catch (error) {
+            console.error(error);
+            // сделать после создания deleteById
+            // if (newUser?._id) await User.deleteById(newUser._id);
+            // if (main_calendar?._id) await Calendar.deleteById(main_calendar._id);
             return res.status(400).json(err_resp(error.message));
         }
         const payload = {
@@ -150,11 +163,11 @@ export class AuthController {
             return res.status(400).json(err_resp(error.message));
         }
         if (!user) {
-            return res.status(401).json(err_resp('Invalid login or password'))
+            return res.status(401).json(err_resp('Invalid login or password'));
         }
-        const verification = await bcrypt.compare(req.body.password, user["password"])
+        const verification = await bcrypt.compare(req.body.password, user["password"]);
         if (!verification) {
-            return res.status(401).json(err_resp('Invalid login or password'))
+            return res.status(401).json(err_resp('Invalid login or password'));
         } else {
             delete user["password"];
         }
@@ -173,22 +186,22 @@ export class AuthController {
     };
 
 
-    // static async refresh(req, res) {
-    //     const result = await TokenController.updateTokens(req.cookies);
-    //     if (result.success) {
-    //         res.cookie("refresh_token", result.tokens.refresh, {
-    //             httpOnly: true,
-    //             secure: false,
-    //             sameSite: "strict",
-    //             path: "/api/auth/refresh",
-    //             maxAge: 2 * 60 * 60 * 1000
-    //         });
-    //         return res.status(200).json({success: true, token: result.tokens.access});
-    //     }
-    //     return res.status(401).json(result);
-    //
-    // }
-    //
+    static async refresh(req, res) {
+        const result = await TokenController.updateTokens(req.cookies);
+        if (result.success) {
+            res.cookie("refresh_token", result.tokens.refresh, {
+                httpOnly: true,
+                secure: false,
+                sameSite: "strict",
+                path: "/api/auth/refresh",
+                maxAge: 2 * 60 * 60 * 1000
+            });
+            return res.status(200).json({success: true, token: result.tokens.access});
+        }
+        return res.status(401).json(result);
+
+    }
+
     //
     // static async logout(req, res) {
     //     res.clearCookie("refresh_token", {
@@ -245,7 +258,6 @@ export class AuthController {
             return res.status(200).json(err_resp('User already exists'));
         return res.status(200).json(success_resp('ok'));
     }
-
 
 
     static async check_email(req, res) {

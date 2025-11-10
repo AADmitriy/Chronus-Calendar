@@ -190,12 +190,8 @@
 // }
 
 
-
-import { connectDB } from './db_connection.js';
+import {connectDB} from './db_connection.js';
 import {ObjectId} from "mongodb";
-
-
-
 
 
 export class Model {
@@ -241,31 +237,25 @@ export class Model {
     }
 
 
-    //     static async findAll(attrs = null) {
-    //     const required_columns = !attrs ? this.attributes.join(", ") : attrs.filter(f => this.attributes.includes(f)).join(", ");
-    //     const [rows] = await pool.query(
-    //         `SELECT ${required_columns}
-    //          FROM ${this.table}`
-    //     );
-    //     // if (rows.length === 0) return null;
-    //     const res = []
-    //     for (let row of rows) {
-    //         res.push(new this(row));
-    //     }
-    //     return res;
-    // }
+        static async findAll(field, val) {
+            const collection = await this._set_collection();
+            return collection.find({ [field]: val }).toArray();
+    }
 
 
 
-    // static async findById(id, attrs = null) {
-    //     const required_columns = !attrs ? this.attributes.join(", ") : attrs.filter(f => this.attributes.includes(f)).join(", ");
-    //     const [rows] = await pool.query(
-    //         `SELECT ${required_columns}
-    //          FROM ${this.table}
-    //          WHERE id = ?`,
-    //         [id]
-    //     );
-    //     if (rows.length === 0) return null;
-    //     return new this(rows[0]);
-    // }
+    static async findById(id, attrs = null) {
+        // const required_columns = !attrs ? this.attributes.join(", ") : attrs.filter(f => this.attributes.includes(f)).join(", ");
+        const collection = await this._set_collection();
+        return collection.findOne({ _id: id });
+    }
+
+
+    async update(id) {
+        const collection = await this.constructor._set_collection();
+        const { _id, ...vals } = this;
+        return await collection.updateOne({_id: id}, {$set: vals});
+    }
+
+
 }

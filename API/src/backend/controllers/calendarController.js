@@ -1,0 +1,61 @@
+import {Calendar} from "../models/calendarModel.js";
+import {err_resp} from "./authController.js";
+import {Model as CalendarModel, Model as UserModel} from "../models/model.js";
+import {User} from "../models/userModel.js";
+
+
+export class CalendarController {
+
+    static async create(req, res) {
+        try {
+            req.body.owner_id = req.user;
+            req.body.events = [];
+            const newCalendar = new Calendar(req.body);
+            await newCalendar.create();
+            return res.status(201).json({success: true, calendar: newCalendar});
+        } catch (error) {
+            console.error(error);
+            return res.status(400).json(err_resp(error.message));
+        }
+    }
+
+    static async update(req, res) {
+        if (!["owner", "editor"].includes(req.role)) {
+            return res.status(401).json(err_resp("Permission denied"));
+        }
+        try {
+            const id = req.params.calendar_id;
+            let newCalendar = new Calendar(req.body);
+            const result = await newCalendar.update(id);
+            if (result?.modifiedCount === 0) {
+                return res.status(200).json({success: true, updated_fields: 0});
+            }
+            return res.status(200).json({success: true, updated_fields: newCalendar});
+        } catch (error) {
+            console.error(error);
+            return res.status(400).json(err_resp(error.message));
+        }
+    };
+
+    static async get_by_id(req, res) {
+        const id = req.params.calendar_id;
+        const newCalendar = Calendar.findById(id);
+        return res.status(200).json({success: true, role: req.role, calendar: await newCalendar});
+    }
+
+    static async get_calendar_list(req, res) {
+        const id = req.user;
+        const user = await User.findById(id);
+        const my = Calendar.findAll("owner_id", id);
+        return res.status(200).json({
+            success: true,
+            main_calendar: user.main_calendar,
+            external: user.external,
+            internal: await my,
+        });
+
+
+    };
+
+
+}

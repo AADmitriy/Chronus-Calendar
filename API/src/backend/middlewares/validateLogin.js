@@ -6,12 +6,7 @@ export function validate(val, regexp) {
 export const validLogin = /^(?! )(?!.* {2})[-A-Za-z0-9_ ]{6,64}(?<! )$/;
 // Use A-z, 0-9,  _-, 6-64 Symbols
 
-// export function validateLogin(req, res, next) {
-//     if (!(req.body.login && validate(req.body.login, validLogin))) {
-//         return res.status(400).json(err_resp('Invalid login'));
-//     }
-//     next();
-// }
+
 
 
 export function validateLogin(req, res, next) {

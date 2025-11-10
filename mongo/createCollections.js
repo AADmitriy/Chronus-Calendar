@@ -9,7 +9,7 @@ async function createCollection() {
         const db = client.db(config.dbName);
 
         // Удаляем коллекцию, если существует
-        const collections = await db.listCollections({ name: 'users' }).toArray();
+        let collections = await db.listCollections({ name: 'users' }).toArray();
         if (collections.length > 0) {
             await db.collection('users').drop();
             console.log('Existing collection "users" dropped');
@@ -47,11 +47,54 @@ async function createCollection() {
             }
         });
         await db.collection('users').createIndex({ login: 1, email: 1 }, { unique: true });
-
-
-
-
         console.log('Collection "users" created');
+
+
+
+
+
+
+        // Удаляем коллекцию, если существует
+        collections = await db.listCollections({ name: 'calendars' }).toArray();
+        if (collections.length > 0) {
+            await db.collection('calendars').drop();
+            console.log('Existing collection "calendars" dropped');
+        }
+
+        await db.createCollection('calendars', {
+            validator: {
+                $jsonSchema: {
+                    bsonType: 'object',
+                    required: ['owner_id', 'name', 'events'],
+                    properties: {
+                        owner_id: {
+                            bsonType: 'string',
+                            minLength: 24,
+                            maxLength: 24,
+                            description: 'user _id foreign key'
+                        },
+                        name: {
+                            bsonType: 'string',
+                            minLength: 2,
+                            maxLength: 64,
+                            description: 'calendar name 2-64 sym'
+                        },
+                        events: {
+                            bsonType: 'array',
+                            description: 'events mus be array, events ids'
+                        }
+                    }
+                }
+            }
+        });
+        await db.collection('calendars').createIndex(
+            { owner_id: 1, name: 1 },
+            { unique: true }
+        );
+
+        console.log('Collection "calendars" created');
+
+
     } finally {
         await client.close();
     }

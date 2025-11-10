@@ -1,7 +1,8 @@
-// import {TokenController} from "./tokenController.js";
-// import {User} from "../models/userModel.js";
-// import {err_resp, saltRounds, validate, validEmail, validFullName, validLogin, validPass} from "./authController.js";
-// import bcrypt from "bcrypt";
+import {TokenController} from "./tokenController.js";
+import {User} from "../models/userModel.js";
+import {err_resp, saltRounds} from "./authController.js";
+import bcrypt from "bcrypt";
+import {Calendar} from "../models/calendarModel.js";
 //
 //
 //
@@ -12,7 +13,7 @@
 // import {Post} from "../models/postModel.js";
 //
 //
-// export class UserController {
+export class UserController {
 //
 //
 //     static async get_all_users(req, res) {
@@ -103,53 +104,27 @@
 //     };
 //
 //
-//     static async update_user(req, res) {
-//         const user_id = parseInt(req.params.user_id)
-//         const token = TokenController.checkAccess(req.headers);
-//         let fields = null;
-//         if (token.success && token.payload.role === "admin") {
-//             fields = ["full_name", "login", "role", "email", "password",]
-//         } else if (token.success && token.payload.id === user_id) {
-//             fields = ["full_name", "login", "password",]
-//         } else {
-//             return res.status(403).json(err_resp('Access denied'));
-//         }
-//
-//         const body = req.body;
-//         if (body.login && !(validate(body.login, validLogin))) {
-//             return res.status(400).json(err_resp('Invalid login. Use A-z, 0-9,  _-, 6-64 Symbols'));
-//         }
-//         if (body["email"] && !(validate(body["email"], validEmail))) {
-//             return res.status(400).json(err_resp('Invalid Email'));
-//         }
-//
-//         if (body["full_name"] && !(validate(body["full_name"] , validFullName))) {
-//             return res.status(400).json(err_resp('Invalid full name. Use letters, numbers, spaces,' +
-//                 ' hyphens, or apostrophes. One or more words allowed. ' +
-//                 'Name cannot consist of only digits or only symbols'));
-//         }
-//
-//         if (body["password"] && !(validate(body.password, validPass))) {
-//             return res.status(400).json(err_resp('Invalid Password. 1-8 sym. Required at least 1 Upper,  1 lowercase 1 number.' +
-//                 ' Allowed symbols ! @ # $ % ^ & * ( ) _ - + = < > ? { } [ ] ~ . , ; :'));
-//         }
-//         if (body["password"]) {
-//             if (body["confirmation"] !== body.password)
-//                 return res.status(400).json(err_resp('confirmation error'));
-//             else
-//                 body.password = await bcrypt.hash(body.password, saltRounds);
-//         }
-//
-//         const user = new User(body);
-//         try {
-//             const result = await user.update(user_id, fields);
-//             return res.status(200).json(result);
-//         } catch (error) {
-//             console.error(error);
-//             return res.status(400).json(err_resp(error.message));
-//         }
-//     }
-//
+    static async update_user(req, res) {
+        const id = req.user
+
+
+        try {
+            let newUser = new User(req.body);
+            const result  = await newUser.update(id);
+            if (result?.modifiedCount === 0) {
+                return res.status(200).json({success: true, updated_fields: 0});
+            }
+            return res.status(200).json({success: true, updated_fields: newUser});
+        } catch (error) {
+            console.error(error);
+            return res.status(400).json(err_resp(error.message));
+        }
+
+
+
+
+    }
+
 //
 //
 //
@@ -227,5 +202,5 @@
 //
 //
 //
-// }
-//
+}
+
