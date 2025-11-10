@@ -39,5 +39,7 @@ RUN chmod +x /app/docker-entrypoint.sh
 EXPOSE 3001
 
 # 7. Используем entrypoint скрипт, который установит зависимости если нужно
-ENTRYPOINT ["/app/docker-entrypoint.sh"]
-
+# Використовуємо ENTRYPOINT, оскільки це скрипт налаштування.
+# Явно викликаємо "sh", щоб не покладатися на прапорець +x,
+# який втрачається через монтування тому Windows.
+ENTRYPOINT ["sh", "/app/docker-entrypoint.sh"]
