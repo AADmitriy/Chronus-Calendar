@@ -1,11 +1,4 @@
 import {Router} from "express";
-import {validateLogin} from "../middlewares/validateLogin.js";
-import {validateEmail} from "../middlewares/validateEmail.js";
-import {validatePassword} from "../middlewares/validatePassword.js";
-import {validateConfirmation} from "../middlewares/validateConfirmation.js";
-import {validateUsername} from "../middlewares/validateUsername.js";
-import {AuthController} from "../controllers/authController.js";
-import {validateSignIn} from "../middlewares/validateSignIn.js";
 import {CalendarController} from "../controllers/calendarController.js";
 import {validateToken} from "../middlewares/validateToken.js";
 import {validateCalendarPermissions} from "../middlewares/validateCalendarPermissions.js";
@@ -26,6 +19,14 @@ router.get("/:calendar_id/calendar",
 router.get("/user",
     validateToken,
     CalendarController.get_calendar_list)
+router.post("/:calendar_id/event",
+    validateToken,
+    validateCalendarPermissions,
+    CalendarController.add_event);
+router.get("/:calendar_id/event",
+    validateToken,
+    validateCalendarPermissions,
+    CalendarController.get_events)
 
 
 

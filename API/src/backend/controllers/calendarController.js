@@ -1,9 +1,42 @@
 import {Calendar} from "../models/calendarModel.js";
 import {err_resp} from "./authController.js";
 import {User} from "../models/userModel.js";
+import {Event} from "../models/eventModel.js";
 
 
 export class CalendarController {
+    static async get_events(req, res) {
+        try {
+            if (req.query.id) {
+                const event = Event.findById(req.query.id);
+                return res.status(200).json({success: true, role: req.role, calendar: await event});
+            }
+            const id = req.params.calendar_id;
+            const allEvents = Event.findAll('calendar_id', id);
+            return res.status(200).json({success: true, role: req.role, calendar: await allEvents});
+        } catch (error) {
+            console.error(error);
+            return res.status(400).json(err_resp(error.message));
+        }
+
+    };
+
+
+    static async add_event(req, res) {
+        if (!["owner", "editor"].includes(req.role)) {
+            return res.status(401).json(err_resp("Permission denied"));
+        }
+        try {
+            const newEvent = new Event(req.body)
+            newEvent.calendar_id = req.params.calendar_id;
+            newEvent.author_id = req.user;
+            const result = await newEvent.create()
+            return res.status(201).json({success: true, event: result});
+        } catch (error) {
+            console.error(error);
+            return res.status(400).json(err_resp(error.message));
+        }
+    };
 
     static async create(req, res) {
         try {
@@ -37,9 +70,14 @@ export class CalendarController {
     };
 
     static async get_by_id(req, res) {
-        const id = req.params.calendar_id;
-        const newCalendar = Calendar.findById(id);
-        return res.status(200).json({success: true, role: req.role, calendar: await newCalendar});
+        try {
+            const id = req.params.calendar_id;
+            const newCalendar = Calendar.findById(id);
+            return res.status(200).json({success: true, role: req.role, calendar: await newCalendar});
+        } catch (error) {
+            console.error(error);
+            return res.status(400).json(err_resp(error.message));
+        }
     }
 
     static async get_calendar_list(req, res) {

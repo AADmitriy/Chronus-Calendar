@@ -46,7 +46,9 @@ async function createCollection() {
                 }
             }
         });
-        await db.collection('users').createIndex({ login: 1, email: 1 }, { unique: true });
+        // await db.collection('users').createIndex({ login: 1, email: 1 }, { unique: true });
+        await db.collection('users').createIndex({ login: 1 }, { unique: true });
+        await db.collection('users').createIndex({ email: 1 }, { unique: true });
         console.log('Collection "users" created');
 
 
@@ -91,8 +93,52 @@ async function createCollection() {
             { owner_id: 1, name: 1 },
             { unique: true }
         );
-
         console.log('Collection "calendars" created');
+
+
+
+
+
+
+
+        collections = await db.listCollections({ name: 'events' }).toArray();
+        if (collections.length > 0) {
+            await db.collection('events').drop();
+            console.log('Existing collection "events" dropped');
+        }
+
+        await db.createCollection('events', {
+            validator: {
+                $jsonSchema: {
+                    bsonType: 'object',
+                    required: ['calendar_id', 'begin', 'end'],
+                    properties: {
+                        calendar_id: {
+                            bsonType: 'string',
+                            minLength: 24,
+                            maxLength: 24,
+                            description: 'user _id foreign key'
+                        },
+                        // name: {
+                        //     bsonType: 'string',
+                        //     minLength: 2,
+                        //     maxLength: 64,
+                        //     description: 'calendar name 2-64 sym'
+                        // },
+                        // events: {
+                        //     bsonType: 'array',
+                        //     description: 'events mus be array, events ids'
+                        // }
+                    }
+                }
+            }
+        });
+        // await db.collection('events').createIndex(
+        //     { owner_id: 1, name: 1 },
+        //     { unique: true }
+        // );
+
+        console.log('Collection "events" created');
 
 
     } finally {
