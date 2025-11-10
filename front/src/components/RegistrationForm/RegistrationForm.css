@@ -2,67 +2,68 @@
 .registration-container {
     display: flex;
     justify-content: center;
-    padding: 8px;
+    padding: clamp(8px, 2vw, 16px);
 }
 
 .registration-form {
-    width: 360px;
-    background: linear-gradient(145deg, #262626, #1b1b1b);
-    padding: 10px;
-    border-radius: 10px;
-    box-shadow: 2px 2px 8px #0b0b0b, -2px -2px 8px #333;
-    color: #eee;
+    width: min(90vw, 360px);
+    background: linear-gradient(145deg, #0d2137, #071320);
+    padding: 1.5rem;
+    border-radius: 12px;
+    border: 2px solid #1a3a52;
+    box-shadow: 2px 2px 8px rgba(0, 13, 26, 0.6), -2px -2px 8px rgba(26, 58, 82, 0.3);
+    color: #e3f2fd;
     font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
 }
 
 /* заголовок */
 .h2 {
-    margin: 2px 0 0 1px;
+    margin: 4px 0 12px 0;
     text-align: center;
-    color: #fff;
+    color: #e3f2fd;
 }
 
 /* каждое поле */
 .field {
     display: flex;
     flex-direction: column;
-    margin-bottom: 6px;
+    margin-bottom: 10px;
 }
 
 /* подпись к полю */
 .label-text {
     font-size: 0.85rem;
-    color: #bbb;
-    margin-bottom: 2px;
+    color: #9ab8d3;
+    margin-bottom: 4px;
 }
 
 /* инпуты: базово + валид/невалид */
 .input {
-    padding: 8px 10px;
+    padding: 10px 12px;
     border-radius: 8px;
-    border: 1px solid #444;
-    background: rgba(255,255,255,0.03);
-    color: #fff;
+    border: 1px solid #1a3a52;
+    background: #071320;
+    color: #e3f2fd;
     font-size: 0.95rem;
     outline: none;
-    transition: border-color .12s, box-shadow .12s, transform .08s;
+    transition: all 0.3s;
 }
 
 /* фокус */
 .input:focus {
-    border-color: #5aa8ff;
-    box-shadow: 0 0 8px rgba(90,168,255,0.08);
+    border-color: #1e90ff;
+    box-shadow: 0 0 8px rgba(30, 144, 255, 0.5);
     transform: translateY(-1px);
 }
 
 /* валид/невалид — стили, которые управляются браузером благодаря атрибутам */
 .input:invalid {
     border-color: #e05a5a;
-    box-shadow: 0 0 6px rgba(224,90,90,0.08);
+    box-shadow: 0 0 6px rgba(224, 90, 90, 0.4);
 }
 
 .input:valid {
-    border-color: #5aa870;
+    border-color: #42a5f5;
 }
 
 /* текст ошибки под полем (мы показываем по touched, можно улучшить) */
@@ -91,23 +92,24 @@
 
 
 .btn {
-    padding: 10px 14px;
+    padding: 12px 16px;
     border-radius: 8px;
-    border: 1px solid #444;
-    background: rgba(255,255,255,0.03);
+    border: 1px solid #1a3a52;
+    background: linear-gradient(145deg, #1e90ff, #1a3a52);
     color: #fff;
     cursor: pointer;
     font-weight: 600;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.3);
-    transition: transform 0.08s, box-shadow 0.2s, background 0.2s;
+    box-shadow: 0 2px 6px rgba(0, 30, 63, 0.6);
+    transition: all 0.3s;
 }
 .btn:hover {
-    background: rgba(255,255,255,0.06);
-    box-shadow: 0 4px 8px rgba(0,0,0,0.35);
+    background: linear-gradient(145deg, #64b5f6, #1e90ff);
+    box-shadow: 0 4px 12px rgba(30, 144, 255, 0.5);
+    transform: translateY(-2px);
 }
 .btn:active {
-    transform: translateY(1px);
-    box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+    transform: translateY(0);
+    box-shadow: 0 2px 6px rgba(30, 144, 255, 0.4);
 }
 
 

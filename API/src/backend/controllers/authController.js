@@ -199,19 +199,17 @@ export class AuthController {
             return res.status(200).json({success: true, token: result.tokens.access});
         }
         return res.status(401).json(result);
-
     }
 
-    //
-    // static async logout(req, res) {
-    //     res.clearCookie("refresh_token", {
-    //         httpOnly: true,
-    //         path: "/api/auth/refresh",
-    //         sameSite: "strict"
-    //     });
-    //
-    //     return res.status(200).json({success: true, message: "Logged out"});
-    // }
+    static async logout(req, res) {
+        res.clearCookie("refresh_token", {
+            httpOnly: true,
+            path: "/api/auth/refresh",
+            sameSite: "strict"
+        });
+
+        return res.status(200).json({success: true, message: "Logged out"});
+    }
     //
     //
     // static async password_reset(req, res) {
@@ -258,6 +256,7 @@ export class AuthController {
             return res.status(200).json(err_resp('User already exists'));
         return res.status(200).json(success_resp('ok'));
     }
+
 
 
     static async check_email(req, res) {

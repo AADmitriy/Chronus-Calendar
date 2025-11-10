@@ -236,6 +236,16 @@ export class Model {
         return collection.findOne({ [field]: val });
     }
 
+    static async findById(id) {
+        const collection = await this._set_collection();
+        try {
+            return await collection.findOne({ _id: new ObjectId(id) });
+        } catch (error) {
+            console.error("Error finding by ID:", error);
+            return null;
+        }
+    }
+
 
         static async findAll(field, val) {
             const collection = await this._set_collection();

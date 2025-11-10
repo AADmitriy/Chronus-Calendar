@@ -13,6 +13,7 @@
   },
   "private": true,
   "dependencies": {
-    "mongodb": "^7.0.0"
+    "mongodb": "^7.0.0",
+    "bcrypt": "^6.0.0"
   }
 }
