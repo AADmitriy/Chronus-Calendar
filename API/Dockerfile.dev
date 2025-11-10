@@ -39,5 +39,5 @@ RUN chmod +x /app/docker-entrypoint.sh
 EXPOSE 3001
 
 # 7. Используем entrypoint скрипт, который установит зависимости если нужно
-CMD ["/app/docker-entrypoint.sh"]
+ENTRYPOINT ["/app/docker-entrypoint.sh"]
 
