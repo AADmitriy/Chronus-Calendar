@@ -239,7 +239,8 @@ export class Model {
     static async findById(id) {
         const collection = await this._set_collection();
         try {
-            return await collection.findOne({ _id: new ObjectId(id) });
+            const objectId = typeof id === "string" ? new ObjectId(id) : id;
+            return await collection.findOne({ _id: objectId });
         } catch (error) {
             console.error("Error finding by ID:", error);
             return null;
@@ -254,11 +255,7 @@ export class Model {
 
 
 
-    static async findById(id, attrs = null) {
-        // const required_columns = !attrs ? this.attributes.join(", ") : attrs.filter(f => this.attributes.includes(f)).join(", ");
-        const collection = await this._set_collection();
-        return collection.findOne({ _id: id });
-    }
+    // (duplicate method removed — unified in the definition above)
 
 
     async update(id) {

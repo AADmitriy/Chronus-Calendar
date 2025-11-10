@@ -21,8 +21,6 @@ router.post("/login",
     validateSignIn,
     AuthController.login);
 router.get("/refresh", AuthController.refresh)
-// router.post("/logout", AuthController.logout);
-router.get("/refresh", AuthController.refresh);
 router.post("/logout", AuthController.logout);
 // router.post("/password-reset", AuthController.password_reset);
 // router.post("/password-reset/confirm", AuthController.confirmReset);

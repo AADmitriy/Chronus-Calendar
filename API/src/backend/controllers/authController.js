@@ -172,7 +172,7 @@ export class AuthController {
             delete user["password"];
         }
         const payload = {
-            _id: user["_id"],
+            _id: user["_id"]?.toString(),
         };
         const tokens = TokenController.createTokens(payload);
         res.cookie("refresh_token", tokens.refresh, {

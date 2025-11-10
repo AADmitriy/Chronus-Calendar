@@ -21,10 +21,14 @@ export default function Header() {
     const [value, setValue] = useState("");
 
     async function logOut() {
-        await logoutUser().then(dispatch(logout())).catch(err => {
+        try {
+            await logoutUser();
+        } catch (err) {
+            console.error(err);
+        } finally {
             dispatch(logout());
-            console.error(err)
-        });
+            navigate("/");
+        }
     }
 
     const goToRegistration = () => {
@@ -44,8 +48,8 @@ export default function Header() {
     }, [user]);
 
     const goToProfile = () => {
-        if (user?.id) {
-            dispatch(getProfile(user.id, "profile/getSuccess"));
+        if (user?._id) {
+            dispatch(getProfile(user._id, "profile/getSuccess"));
             navigate(`/profile`);
         } else {
             dispatch(showLoginModal(true));
