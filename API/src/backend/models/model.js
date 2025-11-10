@@ -233,37 +233,43 @@ export class Model {
 
     static async findByUnique(field, val) {
         const collection = await this._set_collection();
-        return collection.findOne({ [field]: val });
+        return collection.findOne({[field]: val});
     }
 
     static async findById(id) {
         const collection = await this._set_collection();
         try {
-            return await collection.findOne({ _id: new ObjectId(id) });
+            return await collection.findOne({_id: id});
         } catch (error) {
             console.error("Error finding by ID:", error);
             return null;
         }
     }
 
+    // static async findById(id, attrs = null) {
+    //     // const required_columns = !attrs ? this.attributes.join(", ") : attrs.filter(f => this.attributes.includes(f)).join(", ");
+    //     const collection = await this._set_collection();
+    //     return collection.findOne({ _id: id });
+    // }
 
-        static async findAll(field, val) {
-            const collection = await this._set_collection();
-            return collection.find({ [field]: val }).toArray();
+
+    static async findAll(field, val) {
+        const collection = await this._set_collection();
+        return collection.find({[field]: val}).toArray();
     }
 
 
-
-    static async findById(id, attrs = null) {
-        // const required_columns = !attrs ? this.attributes.join(", ") : attrs.filter(f => this.attributes.includes(f)).join(", ");
+    static async findAllArray(field, valArr) {
         const collection = await this._set_collection();
-        return collection.findOne({ _id: id });
+        return await collection
+            .find({[field]: {$in: valArr}})
+            .toArray();
     }
 
 
     async update(id) {
         const collection = await this.constructor._set_collection();
-        const { _id, ...vals } = this;
+        const {_id, ...vals} = this;
         return await collection.updateOne({_id: id}, {$set: vals});
     }
 

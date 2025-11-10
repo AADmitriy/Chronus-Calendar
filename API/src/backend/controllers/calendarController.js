@@ -1,6 +1,5 @@
 import {Calendar} from "../models/calendarModel.js";
 import {err_resp} from "./authController.js";
-import {Model as CalendarModel, Model as UserModel} from "../models/model.js";
 import {User} from "../models/userModel.js";
 
 
@@ -44,15 +43,27 @@ export class CalendarController {
     }
 
     static async get_calendar_list(req, res) {
-        const id = req.user;
-        const user = await User.findById(id);
-        const my = Calendar.findAll("owner_id", id);
-        return res.status(200).json({
-            success: true,
-            main_calendar: user.main_calendar,
-            external: user.external,
-            internal: await my,
-        });
+        try {
+            const id = req.user;
+            const user = await User.findById(id);
+            let their = []
+            if (user.external) {
+                their = await Calendar.findAllArray("_id", user.external);
+                their = their.filter(calendar =>
+                    calendar.editors && (user._id in calendar.editors)
+                );
+            }
+            const my = Calendar.findAll("owner_id", id);
+            return res.status(200).json({
+                success: true,
+                main_calendar: user.main_calendar,
+                external: their,
+                internal: await my,
+            });
+        } catch (error) {
+            console.error(error);
+            return res.status(400).json(err_resp(error.message));
+        }
 
 
     };
