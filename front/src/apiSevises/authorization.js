@@ -47,7 +47,12 @@ export const logoutUser = async () => {
 
 
 export async function refreshToken() {
-  const res = await fetch("/api/auth/refresh");
-  if (!res.ok) throw new Error(res.message);
+  const res = await fetch("/api/auth/refresh", {
+    credentials: 'include'
+  });
+  if (!res.ok) {
+    const errorData = await res.json().catch(() => ({ message: 'Failed to refresh token' }));
+    throw new Error(errorData.message || 'Failed to refresh token');
+  }
   return res.json();
 }

@@ -17,22 +17,27 @@ const fetchRefresh = createAsyncThunk(
     export default function useCheck() {
         const dispatch = useDispatch();
         const user = useSelector((state) => state.auth.user);
+        const token = useSelector((state) => state.auth.token);
 
         useEffect(() => {
             if (!user) {
-                console.error("User not authorized!");
                 return;
             }
-            dispatch(fetchRefresh())
-                .unwrap()
-                .then(() => {
-                    // console.log("Token refreshed");
-                })
-                .catch((error) => {
-                    console.error("Failed to refresh token:", error);
-                    dispatch(logout());
-                    dispatch(showLoginModal(true))
-                });
-        }, [user, dispatch]);
+            
+            // If we have a token, we probably just logged in - skip immediate refresh
+            // Only refresh if we don't have a token (e.g., page reload with user in localStorage)
+            if (!token) {
+                dispatch(fetchRefresh())
+                    .unwrap()
+                    .then(() => {
+                        // console.log("Token refreshed");
+                    })
+                    .catch((error) => {
+                        console.error("Failed to refresh token:", error);
+                        dispatch(logout());
+                        dispatch(showLoginModal(true))
+                    });
+            }
+        }, [user, token, dispatch]);
 
 }
