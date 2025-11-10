@@ -5,7 +5,9 @@
     justify-content: center;
     align-items: flex-start; /* форма прижата к верху */
     padding-top: 4rem;      /* отступ от хедера */
-    min-height: 100vh;
+    padding-bottom: clamp(4rem, 8vw, 6rem);
+    min-height: calc(100vh - 200px);
     font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
     color: #eee;
+    flex: 1;
 }

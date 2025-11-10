@@ -18,19 +18,21 @@ function App(){
     useCheck();
     return (
         <BrowserRouter>
-            <Header />
-            <div id="modal"></div>
-            <Routes>
-                <Route path="/" element={<Home />} />
-                <Route path="/profile" element={<ProfilePage />} />
-                <Route path="/registration" element={<RegistrationPage />} />
-                <Route path="/question" element={<AskQuestionPage />} />
-                <Route path="/search" element={<SearchPage />} />
-                <Route path="/question/:id" element={<QuestionPage />} />
-
-            </Routes>
-            <Footer/>
-
+            <div className="app-container">
+                <Header />
+                <div id="modal"></div>
+                <main className="main-content-wrapper">
+                    <Routes>
+                        <Route path="/" element={<Home />} />
+                        <Route path="/profile" element={<ProfilePage />} />
+                        <Route path="/registration" element={<RegistrationPage />} />
+                        <Route path="/question" element={<AskQuestionPage />} />
+                        <Route path="/search" element={<SearchPage />} />
+                        <Route path="/question/:id" element={<QuestionPage />} />
+                    </Routes>
+                </main>
+                <Footer/>
+            </div>
         </BrowserRouter>
     );
 }

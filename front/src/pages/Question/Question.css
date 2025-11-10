@@ -1,9 +1,11 @@
 .question-page {
     background-color: #0a1929;
     color: #e3f2fd;
-    min-height: 100vh;
+    min-height: calc(100vh - 200px);
     padding: clamp(1rem, 3vw, 2rem);
+    padding-bottom: clamp(4rem, 8vw, 6rem);
     font-family: Arial, sans-serif;
+    flex: 1;
 }
 
 .question-page__header {

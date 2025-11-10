@@ -85,7 +85,7 @@ export default function SearchPage() {
     };
 
     return (
-        <>
+        <div className="search-page-container">
             <SearchForm value={value} setValue={setValue} inputClass={styles.searchInput}
                         buttonClass={styles.searchButton} onSubmit={() => doSearch(value)}/>
             <div className={"searchBar"}>
@@ -105,6 +105,6 @@ export default function SearchPage() {
             <ul className="question-list">
                 {!loading && posts.map(item => <Post key={item.id} question={item}/>)}
             </ul>
-        </>
+        </div>
     );
 }
