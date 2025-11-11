@@ -1,12 +1,13 @@
 import styles from "../../styles/DayCalendar.module.css"
 import { useRef, useState } from "react";
 import TimeLabels from "../TimeLabels/TimeLabels";
+import CalendarEvent from "../CalendarEvent/CalendarEvent";
 
 function formatTimeFromMinutes(minutes) {
     const hour = Math.floor(minutes / 60);
     const min = minutes % 60;
     return `${hour}:${min.toString().padStart(2, "0")}`;
-  }
+}
   
 
 export default function DayCalendar({first_row = false, only_day_grid=false, date = new Date()}) {
@@ -46,7 +47,7 @@ export default function DayCalendar({first_row = false, only_day_grid=false, dat
             return
         }
 
-        const eventInClickArea = events.filter(event => event.minutes === snappedMinutes)
+        const eventInClickArea = events.filter(event => event.startMinutes === snappedMinutes)
 
         if (eventInClickArea.length) {
             console.log(eventInClickArea)
@@ -54,10 +55,12 @@ export default function DayCalendar({first_row = false, only_day_grid=false, dat
             return
         }
 
+        const endMinutes = snappedMinutes + 30
+
         const newEvent = {
             id: crypto.randomUUID(),
-            minutes: snappedMinutes,
-            label: formatTimeFromMinutes(snappedMinutes) + " - " + formatTimeFromMinutes(snappedMinutes + 30),
+            startMinutes: snappedMinutes,
+            endMinutes: endMinutes,
             y: gridPadding + (snappedMinutes / 60) * slotHeight,
             height: slotHeight / 2 - slotPadding, // 30 min duration
         };
@@ -78,11 +81,18 @@ export default function DayCalendar({first_row = false, only_day_grid=false, dat
                 <div className={first_row ? styles.first_grid_row : styles.day_grid_rows}>
                     <div className={styles.events_container}>
                         {events.map(event => (
-                        <div className={styles.event}
-                            key={event.id}
-                            style={{ top: event.y, height: event.height }}>
-                            {event.label}
-                        </div>
+                            <CalendarEvent 
+                              event={event}
+                              setEvents={setEvents}
+                            />
+                        // <div className={styles.event}
+                        //     key={event.id}
+                        //     style={{ top: event.y, height: event.height }}>
+                        //     {event.label}
+                        //     <div className={styles.resizeHandle}
+                        //         onMouseDown={(e) => startResize(e, event.id)}
+                        //     />
+                        // </div>
                         ))}
                     </div>
                     <div className={styles.create_event_area} ref={gridRef} onClick={handleCreateEvent}></div>
