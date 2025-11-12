@@ -1,4 +1,4 @@
-import styles from "../../styles/WeekCalendar.module.css"
+import styles from "./WeekCalendar.module.css"
 import { useRef, useState } from "react";
 import DayCalendar from "../DayCalendar/DayCalendar";
 import TimeLabels from "../TimeLabels/TimeLabels";

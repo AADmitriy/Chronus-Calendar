@@ -1,0 +1,40 @@
+const slotHeight = 48;
+const slotPadding = 8;
+const snapMinutes = 30;
+// const gridPadding = 0;
+
+export function calculate_slot_parameters(clickEvent, rect) {
+    
+
+    const clickY = clickEvent.clientY - rect.top;
+    // const totalMinutes = (clickY / slotHeight) * 60 - (gridPadding / slotHeight) * 60;
+    const totalMinutes = (clickY / slotHeight) * 60;
+
+    const snappedMinutes = Math.floor(totalMinutes / 30) * 30;
+    const endMinutes = snappedMinutes + 30
+
+    return {
+        startMinutes: snappedMinutes,
+        endMinutes: endMinutes,
+        y: (snappedMinutes / 60) * slotHeight, // + gridPadding
+        height: slotHeight / 2, // - slotPadding, // 30 min duration,
+    }
+}
+
+export function calculate_resize(dragEvent, startY, startMinutes, startHeight) {
+    const deltaY = dragEvent.clientY - startY;
+    const minutes = Math.max(
+        (startHeight + deltaY) / slotHeight * 60,
+        snapMinutes
+    );
+    const snappedMinutes = Math.round(minutes / snapMinutes) * snapMinutes;
+
+    const endMinutes = startMinutes + snappedMinutes
+    const height = (snappedMinutes / 60) * slotHeight // - slotPadding
+
+    return {
+        endMinutes: endMinutes,
+        height: height
+    }
+
+}

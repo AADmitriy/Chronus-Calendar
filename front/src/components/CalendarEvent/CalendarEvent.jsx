@@ -1,6 +1,7 @@
-import styles from "../../styles/CalendarEvent.module.css"
+import styles from "./CalendarEvent.module.css"
 import { useRef } from 'react'
 import { formatTimeFromMinutes } from "../../utils/time_functions"
+import { calculate_resize } from "../../utils/slot_position_functions";
 
 
 
@@ -76,15 +77,10 @@ export default function CalendarEvent({event, setEvents, setPopupEvent}) {
     function resize(e) {
         if (!resizingEventId) return;
 
-        const deltaY = e.clientY - startY;
-
-        const minutes = Math.max(
-            (startHeight + deltaY) / slotHeight * 60,
-            snapMinutes
-        );
-
-        const snappedMinutes = Math.round(minutes / snapMinutes) * snapMinutes;
-        const endMinutes = event.startMinutes + snappedMinutes
+        const {
+            endMinutes,
+            height
+        } = calculate_resize(e, startY, event.startMinutes, startHeight)
 
 
         if (endMinutes > 24 * 60 ) {
@@ -93,7 +89,7 @@ export default function CalendarEvent({event, setEvents, setPopupEvent}) {
 
         change_event(event, {
             "endMinutes": endMinutes,
-            "height": (snappedMinutes / 60) * slotHeight - slotPadding,
+            "height": height
         })
     }
 

@@ -1,4 +1,4 @@
-import styles from "../../styles/TimeLabels.module.css"
+import styles from "./TimeLabels.module.css"
 import { formatHourLabel } from "../../utils/time_functions"
 
 

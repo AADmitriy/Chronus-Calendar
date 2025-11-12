@@ -1,9 +1,10 @@
-import styles from "../../styles/DayCalendar.module.css"
+import styles from "./DayCalendar.module.css"
 import { useRef, useState } from "react";
 import TimeLabels from "../TimeLabels/TimeLabels";
 import CalendarEvent from "../CalendarEvent/CalendarEvent";
 import EventPopup from "../EventPopup/EventPopup";
 import { get_name_of_week_day } from "../../utils/time_functions"
+import { calculate_slot_parameters } from "../../utils/slot_position_functions"
 
   
 
@@ -20,10 +21,7 @@ export default function DayCalendar({first_row = false, only_day_grid=false, dat
         hours.push(h)
     }
 
-    // const weekday = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
-
     const day_of_month = date.getDate()
-    // const day = weekday[date.getDay()];
     const day = get_name_of_week_day(date)
 
 
@@ -32,37 +30,27 @@ export default function DayCalendar({first_row = false, only_day_grid=false, dat
             e.preventDefault()
             return
         }
-        const slotHeight = 48;
-        const slotPadding = 8;
-        const gridPadding = 0;
+
         const rect = gridRef.current.getBoundingClientRect();
 
-        const clickY = e.clientY - rect.top;
-        const totalMinutes = (clickY / slotHeight) * 60 - (gridPadding / slotHeight) * 60;
+        const {
+            startMinutes,
+            endMinutes,
+            y,
+            height
+        } = calculate_slot_parameters(e, rect)
 
-        const snappedMinutes = Math.floor(totalMinutes / 30) * 30;
-
-        if (snappedMinutes < 0) {
+        if (startMinutes < 0) {
             return
         }
-
-        const eventInClickArea = events.filter(event => event.startMinutes === snappedMinutes)
-
-        if (eventInClickArea.length) {
-            console.log(eventInClickArea)
-            setEvents(events.filter(event => event.minutes !== snappedMinutes))
-            return
-        }
-
-        const endMinutes = snappedMinutes + 30
 
         const newEvent = {
             id: crypto.randomUUID(),
             date: date,
-            startMinutes: snappedMinutes,
+            startMinutes: startMinutes,
             endMinutes: endMinutes,
-            y: gridPadding + (snappedMinutes / 60) * slotHeight,
-            height: slotHeight / 2 - slotPadding, // 30 min duration,
+            y: y,
+            height: height,
             isPopupOpen: false
         };
         console.log(newEvent)

@@ -1,4 +1,4 @@
-import styles from "../../styles/EventPopup.module.css"
+import styles from "./EventPopup.module.css"
 import EditIcon from '../../svgs/Edit.svg?react';
 import DeleteIcon from '../../svgs/Delete.svg?react';
 import CloseIcon from '../../svgs/Close.svg?react';
