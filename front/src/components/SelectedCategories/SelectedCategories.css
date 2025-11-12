@@ -1,35 +1,34 @@
 .selectedCategories {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.1rem;
-    padding: 0;
+    gap: 0.5rem;
+    padding: 0.5rem;
     list-style: none;
     flex-direction: row;
     width: 100%;
-    border: 1px solid #3b3b3b;
-    border-radius: 6px;
+    border: 1px solid #1a3a52;
+    background: linear-gradient(145deg, #071320, #0a1929);
+    border-radius: 8px;
 }
-
 
 .selected {
     display: flex;
     align-items: center;
-    max-width: 7rem;
-    max-height: 1.5rem;
-    justify-content: space-between; /* текст слева, кнопка справа */
-    border: 1px solid #666;
-    border-radius: 5px;
-    padding: 0.1rem 0.2rem;
-    /*margin:-3px;*/
-    background: #2a2a2a;
-    transition: background 0.2s ease;
-    width: 95%;
+    max-width: 10rem;
+    min-height: 1.8rem;
+    justify-content: space-between;
+    border: 1px solid #1a3a52;
+    border-radius: 6px;
+    padding: 0.3rem 0.5rem;
+    background: linear-gradient(145deg, #102a43, #0d2137);
+    transition: all 0.3s ease;
     position: relative;
-
+    flex: 0 0 auto;
 }
 
 .selected:hover {
-    background: #333;
+    background: linear-gradient(145deg, #1a3a52, #102a43);
+    border-color: #1e90ff;
 }
 
 
@@ -37,50 +36,52 @@
 
 .selectedItem_title {
     display: block;
-    width: 100%;
-    font-size: 0.9rem;
+    flex: 1;
+    font-size: 0.85rem;
+    color: #e3f2fd;
     text-align: left;
-    padding: 0.3rem 0.1rem;
-    cursor: help; /* курсор с вопросиком — намекает на описание */
-    white-space: nowrap;       /* одна строка */
-    overflow: hidden;          /* скрыть лишнее */
+    padding: 0.2rem;
+    cursor: help;
+    white-space: nowrap;
+    overflow: hidden;
     text-overflow: ellipsis;
 }
 
 .categoryItem_remove {
-    width: 4px;
-    height: 4px;
-    border: none;
-    border-radius: 60%;
-    background: linear-gradient(145deg, #3b3b3b, #222);
-    box-shadow: 2px 2px 4px #111, -2px -2px 4px #444;
+    width: 20px;
+    height: 20px;
+    min-width: 20px;
+    border: 1px solid #1a3a52;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #102a43, #0d2137);
+    box-shadow: 2px 2px 4px rgba(0, 13, 26, 0.6);
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: all 0.1s ease-in-out;
-    font-size: 10px;
+    transition: all 0.3s ease-in-out;
+    font-size: 12px;
+}
+
+.categoryItem_remove:hover {
+    background: linear-gradient(145deg, #5a1a1a, #3d0d0d);
+    border-color: #ff6b6b;
 }
 
 .categoryItem_remove:focus {
     outline: none;
-    box-shadow: 0 0 4px red;
+    box-shadow: 0 0 6px rgba(255, 107, 107, 0.6);
 }
 
-
-
-
 .categoryItem_remove::before {
-    color: red;
-    content: "×";          /* символ крестика, компактный */
-    font-size: 18px;       /* реальный размер символа */
-    line-height: 25px;
-    margin-bottom: 5px;
-    margin-right: 3px;
+    color: #ff6b6b;
+    content: "×";
+    font-size: 16px;
+    line-height: 1;
+    font-weight: bold;
 }
 
 .categoryItem_remove:active {
-    box-shadow: inset 2px 2px 4px #111, inset -2px -2px 4px #444;
+    box-shadow: inset 2px 2px 4px rgba(0, 13, 26, 0.8);
     transform: scale(0.95);
-    border: none;
 }

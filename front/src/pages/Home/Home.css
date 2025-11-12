@@ -1,41 +1,71 @@
 .home-container {
     display: flex;
-    height: 100vh; /* вся высота видимой области */
+    flex-wrap: wrap;
+    min-height: 100vh;
     padding-bottom: 50px;
+    gap: 1rem;
 }
 
 .main-content {
-    width: 80%;
+    flex: 1 1 65%;
+    min-width: min(100%, 400px);
     padding-bottom: 5rem;
-    min-height: 100vh;  /* минимум на всю высоту экрана */
-    overflow-y: visible; /* разрешаем внутреннему элементу скролл */
+    min-height: 100vh;
+    overflow-y: visible;
     box-sizing: border-box;
 }
 
 .sidebar {
-    width: 20%;
-    height: 100vh;
+    flex: 1 1 25%;
+    min-width: min(100%, 250px);
+    max-height: 100vh;
     position: sticky;
     top: 0;
-    /*overflow-y: auto;*/
-    border-left: 1px solid #444;
-    background: #111;
-    overflow-y: auto;   /* вертикальный скролл */
-    overflow-x: hidden; /* убираем горизонтальный скролл */
+    border-left: 2px solid #3d5a7f;
+    background: linear-gradient(145deg, #2d4a6f, #243447);
+    overflow-y: auto;
+    overflow-x: hidden;
     box-sizing: border-box;
-    padding-right: 6px;
+    padding-right: 8px;
+    padding-left: 8px;
+    border-radius: 0.75rem;
+    box-shadow: -4px 0 12px rgba(0, 0, 0, 0.2);
+}
 
+@media (max-width: 768px) {
+    .home-container {
+        flex-direction: column;
+    }
+    
+    .main-content, .sidebar {
+        flex: 1 1 100%;
+        width: 100%;
+    }
+    
+    .sidebar {
+        position: relative;
+        max-height: 500px;
+        border-left: none;
+        border-top: 2px solid #1a3a52;
+    }
 }
 
 .qButton {
-    font-size: 1rem;
+    font-size: clamp(0.95rem, 2vw, 1.1rem);
+    font-weight: 600;
     cursor: pointer;
-    background-color: #1a1a1a;
-    color: #eee;
-    padding: 1.5rem 2.5rem;
-    border-radius: 6px;
-    border: 1px solid #333;
-    box-shadow: 1px 2px 5px rgba(0,0,0,0.5);
-    transition: all 0.2s;
+    background: linear-gradient(145deg, #4a9eff, #3d7ecf);
+    color: #fff;
+    padding: clamp(1rem, 3vw, 1.5rem) clamp(1.5rem, 4vw, 2.5rem);
+    border-radius: 10px;
+    border: none;
+    box-shadow: 0 4px 12px rgba(74, 158, 255, 0.4);
+    transition: all 0.3s;
     z-index: 1;
+}
+
+.qButton:hover {
+    background: linear-gradient(145deg, #6bb3ff, #4a9eff);
+    box-shadow: 0 6px 20px rgba(74, 158, 255, 0.6);
+    transform: translateY(-3px);
 }

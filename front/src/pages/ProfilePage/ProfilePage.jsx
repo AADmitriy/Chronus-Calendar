@@ -21,11 +21,9 @@ export default function ProfilePage() {
 
 
     let user = useSelector((state) => state.auth.user) || {
-        role: "user",
         login: "no_name",
         email: "no_name",
         full_name: "no_name",
-        // rating: 0,
         profile_picture: null
     }
 
@@ -34,10 +32,7 @@ export default function ProfilePage() {
         login,
         full_name,
         email,
-        role = "user",
         profile_picture,
-        rating,
-        activities = {posts: 0, comments: 0},
     } = user
 
     const updatedLogin = useSelector(state => state.users.newUser)
@@ -82,16 +77,13 @@ export default function ProfilePage() {
                 )}
 
                 <p className={styles.profileField}>E-mail: {email}</p>
-                <p className={styles.profileField}>Role: {role}</p>
-                <p className={styles.profileField}>Rating: {rating}</p>
-                <p className={styles.profileField}>Posts: {activities.posts}, Comments: {activities.comments}</p>
 
                 <AuthorizedButton className={styles.editBtn} onChange={() => setPassEdit(true)}>Change Password</AuthorizedButton>
                 {passEdit && <PasswordEditFields id={id} onClose={setPassEdit} />}
             </div>
 
             <div className={styles.profileRight}>
-                <img className="profile-picture" src={profile_picture ? `api/upload/${profile_picture}` : "api/upload/placeholder.png"} alt="Profile" />
+                <img className="profile-picture" src="https://avatarfiles.alphacoders.com/377/thumb-1920-377617.png" alt="Profile" />
                 <AuthorizedButton className={styles.editBtn} onChange={() => {
                     console.log(("clicked"));
                     dispatch(updateShowAvaPopup(true))
@@ -99,7 +91,7 @@ export default function ProfilePage() {
 
                 {pickAva && (
                     <ProfilePhoto
-                        currentPhoto={profile_picture ? `api/upload/${profile_picture}` : "api/upload/placeholder.png"}
+                        currentPhoto="https://avatarfiles.alphacoders.com/377/thumb-1920-377617.png"
                         onClose={() => dispatch(updateShowAvaPopup(false))}
                     />
                 )}

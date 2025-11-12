@@ -1,0 +1,33 @@
+import {Router} from "express";
+import {CalendarController} from "../controllers/calendarController.js";
+import {validateToken} from "../middlewares/validateToken.js";
+import {validateCalendarPermissions} from "../middlewares/validateCalendarPermissions.js";
+
+const router = Router();
+
+router.post("/",
+    validateToken,
+    CalendarController.create);
+router.patch("/:calendar_id",
+    validateToken,
+    validateCalendarPermissions,
+    CalendarController.update)
+router.get("/:calendar_id/calendar",
+    validateToken,
+    validateCalendarPermissions,
+    CalendarController.get_by_id)
+router.get("/user",
+    validateToken,
+    CalendarController.get_calendar_list)
+router.post("/:calendar_id/event",
+    validateToken,
+    validateCalendarPermissions,
+    CalendarController.add_event);
+router.get("/:calendar_id/event",
+    validateToken,
+    validateCalendarPermissions,
+    CalendarController.get_events)
+
+
+
+export default router;

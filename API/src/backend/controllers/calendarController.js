@@ -1,0 +1,110 @@
+import {Calendar} from "../models/calendarModel.js";
+import {err_resp} from "./authController.js";
+import {User} from "../models/userModel.js";
+import {Event} from "../models/eventModel.js";
+
+
+export class CalendarController {
+    static async get_events(req, res) {
+        try {
+            if (req.query.id) {
+                const event = Event.findById(req.query.id);
+                return res.status(200).json({success: true, role: req.role, calendar: await event});
+            }
+            const id = req.params.calendar_id;
+            const allEvents = Event.findAll('calendar_id', id);
+            return res.status(200).json({success: true, role: req.role, calendar: await allEvents});
+        } catch (error) {
+            console.error(error);
+            return res.status(400).json(err_resp(error.message));
+        }
+
+    };
+
+
+    static async add_event(req, res) {
+        if (!["owner", "editor"].includes(req.role)) {
+            return res.status(401).json(err_resp("Permission denied"));
+        }
+        try {
+            const newEvent = new Event(req.body)
+            newEvent.calendar_id = req.params.calendar_id;
+            newEvent.author_id = req.user;
+            const result = await newEvent.create()
+            return res.status(201).json({success: true, event: result});
+        } catch (error) {
+            console.error(error);
+            return res.status(400).json(err_resp(error.message));
+        }
+    };
+
+    static async create(req, res) {
+        try {
+            req.body.owner_id = req.user;
+            req.body.events = [];
+            const newCalendar = new Calendar(req.body);
+            await newCalendar.create();
+            return res.status(201).json({success: true, calendar: newCalendar});
+        } catch (error) {
+            console.error(error);
+            return res.status(400).json(err_resp(error.message));
+        }
+    }
+
+    static async update(req, res) {
+        if (!["owner", "editor"].includes(req.role)) {
+            return res.status(401).json(err_resp("Permission denied"));
+        }
+        try {
+            const id = req.params.calendar_id;
+            let newCalendar = new Calendar(req.body);
+            const result = await newCalendar.update(id);
+            if (result?.modifiedCount === 0) {
+                return res.status(200).json({success: true, updated_fields: 0});
+            }
+            return res.status(200).json({success: true, updated_fields: newCalendar});
+        } catch (error) {
+            console.error(error);
+            return res.status(400).json(err_resp(error.message));
+        }
+    };
+
+    static async get_by_id(req, res) {
+        try {
+            const id = req.params.calendar_id;
+            const newCalendar = Calendar.findById(id);
+            return res.status(200).json({success: true, role: req.role, calendar: await newCalendar});
+        } catch (error) {
+            console.error(error);
+            return res.status(400).json(err_resp(error.message));
+        }
+    }
+
+    static async get_calendar_list(req, res) {
+        try {
+            const id = req.user;
+            const user = await User.findById(id);
+            let their = []
+            if (user.external) {
+                their = await Calendar.findAllArray("_id", user.external);
+                their = their.filter(calendar =>
+                    calendar.editors && (user._id in calendar.editors)
+                );
+            }
+            const my = Calendar.findAll("owner_id", id);
+            return res.status(200).json({
+                success: true,
+                main_calendar: user.main_calendar,
+                external: their,
+                internal: await my,
+            });
+        } catch (error) {
+            console.error(error);
+            return res.status(400).json(err_resp(error.message));
+        }
+
+
+    };
+
+
+}

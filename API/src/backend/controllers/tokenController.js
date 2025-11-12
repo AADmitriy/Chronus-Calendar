@@ -20,6 +20,7 @@ export class TokenController {
         const token = authHeader.split(" ")[1];
         try {
             const payload = jwt.verify(token, this.TOKEN_KEY);
+
             return {
                 success: true,
                 payload
@@ -36,11 +37,12 @@ export class TokenController {
         }
         try {
             const payload = jwt.verify(refresh, key);
+            console.log(payload)
             delete payload.iat;
             delete payload.exp;
 
             try {
-                const user = await User.findById(payload.id);
+                const user = await User.findById(payload._id);
                 if (!user) {
                     return {
                         success: false,

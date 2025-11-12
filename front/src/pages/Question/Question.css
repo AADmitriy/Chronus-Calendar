@@ -1,15 +1,18 @@
 .question-page {
-    background-color: #1e1e1e;
-    color: #f0f0f0;
-    min-height: 100vh;
-    padding: 2rem;
+    background-color: #0a1929;
+    color: #e3f2fd;
+    min-height: calc(100vh - 200px);
+    padding: clamp(1rem, 3vw, 2rem);
+    padding-bottom: clamp(4rem, 8vw, 6rem);
     font-family: Arial, sans-serif;
+    flex: 1;
 }
 
 .question-page__header {
-    font-size: 2rem;
+    font-size: clamp(1.5rem, 4vw, 2rem);
     margin-bottom: 1.5rem;
     text-align: center;
+    color: #e3f2fd;
 }
 
 .question-page__form {
@@ -22,12 +25,20 @@
 
 .question-page__title,
 .question-page__content {
-    background-color: #2c2c2c;
-    color: #f0f0f0;
-    border: 1px solid #555;
+    background-color: #071320;
+    color: #e3f2fd;
+    border: 1px solid #1a3a52;
     border-radius: 6px;
-    padding: 0.5rem;
+    padding: 0.75rem;
     font-size: 1rem;
+    transition: all 0.3s;
+}
+
+.question-page__title:focus,
+.question-page__content:focus {
+    outline: none;
+    border-color: #1e90ff;
+    box-shadow: 0 0 8px rgba(30, 144, 255, 0.5);
 }
 
 .question-page__title {
@@ -41,8 +52,8 @@
 
 /* категории с прокруткой */
 .question-page__categories {
-    background-color: #2c2c2c;
-    border: 1px solid #555;
+    background-color: #071320;
+    border: 1px solid #1a3a52;
     border-radius: 6px;
     padding: 0.5rem;
     height: 160px;
@@ -57,13 +68,14 @@
     flex-direction: row;
     align-items: center;
     gap: 0.6rem;
-    padding: 0.3rem 0.5rem;
+    padding: 0.4rem 0.6rem;
     cursor: pointer;
-    transition: background-color 0.2s;
+    border-radius: 4px;
+    transition: all 0.2s;
 }
 
 .category-option:hover {
-    background-color: #333;
+    background-color: #102a43;
 }
 
 .category-option input[type="checkbox"] {
@@ -71,64 +83,70 @@
     height: 18px;
     margin: 0;
     cursor: pointer;
-    accent-color: #4a90e2;
+    accent-color: #1e90ff;
 }
 
 .category-option span {
-    color: #f0f0f0;
+    color: #e3f2fd;
     font-size: 1rem;
 }
 
 .question-page__submit {
-    background-color: #4a90e2;
+    background: linear-gradient(145deg, #1e90ff, #1a3a52);
     color: #fff;
-    border: none;
-    padding: 0.75rem;
+    border: 1px solid #1a3a52;
+    padding: 0.9rem;
     font-size: 1rem;
+    font-weight: 600;
     border-radius: 6px;
     cursor: pointer;
-    transition: background-color 0.2s;
+    transition: all 0.3s;
+    box-shadow: 2px 3px 8px rgba(0, 30, 63, 0.6);
 }
 
 .question-page__submit:hover {
-    background-color: #357ab8;
+    background: linear-gradient(145deg, #64b5f6, #1e90ff);
+    box-shadow: 2px 4px 12px rgba(30, 144, 255, 0.5);
+    transform: translateY(-2px);
 }
 
 .question-page_buttons {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    flex-wrap: wrap;
     gap: 12px;
     margin-top: 10px;
 }
 
 .question-page_buttons label {
     font-weight: 500;
-    color: #faf8f8;
+    color: #e3f2fd;
     display: flex;
     align-items: center;
     gap: 6px;
 }
 
 .question-page_buttons input[type="checkbox"] {
-    accent-color: #007bff;
+    accent-color: #1e90ff;
     width: 22px;
     height: 22px;
     cursor: pointer;
 }
 
 .question-page_buttons .clean-all {
-    background: #111;
-    color: #fff;
-    border: none;
+    background: linear-gradient(145deg, #102a43, #0d2137);
+    color: #e3f2fd;
+    border: 1px solid #1a3a52;
     padding: 8px 14px;
     border-radius: 6px;
     font-weight: 500;
     cursor: pointer;
-    transition: 0.2s ease;
+    transition: all 0.3s ease;
 }
 
 .question-page_buttons .clean-all:hover {
-    background: #222;
+    background: linear-gradient(145deg, #1a3a52, #102a43);
+    border-color: #1e90ff;
 }
 

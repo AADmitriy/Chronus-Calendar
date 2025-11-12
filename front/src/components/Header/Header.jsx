@@ -17,14 +17,18 @@ export default function Header() {
     const navigate = useNavigate();
     const loginModal = useSelector(state => state.auth.loginModal);
     const user = useSelector(state => state.auth.user);
-    const [avatar, setAvatar] = useState("/api/upload/placeholder.png");
+    const [avatar, setAvatar] = useState("https://avatarfiles.alphacoders.com/377/thumb-1920-377617.png");
     const [value, setValue] = useState("");
 
     async function logOut() {
-        await logoutUser().then(dispatch(logout())).catch(err => {
+        try {
+            await logoutUser();
+        } catch (err) {
+            console.error(err);
+        } finally {
             dispatch(logout());
-            console.error(err)
-        });
+            navigate("/");
+        }
     }
 
     const goToRegistration = () => {
@@ -36,16 +40,12 @@ export default function Header() {
     }, [dispatch]);
 
     useEffect(() => {
-        if (user?.profile_picture) {
-            setAvatar(`/api/upload/${user.profile_picture}`);
-        } else {
-            setAvatar('/api/upload/placeholder.png');
-        }
+        setAvatar('https://avatarfiles.alphacoders.com/377/thumb-1920-377617.png');
     }, [user]);
 
     const goToProfile = () => {
-        if (user?.id) {
-            dispatch(getProfile(user.id, "profile/getSuccess"));
+        if (user?._id) {
+            dispatch(getProfile(user._id, "profile/getSuccess"));
             navigate(`/profile`);
         } else {
             dispatch(showLoginModal(true));
@@ -86,7 +86,7 @@ export default function Header() {
                 </div>
                 <div className={styles.user} onClick={goToProfile}>
                     <img src={avatar} alt="User avatar" className={styles.avatar}/>
-                    <h5 className={styles.username}>{user ? user.full_name : "Not Authorized"}</h5>
+                    <h5 className={styles.username}>{user ? (user.full_name || user.login || "User") : "Not Authorized"}</h5>
                 </div>
             </div>
 </div>

@@ -4,12 +4,14 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background-color: #121212; /* почти черный */
-    width: 99%;
-    padding: 0.5rem 1rem;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.5);
-    min-height: 7.5rem;
-    border-radius: 0.5rem;
+    background: linear-gradient(145deg, #2d4a6f, #243447);
+    width: 100%;
+    padding: clamp(0.75rem, 2vw, 1.5rem);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    min-height: clamp(6rem, 10vh, 7.5rem);
+    border-radius: 0.75rem;
+    flex-wrap: wrap;
+    gap: 1.5rem;
 }
 
 .left {
@@ -17,19 +19,21 @@
     align-items: normal;
     flex-direction: column;
     gap: 1rem;
-    min-width: 30vw;
+    flex: 1 1 250px;
+    min-width: 200px;
     justify-content: left;
-    padding-left: 1.5rem;
+    padding-left: clamp(0.5rem, 2vw, 1.5rem);
 }
 
 .title {
-    font-size: 2.5rem;
-    color: #eee;
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    color: #e8f0f7;
     margin: 0;
     display: flex;
     min-width: fit-content;
-    white-space: normal;       /* перенос возможен */
-    word-break: break-word;    /* перенос слов при необходимости */
+    white-space: normal;
+    word-break: break-word;
+    font-weight: 600;
 }
 
 .menu{
@@ -40,64 +44,105 @@
 .menu h4 {
     margin: 0;
     cursor: pointer;
-    color: #aaa;
+    color: #b8d0e8;
     transition: color 0.2s;
 }
 
 .menu h4:hover {
-    color: #0f0; /* зеленый акцент */
+    color: #6bb3ff;
 }
 
 .right{
     display: flex;
-    flex-direction: row;
-    align-items: center;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 1rem;
+    flex: 1 1 auto;
 }
 
 .center {
     display: flex;
-    justify-content: flex-end; /* прижимает содержимое к правому краю */
-    width: fit-content;
-    margin-right: 2rem;
-    margin-bottom: 2.6rem;
+    justify-content: flex-end;
+    width: 100%;
+    max-width: 400px;
 }
 
 .userSection {
     display: flex;
     justify-content: flex-end;
     align-items: center;
-    gap: 1rem;
-    min-width: fit-content;
-}
-.buttons{
-    display: flex;
-    flex-direction: column;
+    gap: 1.5rem;
+    width: 100%;
 }
 
-.buttons > * {
-    margin: 0.5rem;
+.buttons{
+    display: flex;
+    flex-direction: row;
+    gap: 0.75rem;
+    align-items: center;
+}
+
+@media (max-width: 768px) {
+    .right {
+        align-items: stretch;
+    }
+    
+    .userSection {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .buttons {
+        flex-direction: column;
+    }
 }
 
 .user {
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
     align-items: center;
+    gap: 1rem;
     cursor: pointer;
-    color: #ddd;
+    color: #e8f0f7;
+    background: rgba(45, 74, 111, 0.3);
+    padding: 0.5rem 1rem;
+    border-radius: 10px;
+    border: 1px solid #3d5a7f;
+    transition: all 0.3s;
+}
+
+.user:hover {
+    background: rgba(61, 90, 127, 0.5);
+    border-color: #4a9eff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(74, 158, 255, 0.3);
 }
 
 .avatar {
-    width: 60px;
-    height: 80px;
+    width: 50px;
+    height: 50px;
+    min-width: 50px;
+    min-height: 50px;
     object-fit: cover;
-    border-radius: 5px;
-    margin-bottom: 0.2rem;
+    object-position: center;
+    border-radius: 50%;
+    border: 2px solid #4a9eff;
+    background-color: #243447;
+    display: block;
+    transition: all 0.3s;
+}
+
+.user:hover .avatar {
+    border-color: #6bb3ff;
+    box-shadow: 0 0 12px rgba(74, 158, 255, 0.5);
 }
 
 .username {
     margin: 0;
-    font-size: 0.85rem;
-    text-align: center;
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-align: left;
+    white-space: nowrap;
 }
 
 
@@ -106,76 +151,86 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 35px;
-    height: 35px;
-    font-size: 1.5rem; /* увеличенный домик */
-    color: #aaa;
-    border: 1px solid #555; /* тонкий бордер */
-    border-radius: 5px;
-    transition: all 0.2s;
+    width: 40px;
+    height: 40px;
+    font-size: 1.6rem;
+    color: #e8f0f7;
+    background: linear-gradient(145deg, #3d5a7f, #2d4a6f);
+    border: 1px solid #3d5a7f;
+    border-radius: 8px;
+    transition: all 0.3s;
     margin-right: 0.5rem;
 }
 
 .home:hover {
-    color: #0f0; /* зеленый акцент */
+    background: linear-gradient(145deg, #4a9eff, #3d7ecf);
+    border-color: #4a9eff;
+    box-shadow: 0 4px 12px rgba(74, 158, 255, 0.4);
+    transform: translateY(-2px);
 }
 
 .headerButton {
-    min-width: 90px;           /* одинаковая ширина */
-    padding: 0.4rem 0.8rem;    /* чуть меньше стандартного */
-    font-size: 0.85rem;        /* чуть меньше текста */
-    font-weight: 500;
-    border-radius: 5px;
-    border: 1px solid #333;
-    background-color: #1a1a1a;
-    color: #eee;
-    box-shadow: 1px 2px 5px rgba(0,0,0,0.5);
+    min-width: 90px;
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border-radius: 8px;
+    border: 1px solid #3d5a7f;
+    background: linear-gradient(145deg, #3d5a7f, #2d4a6f);
+    color: #e8f0f7;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: all 0.3s ease;
 }
 
 .headerButton:hover {
-    background-color: #222;
-    box-shadow: 1px 3px 8px rgba(0,0,0,0.7);
-    border-color: #0f0; /* зеленый акцент на hover */
+    background: linear-gradient(145deg, #4a9eff, #3d7ecf);
+    box-shadow: 0 4px 12px rgba(74, 158, 255, 0.4);
+    border-color: #4a9eff;
+    transform: translateY(-2px);
 }
 
 
 .searchInput {
-    padding: 0.4rem 0.8rem;
-    font-size: 0.85rem;
-    border-radius: 5px;
-    border: 1px solid #333;
-    background-color: #1a1a1a;
-    color: #eee;
-    box-shadow: inset 1px 2px 4px rgba(0,0,0,0.5);
-    transition: all 0.2s;
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+    border-radius: 8px;
+    border: 1px solid #3d5a7f;
+    background-color: #243447;
+    color: #e8f0f7;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s;
+}
+
+.searchInput::placeholder {
+    color: #8a9eb3;
 }
 
 .searchInput:focus {
     outline: none;
-    border-color: #0f0; /* зелёный акцент */
-    box-shadow: inset 1px 2px 5px rgba(0,0,0,0.7);
+    border-color: #4a9eff;
+    background-color: #2d4a6f;
+    box-shadow: 0 0 12px rgba(74, 158, 255, 0.3);
 }
 
 .searchButton {
     margin-top: 1rem;
     min-width: 90px;
-    padding: 0.35rem 0.8rem;
-    margin-left: 0.2rem;
-    font-size: 0.85rem;
-    font-weight: 500;
-    border-radius: 5px;
-    border: 1px solid #333;
-    background-color: #1a1a1a;
-    color: #eee;
-    box-shadow: 1px 2px 5px rgba(0,0,0,0.5);
+    padding: 0.5rem 1rem;
+    margin-left: 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border-radius: 8px;
+    border: 1px solid #3d5a7f;
+    background: linear-gradient(145deg, #4a9eff, #3d7ecf);
+    color: #fff;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: all 0.3s ease;
 }
 
 .searchButton:hover {
-    background-color: #222;
-    box-shadow: 1px 3px 8px rgba(0,0,0,0.7);
-    border-color: #0f0; /* зелёный акцент */
+    background: linear-gradient(145deg, #6bb3ff, #4a9eff);
+    box-shadow: 0 4px 12px rgba(74, 158, 255, 0.5);
+    transform: translateY(-2px);
 }
