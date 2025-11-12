@@ -60,3 +60,43 @@ export async function refreshToken() {
   }
   return res.json();
 }
+
+export const requestPasswordReset = async (email) => {
+  const res = await fetch("/api/auth/password-reset", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    credentials: "include", // Required for cookies (registration_token)
+    body: JSON.stringify({ email }),
+  });
+  try {
+    if (res.status === 400 || res.status === 404 || res.ok) {
+      return await res.json();
+    }
+    // Non-JSON responses (like text/plain on 500)
+    const text = await res.text().catch(() => "");
+    return { success: false, message: text || res.statusText };
+  } catch (_) {
+    const text = await res.text().catch(() => "");
+    return { success: false, message: text || res.statusText };
+  }
+};
+
+export const confirmPasswordReset = async (code, password) => {
+  const res = await fetch("/api/auth/password-reset/confirm", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    credentials: "include", // Required for cookies (registration_token)
+    body: JSON.stringify({ code: Number(code), password }),
+  });
+  try {
+    if (res.status === 400 || res.status === 401 || res.ok) {
+      return await res.json();
+    }
+    // Non-JSON responses (like text/plain on 500)
+    const text = await res.text().catch(() => "");
+    return { success: false, message: text || res.statusText };
+  } catch (_) {
+    const text = await res.text().catch(() => "");
+    return { success: false, message: text || res.statusText };
+  }
+};

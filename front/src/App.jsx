@@ -13,6 +13,7 @@ import SearchPage from "./pages/Search/SearcPage.jsx";
 import Footer from "./components/Futer/Footer.jsx";
 import DayCalendarPage from './pages/DayCalendar/DayCalendar';
 import WeekCalendarPage from './pages/WeekCalendar/WeekCalendarPage';
+import PasswordRecoveryPage from './pages/PasswordRecoveryPage/PasswordRecoveryPage.jsx';
 
 
 
@@ -28,6 +29,7 @@ function App(){
                         <Route path="/" element={<Home />} />
                         <Route path="/profile" element={<ProfilePage />} />
                         <Route path="/registration" element={<RegistrationPage />} />
+                        <Route path="/password-recovery" element={<PasswordRecoveryPage />} />
                         <Route path="/question" element={<AskQuestionPage />} />
                         <Route path="/search" element={<SearchPage />} />
                         <Route path="/question/:id" element={<QuestionPage />} />
