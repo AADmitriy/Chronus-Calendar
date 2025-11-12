@@ -1,10 +1,7 @@
 import styles from "../../styles/TimeLabels.module.css"
+import { formatHourLabel } from "../../utils/time_functions"
 
-function formatHourLabel(h) {
-    const hour12 = h % 12 === 0 ? 12 : h % 12;
-    const ampm = h < 12 ? 'AM' : 'PM';
-    return `${hour12}${ampm}`;
-}
+
 
 
 export default function TimeLabels({date=new Date()}) {

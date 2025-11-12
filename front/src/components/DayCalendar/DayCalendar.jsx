@@ -2,16 +2,14 @@ import styles from "../../styles/DayCalendar.module.css"
 import { useRef, useState } from "react";
 import TimeLabels from "../TimeLabels/TimeLabels";
 import CalendarEvent from "../CalendarEvent/CalendarEvent";
+import EventPopup from "../EventPopup/EventPopup";
+import { get_name_of_week_day } from "../../utils/time_functions"
 
-function formatTimeFromMinutes(minutes) {
-    const hour = Math.floor(minutes / 60);
-    const min = minutes % 60;
-    return `${hour}:${min.toString().padStart(2, "0")}`;
-}
   
 
 export default function DayCalendar({first_row = false, only_day_grid=false, date = new Date()}) {
     const [events, setEvents] = useState([])
+    const [popupEvent, setPopupEvent] = useState(null)
     const gridRef = useRef(null);
 
     const startHour = 1
@@ -22,10 +20,11 @@ export default function DayCalendar({first_row = false, only_day_grid=false, dat
         hours.push(h)
     }
 
-    const weekday = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+    // const weekday = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
 
     const day_of_month = date.getDate()
-    const day = weekday[date.getDay()];
+    // const day = weekday[date.getDay()];
+    const day = get_name_of_week_day(date)
 
 
     const handleCreateEvent = (e) => {
@@ -59,10 +58,12 @@ export default function DayCalendar({first_row = false, only_day_grid=false, dat
 
         const newEvent = {
             id: crypto.randomUUID(),
+            date: date,
             startMinutes: snappedMinutes,
             endMinutes: endMinutes,
             y: gridPadding + (snappedMinutes / 60) * slotHeight,
-            height: slotHeight / 2 - slotPadding, // 30 min duration
+            height: slotHeight / 2 - slotPadding, // 30 min duration,
+            isPopupOpen: false
         };
         console.log(newEvent)
 
@@ -84,15 +85,8 @@ export default function DayCalendar({first_row = false, only_day_grid=false, dat
                             <CalendarEvent 
                               event={event}
                               setEvents={setEvents}
+                              setPopupEvent={setPopupEvent}
                             />
-                        // <div className={styles.event}
-                        //     key={event.id}
-                        //     style={{ top: event.y, height: event.height }}>
-                        //     {event.label}
-                        //     <div className={styles.resizeHandle}
-                        //         onMouseDown={(e) => startResize(e, event.id)}
-                        //     />
-                        // </div>
                         ))}
                     </div>
                     <div className={styles.create_event_area} ref={gridRef} onClick={handleCreateEvent}></div>
@@ -101,6 +95,27 @@ export default function DayCalendar({first_row = false, only_day_grid=false, dat
                         </div>
                     ))}
                 </div>
+                {popupEvent ? 
+                <EventPopup 
+                  event={popupEvent}
+                  onClose={() => {
+                    setEvents(events =>
+                        events.map(ev =>
+                        ev.id === popupEvent.id
+                          ? {
+                              ...ev,
+                              isPopupOpen: false
+                            }
+                          : ev
+                      )
+                    );
+                    setPopupEvent(null);
+                  }}
+                  onDelete={() => {
+                    setEvents(events.filter(event => event.id !== popupEvent.id));
+                    setPopupEvent(null);
+                }}/> 
+                : ""}
             </div>
         </div>
     )

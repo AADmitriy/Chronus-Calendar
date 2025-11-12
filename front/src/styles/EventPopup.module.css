@@ -1,0 +1,74 @@
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.0);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+  
+.popup {
+    background: #f0f4f9;
+    color: #1f1f1f;
+    padding: 0;
+    border-radius: 10px;
+    /* width: 260px; */
+    width: fit-content;
+    display: flex;
+    flex-direction: column;
+}
+
+.popup_buttons {
+    display: flex;
+    justify-content: end;
+    padding: 6px 12px;
+    padding-bottom: 0;
+}
+
+.popup_buttons button {
+    background: transparent;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    fill: currentColor;
+    padding: 10px;
+    width: 40px;
+    height: 40px;
+    border-radius: 100px;
+}
+
+.popup_buttons button:hover {
+    background-color: #dde0e3;
+}
+
+.popup_buttons button svg {
+    width: 20px;
+    height: 20px;
+}
+
+.popup_buttons button:last-child {
+    margin-left: .5rem;
+}
+
+.popup_text_info {
+    padding: 0 28px 16px;
+}
+
+.popup_header {
+    font-size: 1.375rem;
+    margin: 0;
+}
+
+.date_of_event {
+    font-size: .875rem;
+}
+
+.event_participants {
+    margin-top: .5rem;
+    display: flex;
+    gap: .6rem;
+    flex-direction: row;
+    justify-content: start;
+    align-items: center;
+}
