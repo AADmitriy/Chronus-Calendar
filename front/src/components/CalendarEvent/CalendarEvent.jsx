@@ -1,15 +1,11 @@
 import styles from "./CalendarEvent.module.css"
 import { useRef } from 'react'
 import { formatTimeFromMinutes } from "../../utils/time_functions"
-import { calculate_resize } from "../../utils/slot_position_functions";
+import { calculate_resize, calculate_drag } from "../../utils/slot_position_functions";
 
 
 
 export default function CalendarEvent({event, setEvents, setPopupEvent}) {
-    const snapMinutes = 30;
-    const slotHeight = 48;
-    const slotPadding = 8;
-
     const change_event = (event_to_change, key_values) => {
         setEvents(events =>
             events.map(event =>
@@ -22,7 +18,6 @@ export default function CalendarEvent({event, setEvents, setPopupEvent}) {
           )
         );
     }
-
 
     // ========================== Prevent accidental opening of popup ==========================
     const isDraggingRef = useRef(false);
@@ -122,25 +117,20 @@ export default function CalendarEvent({event, setEvents, setPopupEvent}) {
         }
         if (!dragEventId) return;
       
-        const deltaY = e.clientY - dragStartY;
-        let newY = dragOriginalTop + deltaY;
-      
-        let minutes = (newY / slotHeight) * 60;
-      
-        let snappedMinutes = Math.max(
-            Math.round(minutes / snapMinutes) * snapMinutes,
-            0
-        );
-        const endMinutes = event.endMinutes + (snappedMinutes - event.startMinutes)
+        const {
+            startMinutes,
+            endMinutes,
+            y
+        } = calculate_drag(dragStartY, e.clientY, dragOriginalTop, event)
 
         if (endMinutes > 24 * 60) {
             return;
         }
       
         change_event(event, {
-            "startMinutes": snappedMinutes,
+            "startMinutes": startMinutes,
             "endMinutes": endMinutes,
-            "y": (snappedMinutes / 60) * slotHeight
+            "y": y
         })
     }
       

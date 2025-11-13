@@ -36,5 +36,23 @@ export function calculate_resize(dragEvent, startY, startMinutes, startHeight) {
         endMinutes: endMinutes,
         height: height
     }
+}
 
+export function calculate_drag(dragStartY, eventClientY, dragOriginalTop, event) {
+    const deltaY = eventClientY - dragStartY;
+    let newY = dragOriginalTop + deltaY;
+    
+    let minutes = (newY / slotHeight) * 60;
+    
+    let snappedMinutes = Math.max(
+        Math.round(minutes / snapMinutes) * snapMinutes,
+        0
+    );
+    const endMinutes = event.endMinutes + (snappedMinutes - event.startMinutes)
+
+    return {
+        "startMinutes": snappedMinutes,
+        "endMinutes": endMinutes,
+        "y": (snappedMinutes / 60) * slotHeight
+    }
 }
