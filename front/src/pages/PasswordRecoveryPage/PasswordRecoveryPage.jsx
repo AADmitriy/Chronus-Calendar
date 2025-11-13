@@ -8,11 +8,21 @@ export default function PasswordRecoveryPage() {
 
     return (
         <div className="registration-page">
-            <div style={{ display: step === "request" ? "block" : "none" }}>
+            <div 
+                className="form-step"
+                style={{ 
+                    display: step === "request" ? "block" : "none"
+                }}
+            >
                 <PasswordResetForm onSubmit={() => setStep("confirm")} />
             </div>
 
-            <div style={{ display: step === "confirm" ? "block" : "none" }}>
+            <div 
+                className="form-step"
+                style={{ 
+                    display: step === "confirm" ? "block" : "none"
+                }}
+            >
                 <PasswordResetConfirmForm onBack={() => setStep("request")} />
             </div>
         </div>

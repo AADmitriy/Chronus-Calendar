@@ -5,6 +5,8 @@ import {User} from "../models/userModel.js";
 import {EmailModel} from "../models/emailModel.js";
 import {TokenController} from "./tokenController.js";
 import {Calendar} from "../models/calendarModel.js";
+import {validate} from "../middlewares/validateLogin.js";
+import {validEmail} from "../middlewares/validateEmail.js";
 
 
 const SECRET_KEY = Buffer.from("supersecretkey123456789012345665", "utf-8");
@@ -210,47 +212,44 @@ export class AuthController {
 
         return res.status(200).json({success: true, message: "Logged out"});
     }
-    //
-    //
-    // static async password_reset(req, res) {
-    //
-    //     if (!(req.body["email"] && validate(req.body["email"], validEmail))) {
-    //         return res.status(400).json(err_resp('Invalid Email'));
-    //     }
-    //     let userPromise = User.findByUnique("email", req.body["email"], ["id"],);
-    //     const code = Math.floor(100000 + Math.random() * 900000);
-    //     const expires = Date.now() + 10 * 60 * 1000
-    //     const user_id = await userPromise;
-    //     if (!user_id) {
-    //         return res.status(404).json(err_resp('User not found'));
-    //     }
-    //     const token = encrypt({code: code, expires: expires, id: user_id.id});
-    //     return await AuthController.__sendMail(req, res, token, code, true);
-    // }
-    //
-    //
-    // static async confirmReset(req, res) {
-    //     const info = AuthController.__checkCode(req, res);
-    //     if (!info.success) {
-    //         return res.status(401).json(info);
-    //     }
-    //     const pass_hash = await bcrypt.hash(req.body.password, saltRounds);
-    //     const user = new User({password: pass_hash});
-    //     try {
-    //         const result = await user.update(info.user_info.id);
-    //         if (result.success) {
-    //             return res.status(200).json(success_resp(result.result));
-    //         } else {
-    //             return res.status(400).json(err_resp(result.result));
-    //         }
-    //     } catch (error) {
-    //         console.error(error);
-    //         return res.status(400).json(err_resp(error.message));
-    //     }
-    //
-    // }
-    //
-    //
+
+
+    static async password_reset(req, res) {
+        if (!(req.body["email"] && validate(req.body["email"], validEmail))) {
+            return res.status(400).json(err_resp('Invalid Email'));
+        }
+        const user = await User.findByUnique("email", req.body["email"]);
+        const code = Math.floor(100000 + Math.random() * 900000);
+        const expires = Date.now() + 10 * 60 * 1000;
+        if (!user) {
+            return res.status(404).json(err_resp('User not found'));
+        }
+        const token = encrypt({code: code, expires: expires, id: user._id.toString()});
+        return await AuthController.__sendMail(req, res, token, code, true);
+    }
+
+
+    static async confirmReset(req, res) {
+        const info = AuthController.__checkCode(req, res);
+        if (!info.success) {
+            return res.status(401).json(info);
+        }
+        const pass_hash = await bcrypt.hash(req.body.password, saltRounds);
+        const user = new User({password: pass_hash});
+        try {
+            const result = await user.update(info.user_info.id);
+            if (result.modifiedCount > 0 || result.matchedCount > 0) {
+                return res.status(200).json(success_resp('Password has been reset successfully'));
+            } else {
+                return res.status(400).json(err_resp('Failed to update password'));
+            }
+        } catch (error) {
+            console.error(error);
+            return res.status(400).json(err_resp(error.message));
+        }
+    }
+
+
     static async check_login(req, res) {
         if (req.query.login && await User.findByUnique("login", req.query.login, ["_id"]))
             return res.status(200).json(err_resp('User already exists'));

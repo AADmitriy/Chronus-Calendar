@@ -61,7 +61,8 @@ export default function PasswordResetConfirmForm({onBack}) {
             <form ref={formRef} className="registration-form confirmation-form" onSubmit={handleSubmit}>
                 <h2>Confirm Password Reset</h2>
                 <div className="info">
-                    Enter the code sent to your email and your new password.
+                    Reset code has been successfully sent to your email.
+                    Please check your e-mail and enter the code along with your new password.
                 </div>
                 <label className="field">
                     <span className="label-text">Confirmation Code</span>
