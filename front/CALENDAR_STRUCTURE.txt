@@ -1,0 +1,152 @@
+Google Calendar UI - Component Structure
+==========================================
+
+📁 front/src/
+│
+├── 📁 components/
+│   │
+│   ├── 📁 GoogleCalendarLayout/
+│   │   ├── GoogleCalendarLayout.jsx          [Main Container]
+│   │   └── GoogleCalendarLayout.module.css
+│   │
+│   ├── 📁 GoogleCalendarTopBar/
+│   │   ├── GoogleCalendarTopBar.jsx          [Top Header Bar]
+│   │   └── GoogleCalendarTopBar.module.css
+│   │       • Hamburger Menu
+│   │       • Logo & "Calendar" Title
+│   │       • "Today" Button
+│   │       • Navigation Arrows (< >)
+│   │       • Month/Year Display
+│   │       • Search, Support, Settings Icons
+│   │       • View Selector Dropdown
+│   │       • Google Apps Menu
+│   │       • Profile Icon
+│   │
+│   ├── 📁 GoogleCalendarSidebar/
+│   │   ├── GoogleCalendarSidebar.jsx         [Left Sidebar]
+│   │   └── GoogleCalendarSidebar.module.css
+│   │       • "Create" Button (pill-shaped)
+│   │       • Mini Calendar
+│   │       • "Search for people" Field
+│   │       • "Reservation pages" Section
+│   │       • "My calendars" Section
+│   │       • "Other calendars" Section
+│   │
+│   ├── 📁 MiniCalendar/
+│   │   ├── MiniCalendar.jsx                  [Month Calendar Widget]
+│   │   └── MiniCalendar.module.css
+│   │       • Month/Year Navigation
+│   │       • Calendar Grid (S M T W T F S)
+│   │       • Current Date Highlighting
+│   │       • Date Selection
+│   │
+│   └── 📁 DayCalendar/
+│       ├── DayCalendar.jsx                   [Hourly Timeline View]
+│       └── DayCalendar.module.css
+│           • Time Labels (1-24 hours)
+│           • Event Creation Area
+│           • Event Display
+│           • Event Popup Integration
+│
+├── 📁 pages/
+│   └── 📁 DayCalendar/
+│       └── DayCalendar.jsx                   [Page Component]
+│           → Imports GoogleCalendarLayout
+│
+└── GOOGLE_CALENDAR_UI.md                     [Documentation]
+
+
+COMPONENT HIERARCHY
+===================
+
+GoogleCalendarLayout
+├── GoogleCalendarTopBar
+│   ├── Hamburger Menu Button
+│   ├── Logo Section
+│   ├── Today Button
+│   ├── Navigation Controls
+│   ├── Date Display
+│   ├── Action Icons
+│   ├── View Selector
+│   └── Profile Menu
+│
+├── GoogleCalendarSidebar
+│   ├── Create Button
+│   ├── MiniCalendar
+│   │   └── Calendar Grid
+│   ├── Search Field
+│   ├── Reservation Pages Section
+│   ├── My Calendars Section
+│   │   └── Calendar List Items
+│   └── Other Calendars Section
+│       └── Calendar List Items
+│
+└── DayCalendar (Main Content)
+    ├── TimeLabels
+    ├── Day Grid
+    ├── Events Container
+    └── EventPopup
+
+
+ROUTING
+=======
+
+URL: /calendar
+→ DayCalendarPage
+  → GoogleCalendarLayout
+    → All Google Calendar UI Components
+
+
+COLOR PALETTE
+=============
+
+Primary Blue:    #1a73e8
+Primary Red:     #ea4335
+Primary Green:   #34a853
+Primary Yellow:  #fbbc04
+
+Text Dark:       #3c4043
+Text Medium:     #5f6368
+Text Light:      #70757a
+
+Border:          #dadce0
+Hover BG:        #f1f3f4
+Selected BG:     #e8f0fe
+
+Background:      #ffffff
+
+
+FEATURES
+========
+
+✅ Responsive layout
+✅ Date navigation (prev/next day)
+✅ Today button
+✅ Mini calendar date selection
+✅ View selector dropdown
+✅ Collapsible sidebar
+✅ Collapsible calendar sections
+✅ Event creation and display
+✅ Hover effects and transitions
+✅ Material Design styling
+✅ Icon buttons with SVG graphics
+
+
+INTEGRATION
+===========
+
+The new Google Calendar UI integrates seamlessly with:
+- Existing DayCalendar component
+- CalendarEvent component
+- EventPopup component
+- Time utility functions
+- Event management system
+
+
+ACCESS
+======
+
+Navigate to: http://localhost:5173/calendar
+(or your configured dev server URL)
+
+
