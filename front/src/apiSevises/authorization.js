@@ -5,10 +5,17 @@ export const login = async (username, password) => {
     credentials: "include", // Required for cookies (refresh_token)
     body: JSON.stringify({login: username, password:password }),
   });
-  if (res.status === 401 || res.ok) {
-    return await res.json();
+  try {
+    if (res.status === 401 || res.ok) {
+      return await res.json();
+    }
+    // Non-JSON responses (like text/plain on 500)
+    const text = await res.text().catch(() => "");
+    return { success: false, message: text || res.statusText };
+  } catch (_) {
+    const text = await res.text().catch(() => "");
+    return { success: false, message: text || res.statusText };
   }
-  throw new Error(res.statusText);
 };
 
 export const registration = async (payload) => {
@@ -18,10 +25,17 @@ export const registration = async (payload) => {
     credentials: "include", // Required for cookies (registration_token)
     body: JSON.stringify(payload),
   });
-  if (res.status === 400 || res.ok) {
-    return await res.json();
+  try {
+    if (res.status === 400 || res.ok) {
+      return await res.json();
+    }
+    // Non-JSON responses (like text/plain on 500)
+    const text = await res.text().catch(() => "");
+    return { success: false, message: text || res.statusText };
+  } catch (_) {
+    const text = await res.text().catch(() => "");
+    return { success: false, message: text || res.statusText };
   }
-  throw new Error(res.statusText);
 };
 
 export const confirmEmail = async (payload) => {
@@ -31,10 +45,17 @@ export const confirmEmail = async (payload) => {
     credentials: "include", // Required for cookies (registration_token)
     body: JSON.stringify(payload),
   });
-  if (res.status === 400 || res.status === 401 || res.ok) {
-    return await res.json();
+  try {
+    if (res.status === 400 || res.status === 401 || res.ok) {
+      return await res.json();
+    }
+    // Non-JSON responses (like text/plain on 500)
+    const text = await res.text().catch(() => "");
+    return { success: false, message: text || res.statusText };
+  } catch (_) {
+    const text = await res.text().catch(() => "");
+    return { success: false, message: text || res.statusText };
   }
-  throw new Error(res.statusText);
 };
 
 export const logoutUser = async () => {
@@ -42,10 +63,17 @@ export const logoutUser = async () => {
     method: "POST",
     credentials: "include", // Required for cookies (refresh_token)
   });
-  if (res.status === 400 || res.status === 401 || res.ok) {
-    return await res.json();
+  try {
+    if (res.status === 400 || res.status === 401 || res.ok) {
+      return await res.json();
+    }
+    // Non-JSON responses (like text/plain on 500)
+    const text = await res.text().catch(() => "");
+    return { success: false, message: text || res.statusText };
+  } catch (_) {
+    const text = await res.text().catch(() => "");
+    return { success: false, message: text || res.statusText };
   }
-  throw new Error(res.statusText);
 };
 
 
@@ -60,3 +88,43 @@ export async function refreshToken() {
   }
   return res.json();
 }
+
+export const requestPasswordReset = async (email) => {
+  const res = await fetch("/api/auth/password-reset", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    credentials: "include", // Required for cookies (registration_token)
+    body: JSON.stringify({ email }),
+  });
+  try {
+    if (res.status === 400 || res.status === 404 || res.ok) {
+      return await res.json();
+    }
+    // Non-JSON responses (like text/plain on 500)
+    const text = await res.text().catch(() => "");
+    return { success: false, message: text || res.statusText };
+  } catch (_) {
+    const text = await res.text().catch(() => "");
+    return { success: false, message: text || res.statusText };
+  }
+};
+
+export const confirmPasswordReset = async (code, password) => {
+  const res = await fetch("/api/auth/password-reset/confirm", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    credentials: "include", // Required for cookies (registration_token)
+    body: JSON.stringify({ code: Number(code), password }),
+  });
+  try {
+    if (res.status === 400 || res.status === 401 || res.ok) {
+      return await res.json();
+    }
+    // Non-JSON responses (like text/plain on 500)
+    const text = await res.text().catch(() => "");
+    return { success: false, message: text || res.statusText };
+  } catch (_) {
+    const text = await res.text().catch(() => "");
+    return { success: false, message: text || res.statusText };
+  }
+};

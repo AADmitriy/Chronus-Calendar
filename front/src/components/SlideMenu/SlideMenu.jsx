@@ -15,6 +15,7 @@ export default function SlideMenu({ navigate }) {
             <div className={`${styles.slidePanel} ${open ? styles.open : ""}`}>
                 <Button onChange={() => navigate("/")}>Home</Button>
                 <Button onChange={() => navigate("/search")}>Search</Button>
+                <AuthorizedButton onChange={() => navigate("/calendar")}>Calendar</AuthorizedButton>
                 <AuthorizedButton onChange={() => navigate("/profile")}>Profile</AuthorizedButton>
             </div>
         </div>

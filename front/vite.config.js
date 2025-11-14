@@ -7,7 +7,12 @@ export default defineConfig({
   plugins: [react(), svgr()],
   server: {
     proxy: {
-      '/api': 'http://host.docker.internal:3001'    }
+      '/api': {
+        target: 'http://host.docker.internal:3001',
+        changeOrigin: true,
+        secure: false
+      }
+    }
 
   }
 })

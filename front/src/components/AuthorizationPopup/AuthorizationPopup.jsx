@@ -3,6 +3,7 @@ import {useState} from "react";
 import {useDispatch} from "react-redux";
 import {loginSuccess} from "../../store/authSlice.js";
 import {createPortal} from "react-dom";
+import {useNavigate} from "react-router-dom";
 import styles from "./AuthorizationPopup.module.css";
 
 export default function AuthorizationPopup({onClose}) {
@@ -10,6 +11,7 @@ export default function AuthorizationPopup({onClose}) {
     const [password, setPassword] = useState("");
     const [error, setError] = useState("");
     const dispatch = useDispatch();
+    const navigate = useNavigate();
 
     const handleLogin = async (e) => {
         e.preventDefault();
@@ -60,6 +62,26 @@ export default function AuthorizationPopup({onClose}) {
                         </button>
                     </div>
                     {error && <p className={styles.error}>{error}</p>}
+                    <div style={{ marginTop: '0.5rem', textAlign: 'center' }}>
+                        <a 
+                            href="/password-recovery" 
+                            onClick={(e) => {
+                                e.preventDefault();
+                                onClose();
+                                navigate("/password-recovery");
+                            }}
+                            style={{ 
+                                color: '#4a9eff', 
+                                textDecoration: 'none',
+                                fontSize: '0.9rem',
+                                cursor: 'pointer'
+                            }}
+                            onMouseEnter={(e) => e.target.style.textDecoration = 'underline'}
+                            onMouseLeave={(e) => e.target.style.textDecoration = 'none'}
+                        >
+                            Forgot Password?
+                        </a>
+                    </div>
                 </form>
 
             </div>
