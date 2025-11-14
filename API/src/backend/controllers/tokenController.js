@@ -7,8 +7,8 @@ export class TokenController {
 
     static createTokens(payload, key = this.TOKEN_KEY) {
         return {
-            access: jwt.sign(payload, key, {expiresIn: "1m"}),
-            refresh: jwt.sign(payload, key, {expiresIn: "7m"})
+            access: jwt.sign(payload, key, {expiresIn: "10m"}),
+            refresh: jwt.sign(payload, key, {expiresIn: "60m"})
         }
     }
 

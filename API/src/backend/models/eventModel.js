@@ -6,4 +6,5 @@ export class Event extends Model{
     constructor(objAttrs = {}) {
         super(objAttrs);
     }
+
 }

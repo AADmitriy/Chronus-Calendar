@@ -5,6 +5,18 @@ import {Event} from "../models/eventModel.js";
 
 
 export class CalendarController {
+    static async delete_event(req, res) {
+        if (!["owner", "editor"].includes(req.role)) {
+            return res.status(401).json(err_resp("Permission denied"));
+        }
+        try {
+            const result = await Event.deleteById(req.params.event_id);
+            return res.status(200).json(result);
+        } catch (error) {
+            return res.status(400).json(err_resp(error.message));
+        }
+
+    };
     static async get_events(req, res) {
         try {
             if (req.query.id) {
@@ -37,6 +49,27 @@ export class CalendarController {
             return res.status(400).json(err_resp(error.message));
         }
     };
+
+    static async update_event(req, res) {
+        if (!["owner", "editor"].includes(req.role)) {
+            return res.status(401).json(err_resp("Permission denied"));
+        }
+        try {
+            req.body._id = req.params.event_id;
+            const newEvent = new Event(req.body)
+            const result = await newEvent.update(req.params.event_id);
+            if (result?.modifiedCount === 0) {
+                return res.status(200).json({success: true, updated_fields: 0});
+            }
+            return res.status(200).json({success: true, updated_fields: newEvent});
+        } catch (error) {
+            console.error(error);
+            return res.status(400).json(err_resp(error.message));
+        }
+    };
+
+
+
 
     static async create(req, res) {
         try {
