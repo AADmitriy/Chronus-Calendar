@@ -18,7 +18,7 @@
     display: block;
     position: relative;
     text-wrap-mode: nowrap;
-    top: -28px;
+    top: -38px;
     right: -10px;
 }
 
@@ -39,7 +39,7 @@
 .time_label span {
     display: block;
     position: relative;
-    top: -12px;
+    top: -28px;
 }
 
 .separator {

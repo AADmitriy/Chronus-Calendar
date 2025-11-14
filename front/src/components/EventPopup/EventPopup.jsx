@@ -5,24 +5,14 @@ import CloseIcon from '../../svgs/Close.svg?react';
 import EventIcon from '../../svgs/Event.svg?react';
 
 import { 
-    get_name_of_week_day, 
-    get_name_of_month,
-    formatTimeFromMinutes
+    beautify_date,
+    formatTimeRangeMinutes
 } from "../../utils/time_functions";
-
-function beautify_date(date) {
-    const day_of_month = date.getDate()
-    const day_of_week = get_name_of_week_day(date)
-    const monthName = get_name_of_month(date);
-
-    return `${day_of_week}, ${day_of_month} ${monthName}`
-}
 
 
 export default function EventPopup({event, onClose, onDelete}) {
     const date_label = beautify_date(event.date) + " " 
-                       + formatTimeFromMinutes(event.startMinutes) + " - " 
-                       + formatTimeFromMinutes(event.endMinutes)
+                       + formatTimeRangeMinutes(event.startMinutes, event.endMinutes)
     return (
     <div className={styles.overlay}>
       <div className={styles.popup}>

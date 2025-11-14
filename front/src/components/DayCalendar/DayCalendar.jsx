@@ -3,6 +3,7 @@ import { useRef, useState } from "react";
 import TimeLabels from "../TimeLabels/TimeLabels";
 import CalendarEvent from "../CalendarEvent/CalendarEvent";
 import EventPopup from "../EventPopup/EventPopup";
+import EventCreationPopup from "../EventCreationPopup/EventCreationPopup";
 import { get_name_of_week_day } from "../../utils/time_functions"
 import { calculate_slot_parameters } from "../../utils/slot_position_functions"
 
@@ -11,6 +12,7 @@ import { calculate_slot_parameters } from "../../utils/slot_position_functions"
 export default function DayCalendar({first_row = false, only_day_grid=false, date = new Date()}) {
     const [events, setEvents] = useState([])
     const [popupEvent, setPopupEvent] = useState(null)
+    const [eventInCreation, setEventInCreation] = useState(null)
     const gridRef = useRef(null);
 
     const startHour = 1
@@ -51,11 +53,13 @@ export default function DayCalendar({first_row = false, only_day_grid=false, dat
             endMinutes: endMinutes,
             y: y,
             height: height,
-            isPopupOpen: false
+            isPopupOpen: false,
+            header: ""
         };
         console.log(newEvent)
 
         setEvents(prev => [...prev, newEvent]);
+        setEventInCreation(newEvent)
     }
 
     const day_grid = (
@@ -103,6 +107,29 @@ export default function DayCalendar({first_row = false, only_day_grid=false, dat
                     setEvents(events.filter(event => event.id !== popupEvent.id));
                     setPopupEvent(null);
                 }}/> 
+                : ""}
+                {eventInCreation ?
+                <EventCreationPopup
+                  event={eventInCreation}
+                  onClose={() => {
+                    setEvents(events.filter(event => event.id !== eventInCreation.id));
+                    setEventInCreation(null);
+                  }}
+                  onHeaderChange={(e) => {
+                    setEvents(events =>
+                        events.map(ev =>
+                        ev.id === eventInCreation.id
+                          ? {
+                              ...ev,
+                              header: e.target.value
+                            }
+                          : ev
+                      )
+                    );
+                  }}
+                  onSave={() => {
+                    setEventInCreation(null);
+                  }}/>
                 : ""}
             </div>
         </div>
