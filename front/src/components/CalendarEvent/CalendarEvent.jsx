@@ -1,7 +1,7 @@
 import styles from "./CalendarEvent.module.css"
 import { useRef } from 'react'
-import { formatTimeFromMinutes } from "../../utils/time_functions"
-import { calculate_resize, calculate_drag } from "../../utils/slot_position_functions";
+import { formatTimeFromMinutes, formatTimeRangeMinutes } from "../../utils/time_functions"
+import { calculate_resize, calculate_drag, calculate_header_height } from "../../utils/slot_position_functions";
 
 
 
@@ -140,9 +140,17 @@ export default function CalendarEvent({event, setEvents, setPopupEvent}) {
         document.removeEventListener("mouseup", stopDrag);
     }
 
+    const is_event_small = (event.endMinutes - event.startMinutes) <= 30;
+
+    const event_header = (event.header === "" ? "(No header)" : event.header)
+                         + (is_event_small ? "," : "")
+    const event_time_range = formatTimeRangeMinutes(event.startMinutes, event.endMinutes);
+    const max_header_height = calculate_header_height(event.startMinutes, event.endMinutes)
+    
+
 
     return (
-        <div className={styles.event}
+        <div className={`${styles.event} ${is_event_small ? styles.small_event : ""}`}
             key={event.id}
             style={{ top: event.y, height: event.height }}
             onMouseDown={(e) => {
@@ -151,8 +159,11 @@ export default function CalendarEvent({event, setEvents, setPopupEvent}) {
             }}
             onMouseMove={handleMouseMove}
             onMouseUp={handleMouseUp}>
-            {formatTimeFromMinutes(event.startMinutes) + " - " 
-             + formatTimeFromMinutes(event.endMinutes)}
+            <div className={is_event_small ? "" : styles.event_header_wrapper}
+                 style={{"max-height": max_header_height}}>
+                <span className={styles.event_header}>{event_header}</span>
+            </div>
+            <span className={styles.event_time_range}>{event_time_range}</span>
             <div className={styles.resizeHandle}
                 onMouseDown={(e) => startResize(e, event.id)}
             />

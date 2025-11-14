@@ -56,3 +56,15 @@ export function calculate_drag(dragStartY, eventClientY, dragOriginalTop, event)
         "y": (snappedMinutes / 60) * slotHeight
     }
 }
+
+export function calculate_header_height(startMinutes, endMinutes) {
+    const minutesDiff = endMinutes - startMinutes
+    const minutesDiffSnapped = minutesDiff - minutesDiff % 30
+    const max_header_height = (
+        (minutesDiff) <= 60 
+        ? 15 
+        : minutesDiffSnapped / 30 * 30
+    )
+
+    return max_header_height
+}

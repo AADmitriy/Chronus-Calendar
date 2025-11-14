@@ -23,7 +23,9 @@ export default function EventPopup({event, onClose, onDelete}) {
         </div>
         <div className={styles.popup_text_info}>
             <div className={styles.popup_header_wrapper}>
-                <p className={styles.popup_header}>(No event header)</p>
+                <p className={styles.popup_header}>
+                    {event.header === "" ? "(No header)" : event.header}
+                </p>
                 <div className={styles.date_of_event}>
                     {date_label}
                 </div>

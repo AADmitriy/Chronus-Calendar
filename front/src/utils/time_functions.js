@@ -1,6 +1,10 @@
 export function formatTimeFromMinutes(minutes) {
     const hour = Math.floor(minutes / 60);
     const min = minutes % 60;
+    
+    if (min === 0) {
+        return `${hour}`;
+    }
     return `${hour}:${min.toString().padStart(2, "0")}`;
 }
 
@@ -28,22 +32,37 @@ export function formatHourLabel(h) {
 }
 
 function isMinutesAM(minutes) {
-    return minutes < 12 * 60
+    return minutes < 12 * 60 || minutes >= 24 * 60
 }
 
 export function formatTimeRangeMinutes(startMinutes, endMinutes) {
     const isStartAM = isMinutesAM(startMinutes)
     const isEndAM = isMinutesAM(endMinutes)
 
-    startMinutes = startMinutes % (13 * 60)
-    endMinutes = endMinutes % (13 * 60)
+
+    let startMinutes_12clock = startMinutes % (13 * 60)
+    let endMinutes_12clock = endMinutes % (13 * 60)
+
+    if (startMinutes >= 13 * 60) {
+        startMinutes_12clock += 60
+    }
+    else if (isStartAM && startMinutes < 60) {
+        startMinutes_12clock += 12 * 60
+    }
+
+    if (endMinutes >= 13 * 60) {
+        endMinutes_12clock += 60
+    }
+    else if (isEndAM && endMinutes < 60) {
+        endMinutes_12clock += 12 * 60
+    }
 
     if (isStartAM === isEndAM) {
-        return formatTimeFromMinutes(startMinutes) + " - " 
-               + formatTimeFromMinutes(endMinutes) + (isStartAM ? "AM" : "PM" )
+        return formatTimeFromMinutes(startMinutes_12clock) + " - " 
+               + formatTimeFromMinutes(endMinutes_12clock) + (isStartAM ? "AM" : "PM" )
     }
-    return formatTimeFromMinutes(startMinutes) + (isStartAM ? "AM" : "PM" ) + " - " 
-            + formatTimeFromMinutes(endMinutes) + (isEndAM ? "AM" : "PM" )
+    return formatTimeFromMinutes(startMinutes_12clock) + (isStartAM ? "AM" : "PM" ) + " - " 
+            + formatTimeFromMinutes(endMinutes_12clock) + (isEndAM ? "AM" : "PM" )
 }
 
 export function beautify_date(date) {

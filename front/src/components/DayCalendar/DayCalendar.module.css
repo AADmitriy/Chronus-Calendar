@@ -25,7 +25,9 @@
 
 .first_grid_row .events_container > * {
     align-self: end;
-    width: calc(100% - 8px - var(--event-padding) * 2);
+    width: calc(100% - 8px);
+    /* margin-right: 2px; */
+    /* width: calc(100% - 8px - var(--event-padding) * 2); */
 }
 
 .first_grid_row,
