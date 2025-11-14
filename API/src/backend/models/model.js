@@ -271,6 +271,11 @@ export class Model {
         return await collection.deleteMany({_id: id});
     }
 
+    static async deleteByAttr(field, val) {
+        const collection = await this._set_collection();
+        return await collection.deleteMany({[field]: val});
+    }
+
 
 
 }

@@ -1,10 +1,27 @@
 import {Calendar} from "../models/calendarModel.js";
-import {err_resp} from "./authController.js";
+import {err_resp, success_resp} from "./authController.js";
 import {User} from "../models/userModel.js";
 import {Event} from "../models/eventModel.js";
 
 
 export class CalendarController {
+    static async delete(req, res) {
+        if (req.role !== "owner") {
+            return res.status(401).json(err_resp("Permission denied"));
+        }
+        if (req.main_calendar === req.params.calendar_id) {
+            return res.status(401).json(err_resp("Main calendar can not be deleted"));
+        }
+        try {
+            await Event.deleteByAttr("calendar_id", req.params.calendar_id);
+            const result = await Calendar.deleteById(req.params.calendar_id);
+            return res.status(200).json(success_resp(result));
+        } catch (error) {
+            return res.status(400).json(err_resp(error));
+        }
+
+    };
+
     static async delete_event(req, res) {
         if (!["owner", "editor"].includes(req.role)) {
             return res.status(401).json(err_resp("Permission denied"));
@@ -17,6 +34,7 @@ export class CalendarController {
         }
 
     };
+
     static async get_events(req, res) {
         try {
             if (req.query.id) {
@@ -67,8 +85,6 @@ export class CalendarController {
             return res.status(400).json(err_resp(error.message));
         }
     };
-
-
 
 
     static async create(req, res) {
@@ -135,8 +151,6 @@ export class CalendarController {
             console.error(error);
             return res.status(400).json(err_resp(error.message));
         }
-
-
     };
 
 

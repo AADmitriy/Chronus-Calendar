@@ -40,6 +40,11 @@ router.delete("/:calendar_id/:event_id",
     validateEventCalendarMatching,
     CalendarController.delete_event)
 
+router.delete("/:calendar_id",
+    validateToken,
+    validateCalendarPermissions,
+    CalendarController.delete)
+
 
 
 export default router;
