@@ -210,7 +210,9 @@ export class Model {
         for (const key of Object.keys(objAttrs)) {
             this[key] = objAttrs[key];
         }
-        this._id = new ObjectId().toString();
+        if (!this._id) {
+            this._id = new ObjectId().toString();
+        }
         if (!this.constructor.db) {
             this.constructor.db = connectDB(); // промис подключения один раз на класс
         }
@@ -223,6 +225,7 @@ export class Model {
         const db = await this.db;
         return db.collection(this.collection);
     }
+
 
     async create() {
         const collection = await this.constructor._set_collection();
@@ -238,19 +241,9 @@ export class Model {
 
     static async findById(id) {
         const collection = await this._set_collection();
-        try {
             return await collection.findOne({_id: id});
-        } catch (error) {
-            console.error("Error finding by ID:", error);
-            return null;
-        }
     }
 
-    // static async findById(id, attrs = null) {
-    //     // const required_columns = !attrs ? this.attributes.join(", ") : attrs.filter(f => this.attributes.includes(f)).join(", ");
-    //     const collection = await this._set_collection();
-    //     return collection.findOne({ _id: id });
-    // }
 
 
     static async findAll(field, val) {
@@ -272,6 +265,17 @@ export class Model {
         const {_id, ...vals} = this;
         return await collection.updateOne({_id: id}, {$set: vals});
     }
+
+    static async deleteById(id) {
+        const collection = await this._set_collection();
+        return await collection.deleteMany({_id: id});
+    }
+
+    static async deleteByAttr(field, val) {
+        const collection = await this._set_collection();
+        return await collection.deleteMany({[field]: val});
+    }
+
 
 
 }

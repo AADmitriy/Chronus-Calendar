@@ -175,6 +175,7 @@ export class AuthController {
         }
         const payload = {
             _id: user["_id"]?.toString(),
+            main_calendar: user["main_calendar"],
         };
         const tokens = TokenController.createTokens(payload);
         res.cookie("refresh_token", tokens.refresh, {

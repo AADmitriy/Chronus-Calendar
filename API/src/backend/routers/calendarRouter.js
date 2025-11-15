@@ -2,6 +2,7 @@ import {Router} from "express";
 import {CalendarController} from "../controllers/calendarController.js";
 import {validateToken} from "../middlewares/validateToken.js";
 import {validateCalendarPermissions} from "../middlewares/validateCalendarPermissions.js";
+import {validateEventCalendarMatching} from "../middlewares/validateEventcalendarMatching.js";
 
 const router = Router();
 
@@ -26,7 +27,23 @@ router.post("/:calendar_id/event",
 router.get("/:calendar_id/event",
     validateToken,
     validateCalendarPermissions,
-    CalendarController.get_events)
+    CalendarController.get_events);
+router.patch("/:calendar_id/:event_id",
+    validateToken,
+    validateCalendarPermissions,
+    validateEventCalendarMatching,
+    CalendarController.update_event)
+
+router.delete("/:calendar_id/:event_id",
+    validateToken,
+    validateCalendarPermissions,
+    validateEventCalendarMatching,
+    CalendarController.delete_event)
+
+router.delete("/:calendar_id",
+    validateToken,
+    validateCalendarPermissions,
+    CalendarController.delete)
 
 
 
