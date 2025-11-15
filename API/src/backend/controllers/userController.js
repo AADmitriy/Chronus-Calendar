@@ -14,24 +14,20 @@ import {Calendar} from "../models/calendarModel.js";
 //
 //
 export class UserController {
-//
-//
-//     static async get_all_users(req, res) {
-//         const token = TokenController.checkAccess(req.headers);
-//         let fields;
-//         if (token.success && token.payload.role === "admin") {
-//             fields = ["id", "role", "login", "email", "full_name", "rating", "profile_picture"];
-//         } else {
-//             fields = ["id", "role", "full_name", "rating", "profile_picture"];
-//         }
-//         try {
-//             const users = await User.findAll(fields);
-//             return res.status(200).json({success: true, users: users});
-//         } catch (error) {
-//             console.error(error);
-//             return res.status(400).json(err_resp(error.message));
-//         }
-//     };
+
+
+    static async get_all_users(req, res) {
+        if (!req.query?.mail) {
+            return res.status(400).json(err_resp("mail parameter at least 1 characters long"));
+        }
+        try {
+            const users = await User.searchUsers(req.query.mail, req.user);
+            return res.status(200).json({success: true, users: users});
+        } catch (error) {
+            console.error(error);
+            return res.status(400).json(err_resp(error.message));
+        }
+    };
 //
 //
 //     static async user_by_id(req, res) {

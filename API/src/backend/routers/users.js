@@ -4,7 +4,9 @@ import {validateToken} from "../middlewares/validateToken.js";
 
 const router = Router();
 //
-// router.get("/", UserController.get_all_users);
+router.get("/",
+    validateToken,
+    UserController.get_all_users);
 // router.get("/:user_id", UserController.user_by_id);
 // router.post("/", UserController.create_user); //Admin only
 // router.patch("/avatar", UserController.set_avatar)

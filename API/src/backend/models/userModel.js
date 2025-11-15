@@ -11,6 +11,28 @@ export class User extends Model {
     constructor(objAttrs = {}) {
         super(objAttrs);
     }
+
+    static async searchUsers(search_word, searcher_id) {
+        const collection = await this._set_collection();
+        return await collection.find({
+                // $or: [
+                //     {full_name: {$regex: search_word, $options: "i"}},
+                //     {email: {$regex: search_word, $options: "i"}}
+                // ]
+                _id: {$ne:searcher_id},
+                email: {$regex: search_word, $options: "i"}
+            },
+            {
+                projection: {
+                    _id: 1,
+                    full_name: 1,
+                    email: 1
+                }
+            }
+        ).limit(5)
+            .toArray();
+    }
+
 }
 
 
