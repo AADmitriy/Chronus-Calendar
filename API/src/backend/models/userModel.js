@@ -26,7 +26,8 @@ export class User extends Model {
                 projection: {
                     _id: 1,
                     full_name: 1,
-                    email: 1
+                    email: 1,
+                    avatar: 1,
                 }
             }
         ).limit(5)

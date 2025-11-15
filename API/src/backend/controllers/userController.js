@@ -28,34 +28,24 @@ export class UserController {
             return res.status(400).json(err_resp(error.message));
         }
     };
-//
-//
-//     static async user_by_id(req, res) {
-//         const user_id = parseInt(req.params.user_id);
-//         const token = TokenController.checkAccess(req.headers);
-//         let fields;
-//         let activityStatus = false;
-//         if (token.success && (token.payload.role === "admin" || token.payload.id === user_id)) {
-//             fields = ["id", "role", "login", "email", "full_name", "rating", "profile_picture"];
-//             activityStatus = true;
-//         } else {
-//             fields = ["id", "role", "full_name", "rating", "profile_picture"];
-//         }
-//         try {
-//             const user = await User.findById(user_id, fields);
-//             if (!user) {
-//                 return res.status(404).json(err_resp("User not found"));
-//             }
-//             if (activityStatus) {
-//                 user["activities"] = await Post.userActivities(user_id);
-//             }
-//             return res.status(200).json({success: true, user: user});
-//         } catch (error) {
-//             console.error(error);
-//             return res.status(400).json(err_resp(error.message));
-//         }
-//
-//     };
+
+
+    static async user_by_id(req, res) {
+        // const user_id = parseInt(req.params.user_id);
+
+        try {
+            const user = await User.findById(req.params.user_id);
+            if (!user) {
+                return res.status(404).json(err_resp("User not found"));
+            }
+            const {_id, full_name, email, avatar} = user;
+            return res.status(200).json({success: true, user:{_id, full_name, email, avatar}});
+        } catch (error) {
+            console.error(error);
+            return res.status(400).json(err_resp(error.message));
+        }
+
+    };
 //
 //
 //     static async create_user(req, res) {
