@@ -10,16 +10,16 @@ import {
 } from "../../utils/time_functions";
 
 
-export default function EventPopup({event, onClose, onDelete}) {
+export default function EventPopup({event, onClose, onDelete, onEdit}) {
     const date_label = beautify_date(event.date) + " " 
                        + formatTimeRangeMinutes(event.startMinutes, event.endMinutes)
     return (
     <div className={styles.overlay}>
       <div className={styles.popup}>
         <div className={styles.popup_buttons}>
-            <button><EditIcon/></button>
-            <button onClick={onDelete}><DeleteIcon/></button>
-            <button onClick={onClose}><CloseIcon/></button>
+            <button onClick={onEdit} title="Edit event"><EditIcon/></button>
+            <button onClick={onDelete} title="Delete event"><DeleteIcon/></button>
+            <button onClick={onClose} title="Close"><CloseIcon/></button>
         </div>
         <div className={styles.popup_text_info}>
             <div className={styles.popup_header_wrapper}>

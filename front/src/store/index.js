@@ -5,6 +5,7 @@ import postsReducer, {categListenerMiddleware} from "./postsSlice.js";
 import usersReducer from "./userSlice";
 import likesReducer from './likeSlice';
 import commentReducer from "./commentSlice";
+import calendarReducer from "./calendarSlice";
 import {authMiddleware} from "./middleware/authCheck.js";
 
 
@@ -16,7 +17,8 @@ export const store = configureStore({
         posts: postsReducer,
         users: usersReducer,
         likes: likesReducer,
-        comments: commentReducer
+        comments: commentReducer,
+        calendar: calendarReducer
     },
     middleware: (getDefaultMiddleware) =>
         getDefaultMiddleware()

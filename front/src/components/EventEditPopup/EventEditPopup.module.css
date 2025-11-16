@@ -1,0 +1,155 @@
+/* Same styles as EventCreationPopup */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.popup {
+    background-color: white;
+    border-radius: 8px;
+    padding: 24px;
+    width: 540px;
+    max-width: 90%;
+    box-shadow: 0 24px 38px rgba(0, 0, 0, 0.14), 0 9px 46px rgba(0, 0, 0, 0.12), 0 11px 15px rgba(0, 0, 0, 0.2);
+}
+
+.popup_buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.popup_buttons button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s;
+}
+
+.popup_buttons button:hover {
+    background-color: #f1f3f4;
+}
+
+.popup_buttons button svg {
+    width: 24px;
+    height: 24px;
+    fill: #5f6368;
+}
+
+.popup_text_info {
+    margin-bottom: 24px;
+}
+
+.popup_header_wrapper {
+    margin-bottom: 16px;
+}
+
+.popup_header_input {
+    width: 100%;
+    font-size: 22px;
+    font-weight: 400;
+    border: none;
+    border-bottom: 1px solid #dadce0;
+    padding: 8px 0;
+    margin-bottom: 8px;
+    outline: none;
+    color: #3c4043;
+}
+
+.popup_header_input:focus {
+    border-bottom-color: #1a73e8;
+}
+
+.date_of_event {
+    font-size: 14px;
+    color: #5f6368;
+}
+
+.description_section {
+    margin-bottom: 16px;
+}
+
+.description_input {
+    width: 100%;
+    font-size: 14px;
+    font-family: inherit;
+    border: 1px solid #dadce0;
+    border-radius: 4px;
+    padding: 8px 12px;
+    outline: none;
+    resize: vertical;
+    color: #3c4043;
+}
+
+.description_input:focus {
+    border-color: #1a73e8;
+}
+
+.event_participants {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    color: #5f6368;
+    font-size: 14px;
+}
+
+.event_participants svg {
+    width: 20px;
+    height: 20px;
+    fill: #5f6368;
+}
+
+.popup_bottom_buttons {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.delete_button {
+    padding: 10px 24px;
+    border: none;
+    background-color: #fff;
+    color: #d32f2f;
+    border: 1px solid #dadce0;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    transition: background-color 0.2s;
+}
+
+.delete_button:hover {
+    background-color: #fce8e6;
+}
+
+.save_button {
+    padding: 10px 24px;
+    border: none;
+    background-color: #1a73e8;
+    color: white;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    transition: background-color 0.2s;
+}
+
+.save_button:hover {
+    background-color: #1765cc;
+}
+

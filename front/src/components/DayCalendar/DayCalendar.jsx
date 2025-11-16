@@ -1,11 +1,20 @@
 import styles from "./DayCalendar.module.css"
-import { useRef, useState } from "react";
+import { useRef, useState, useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
 import TimeLabels from "../TimeLabels/TimeLabels";
 import CalendarEvent from "../CalendarEvent/CalendarEvent";
 import EventPopup from "../EventPopup/EventPopup";
 import EventCreationPopup from "../EventCreationPopup/EventCreationPopup";
+import EventEditPopup from "../EventEditPopup/EventEditPopup";
 import { get_name_of_week_day } from "../../utils/time_functions"
 import { calculate_slot_parameters } from "../../utils/slot_position_functions"
+import { 
+    fetchUserCalendars, 
+    fetchCalendarEvents, 
+    createNewEvent, 
+    removeEvent,
+    updateExistingEvent
+} from "../../store/calendarSlice";
 
   
 
@@ -16,10 +25,96 @@ export default function DayCalendar({
     holidays = [],
     disableEventCreation = false
 }) {
+    const dispatch = useDispatch();
+    const currentCalendarId = useSelector((state) => state.calendar.currentCalendarId);
+    const calendarEvents = useSelector((state) => 
+        state.calendar.currentCalendarId ? state.calendar.events[state.calendar.currentCalendarId] || [] : []
+    );
+    
     const [events, setEvents] = useState([])
     const [popupEvent, setPopupEvent] = useState(null)
     const [eventInCreation, setEventInCreation] = useState(null)
+    const [eventInEdit, setEventInEdit] = useState(null)
     const gridRef = useRef(null);
+
+    // Fetch user's calendars on mount
+    useEffect(() => {
+        console.log('[DayCalendar] Component mounted, fetching user calendars...');
+        dispatch(fetchUserCalendars());
+    }, [dispatch]);
+    
+    // Debug: log currentCalendarId whenever it changes
+    useEffect(() => {
+        console.log('[DayCalendar] currentCalendarId changed to:', currentCalendarId);
+    }, [currentCalendarId]);
+
+    // Fetch events when calendar or date changes
+    useEffect(() => {
+        if (currentCalendarId) {
+            console.log('[DayCalendar] Fetching events for calendar:', currentCalendarId);
+            dispatch(fetchCalendarEvents(currentCalendarId));
+        } else {
+            console.log('[DayCalendar] No calendar selected yet');
+        }
+    }, [currentCalendarId, dispatch]);
+
+    // Convert backend events to frontend format when they arrive
+    useEffect(() => {
+        if (!calendarEvents) return;
+        
+        console.log('[DayCalendar] Converting backend events:', calendarEvents.length, 'events for date:', date.toDateString());
+        
+        const convertedEvents = calendarEvents
+            .filter(event => {
+                // Filter events for the current date
+                if (!event.start_time) return false;
+                const eventDate = new Date(event.start_time);
+                const matches = (
+                    eventDate.getFullYear() === date.getFullYear() &&
+                    eventDate.getMonth() === date.getMonth() &&
+                    eventDate.getDate() === date.getDate()
+                );
+                if (!matches) {
+                    console.log('[DayCalendar] Event filtered out (different date):', event.title, eventDate.toDateString());
+                }
+                return matches;
+            })
+            .map(event => {
+                const startTime = new Date(event.start_time);
+                const endTime = new Date(event.end_time);
+                
+                const startMinutes = startTime.getHours() * 60 + startTime.getMinutes();
+                const endMinutes = endTime.getHours() * 60 + endTime.getMinutes();
+                
+                // Calculate y position and height based on time
+                const hourHeight = 60; // pixels per hour (adjust based on your CSS)
+                const y = (startMinutes / 60) * hourHeight;
+                const height = ((endMinutes - startMinutes) / 60) * hourHeight;
+                
+                console.log('[DayCalendar] Converted event:', event.title, 'time:', startMinutes, '-', endMinutes);
+                
+                return {
+                    id: event.id,
+                    backendId: event.id, // Keep track of backend ID
+                    date: startTime,
+                    startMinutes,
+                    endMinutes,
+                    y,
+                    height,
+                    isPopupOpen: false,
+                    header: event.title || "",
+                    description: event.description || "",
+                    location: event.location || ""
+                };
+            });
+        
+        // Preserve local events (ones without backendId) when merging with backend events
+        setEvents(prevEvents => {
+            const localOnlyEvents = prevEvents.filter(e => !e.backendId);
+            console.log('[DayCalendar] Merging', convertedEvents.length, 'backend events with', localOnlyEvents.length, 'local events');
+            return [...convertedEvents, ...localOnlyEvents];
+        });
+    }, [calendarEvents, date]);
 
     const startHour = 1
     const endHour = 24
@@ -115,6 +210,7 @@ export default function DayCalendar({
                     <div className={styles.events_container}>
                         {events.map(event => (
                             <CalendarEvent 
+                              key={event.id}
                               event={event}
                               setEvents={setEvents}
                               setPopupEvent={setPopupEvent}
@@ -143,10 +239,80 @@ export default function DayCalendar({
                     );
                     setPopupEvent(null);
                   }}
+                  onEdit={() => {
+                    setEventInEdit(popupEvent);
+                    setPopupEvent(null);
+                  }}
                   onDelete={() => {
+                    // Delete from backend if it has a backendId
+                    if (popupEvent.backendId && currentCalendarId) {
+                        dispatch(removeEvent({ 
+                            calendarId: currentCalendarId, 
+                            eventId: popupEvent.backendId 
+                        }));
+                    }
                     setEvents(events.filter(event => event.id !== popupEvent.id));
                     setPopupEvent(null);
                 }}/> 
+                : ""}
+                {eventInEdit ?
+                <EventEditPopup
+                  event={eventInEdit}
+                  onClose={() => {
+                    setEventInEdit(null);
+                  }}
+                  onSave={async ({ title, description }) => {
+                    if (eventInEdit.backendId && currentCalendarId) {
+                        try {
+                            console.log('[DayCalendar] Updating event:', eventInEdit.backendId);
+                            
+                            const updates = {
+                                title: title || "Untitled Event",
+                                description: description || "",
+                            };
+                            
+                            await dispatch(updateExistingEvent({
+                                calendarId: currentCalendarId,
+                                eventId: eventInEdit.backendId,
+                                updates
+                            })).unwrap();
+                            
+                            // Update local event
+                            setEvents(events =>
+                                events.map(ev =>
+                                ev.id === eventInEdit.id
+                                  ? {
+                                      ...ev,
+                                      header: title,
+                                      description: description
+                                    }
+                                  : ev
+                              )
+                            );
+                            
+                            setEventInEdit(null);
+                            
+                            // Refetch to ensure sync
+                            dispatch(fetchCalendarEvents(currentCalendarId));
+                        } catch (error) {
+                            console.error('[DayCalendar] Failed to update event:', error);
+                            alert("Failed to update event. Please try again.");
+                        }
+                    } else {
+                        setEventInEdit(null);
+                    }
+                  }}
+                  onDelete={() => {
+                    // Delete from backend if it has a backendId
+                    if (eventInEdit.backendId && currentCalendarId) {
+                        dispatch(removeEvent({ 
+                            calendarId: currentCalendarId, 
+                            eventId: eventInEdit.backendId 
+                        }));
+                    }
+                    setEvents(events.filter(event => event.id !== eventInEdit.id));
+                    setEventInEdit(null);
+                  }}/>
                 : ""}
                 {eventInCreation ?
                 <EventCreationPopup
@@ -167,8 +333,60 @@ export default function DayCalendar({
                       )
                     );
                   }}
-                  onSave={() => {
-                    setEventInCreation(null);
+                  onSave={async () => {
+                    console.log('[DayCalendar] onSave called! currentCalendarId:', currentCalendarId, 'eventInCreation:', eventInCreation);
+                    
+                    // Save to backend
+                    if (currentCalendarId && eventInCreation) {
+                        try {
+                            console.log('[DayCalendar] Saving event to calendar:', currentCalendarId);
+                            
+                            // Convert frontend event to backend format
+                            const startDate = new Date(eventInCreation.date);
+                            const endDate = new Date(eventInCreation.date);
+                            
+                            const startHours = Math.floor(eventInCreation.startMinutes / 60);
+                            const startMins = eventInCreation.startMinutes % 60;
+                            startDate.setHours(startHours, startMins, 0, 0);
+                            
+                            const endHours = Math.floor(eventInCreation.endMinutes / 60);
+                            const endMins = eventInCreation.endMinutes % 60;
+                            endDate.setHours(endHours, endMins, 0, 0);
+                            
+                            const eventData = {
+                                title: eventInCreation.header || "Untitled Event",
+                                description: eventInCreation.description || "",
+                                start_time: startDate.toISOString(),
+                                end_time: endDate.toISOString(),
+                                location: eventInCreation.location || ""
+                            };
+                            
+                            console.log('[DayCalendar] Event data to save:', eventData);
+                            
+                            // Wait for backend save to complete
+                            const result = await dispatch(createNewEvent({ 
+                                calendarId: currentCalendarId, 
+                                eventData 
+                            })).unwrap();
+                            
+                            console.log('[DayCalendar] Event saved successfully:', result);
+                            
+                            // Remove the temporary local event after successful save
+                            setEvents(events => events.filter(e => e.id !== eventInCreation.id));
+                            setEventInCreation(null);
+                            
+                            // Refetch events to ensure we have the latest data from backend
+                            console.log('[DayCalendar] Refetching events after save...');
+                            dispatch(fetchCalendarEvents(currentCalendarId));
+                        } catch (error) {
+                            // eslint-disable-next-line no-console
+                            console.error("[DayCalendar] Failed to save event:", error);
+                            alert("Failed to save event. Please try again.");
+                        }
+                    } else {
+                        console.log('[DayCalendar] Cannot save: no calendar selected or no event in creation');
+                        setEventInCreation(null);
+                    }
                   }}/>
                 : ""}
             </div>

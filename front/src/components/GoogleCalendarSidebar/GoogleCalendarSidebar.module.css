@@ -161,6 +161,14 @@
     background-color: #f1f3f4;
 }
 
+.calendarItemActive {
+    background-color: #e8f0fe;
+}
+
+.calendarItemActive:hover {
+    background-color: #d2e3fc;
+}
+
 .calendarCheckbox {
     width: 22px;
     height: 22px;
@@ -171,6 +179,13 @@
 .calendarName {
     font-size: 14px;
     color: #3c4043;
+}
+
+.emptyMessage {
+    padding: 8px 24px;
+    font-size: 13px;
+    color: #5f6368;
+    font-style: italic;
 }
 
 

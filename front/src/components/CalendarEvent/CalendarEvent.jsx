@@ -1,11 +1,15 @@
 import styles from "./CalendarEvent.module.css"
 import { useRef } from 'react'
+import { useDispatch, useSelector } from 'react-redux'
 import { formatTimeFromMinutes, formatTimeRangeMinutes } from "../../utils/time_functions"
 import { calculate_resize, calculate_drag, calculate_header_height } from "../../utils/slot_position_functions";
+import { updateExistingEvent } from "../../store/calendarSlice";
 
 
 
 export default function CalendarEvent({event, setEvents, setPopupEvent}) {
+    const dispatch = useDispatch();
+    const currentCalendarId = useSelector((state) => state.calendar.currentCalendarId);
     const change_event = (event_to_change, key_values) => {
         setEvents(events =>
             events.map(event =>
@@ -92,6 +96,11 @@ export default function CalendarEvent({event, setEvents, setPopupEvent}) {
         resizingEventId = null;
         document.removeEventListener("mousemove", resize);
         document.removeEventListener("mouseup", stopResize);
+        
+        // Update backend if this is a persisted event
+        if (event.backendId && currentCalendarId) {
+            updateEventInBackend(event);
+        }
     }
 
 
@@ -138,7 +147,44 @@ export default function CalendarEvent({event, setEvents, setPopupEvent}) {
         dragEventId = null;
         document.removeEventListener("mousemove", drag);
         document.removeEventListener("mouseup", stopDrag);
+        
+        // Update backend if this is a persisted event
+        if (event.backendId && currentCalendarId) {
+            updateEventInBackend(event);
+        }
     }
+    
+    // Helper function to update event in backend after drag/resize
+    const updateEventInBackend = (eventToUpdate) => {
+        try {
+            // Convert frontend event back to backend format
+            const startDate = new Date(eventToUpdate.date);
+            const endDate = new Date(eventToUpdate.date);
+            
+            const startHours = Math.floor(eventToUpdate.startMinutes / 60);
+            const startMins = eventToUpdate.startMinutes % 60;
+            startDate.setHours(startHours, startMins, 0, 0);
+            
+            const endHours = Math.floor(eventToUpdate.endMinutes / 60);
+            const endMins = eventToUpdate.endMinutes % 60;
+            endDate.setHours(endHours, endMins, 0, 0);
+            
+            const updates = {
+                start_time: startDate.toISOString(),
+                end_time: endDate.toISOString(),
+            };
+            
+            console.log('[CalendarEvent] Updating event in backend:', eventToUpdate.backendId, updates);
+            
+            dispatch(updateExistingEvent({
+                calendarId: currentCalendarId,
+                eventId: eventToUpdate.backendId,
+                updates
+            }));
+        } catch (error) {
+            console.error('[CalendarEvent] Failed to update event:', error);
+        }
+    };
 
     const is_event_small = (event.endMinutes - event.startMinutes) <= 30;
 
