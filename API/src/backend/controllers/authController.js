@@ -55,7 +55,7 @@ export class AuthController {
             httpOnly: true,
             secure: false,
             sameSite: "strict",
-            maxAge: 10 * 60 * 1000
+            maxAge: 30 * 60 * 1000
         });
 
         const email = new EmailModel(req.body["full_name"] ? req.body["full_name"] : req.body["login"],

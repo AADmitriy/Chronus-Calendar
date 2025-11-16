@@ -34,6 +34,16 @@ export class User extends Model {
             .toArray();
     }
 
+    static async addExternal(userId, calendarId) {
+        const collection = await this._set_collection();
+        return await collection.updateOne(
+            { _id: userId},
+            { $push: { external: calendarId } },
+        )
+    }
+
+
+
 }
 
 

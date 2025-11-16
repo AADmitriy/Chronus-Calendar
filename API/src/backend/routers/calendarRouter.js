@@ -45,6 +45,16 @@ router.delete("/:calendar_id",
     validateCalendarPermissions,
     CalendarController.delete)
 
+router.put("/share",
+    validateToken,
+    validateCalendarPermissions,
+    CalendarController.share_calendar)
+
+router.put("/unshare",
+    validateToken,
+    validateCalendarPermissions,
+    CalendarController.unshare_calendar)
+
 
 
 export default router;

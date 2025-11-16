@@ -3,7 +3,7 @@ import {Calendar} from "../models/calendarModel.js";
 
 
 export async function validateCalendarPermissions(req, res, next) {
-    const id = req.params.calendar_id;
+    const id = req.params?.calendar_id || req.body?.calendar_id;
     let calendar = null
     try {
         calendar = await Calendar.findById(id);
@@ -22,5 +22,6 @@ export async function validateCalendarPermissions(req, res, next) {
     } else {
         return res.status(404).send(err_resp("not found"));
     }
+    req.calendar = calendar;
     next();
 }
