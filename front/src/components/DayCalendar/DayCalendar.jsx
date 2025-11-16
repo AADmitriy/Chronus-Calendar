@@ -27,9 +27,13 @@ export default function DayCalendar({
 }) {
     const dispatch = useDispatch();
     const currentCalendarId = useSelector((state) => state.calendar.currentCalendarId);
-    const calendarEvents = useSelector((state) => 
-        state.calendar.currentCalendarId ? state.calendar.events[state.calendar.currentCalendarId] || [] : []
-    );
+    const visibleCalendars = useSelector((state) => state.calendar.visibleCalendars);
+    const allEvents = useSelector((state) => state.calendar.events);
+    
+    // Get events from all visible calendars
+    const calendarEvents = Object.keys(visibleCalendars)
+        .filter(calId => visibleCalendars[calId] !== false) // Only visible calendars
+        .flatMap(calId => allEvents[calId] || []);
     
     const [events, setEvents] = useState([])
     const [popupEvent, setPopupEvent] = useState(null)
@@ -48,15 +52,23 @@ export default function DayCalendar({
         console.log('[DayCalendar] currentCalendarId changed to:', currentCalendarId);
     }, [currentCalendarId]);
 
-    // Fetch events when calendar or date changes
+    // Fetch events for all visible calendars
     useEffect(() => {
-        if (currentCalendarId) {
-            console.log('[DayCalendar] Fetching events for calendar:', currentCalendarId);
-            dispatch(fetchCalendarEvents(currentCalendarId));
-        } else {
-            console.log('[DayCalendar] No calendar selected yet');
-        }
-    }, [currentCalendarId, dispatch]);
+        const visibleCalendarIds = Object.keys(visibleCalendars).filter(
+            calId => visibleCalendars[calId] !== false
+        );
+        
+        console.log('[DayCalendar] Visible calendars:', visibleCalendarIds);
+        
+        // Fetch events for each visible calendar
+        visibleCalendarIds.forEach(calId => {
+            // Only fetch if we don't already have events for this calendar
+            if (!allEvents[calId]) {
+                console.log('[DayCalendar] Fetching events for calendar:', calId);
+                dispatch(fetchCalendarEvents(calId));
+            }
+        });
+    }, [visibleCalendars, dispatch, allEvents]);
 
     // Convert backend events to frontend format when they arrive
     useEffect(() => {
@@ -66,9 +78,16 @@ export default function DayCalendar({
         
         const convertedEvents = calendarEvents
             .filter(event => {
-                // Filter events for the current date
-                if (!event.start_time) return false;
-                const eventDate = new Date(event.start_time);
+                // Backend may store times as start_time/end_time or begin/end
+                const rawStart = event.start_time || event.begin;
+                const rawEnd = event.end_time || event.end;
+
+                if (!rawStart || !rawEnd) {
+                    console.log('[DayCalendar] Event skipped (no time fields):', event);
+                    return false;
+                }
+
+                const eventDate = new Date(rawStart);
                 const matches = (
                     eventDate.getFullYear() === date.getFullYear() &&
                     eventDate.getMonth() === date.getMonth() &&
@@ -80,8 +99,11 @@ export default function DayCalendar({
                 return matches;
             })
             .map(event => {
-                const startTime = new Date(event.start_time);
-                const endTime = new Date(event.end_time);
+                const rawStart = event.start_time || event.begin;
+                const rawEnd = event.end_time || event.end;
+
+                const startTime = new Date(rawStart);
+                const endTime = new Date(rawEnd);
                 
                 const startMinutes = startTime.getHours() * 60 + startTime.getMinutes();
                 const endMinutes = endTime.getHours() * 60 + endTime.getMinutes();
@@ -94,8 +116,9 @@ export default function DayCalendar({
                 console.log('[DayCalendar] Converted event:', event.title, 'time:', startMinutes, '-', endMinutes);
                 
                 return {
-                    id: event.id,
-                    backendId: event.id, // Keep track of backend ID
+                    // Mongo documents use _id; normalize to id for frontend
+                    id: event._id || event.id,
+                    backendId: event._id || event.id,
                     date: startTime,
                     startMinutes,
                     endMinutes,
@@ -353,11 +376,13 @@ export default function DayCalendar({
                             const endMins = eventInCreation.endMinutes % 60;
                             endDate.setHours(endHours, endMins, 0, 0);
                             
+                            // Backend examples use arbitrary fields like `begin` / `end`.
+                            // We'll follow that convention and also send title/description.
                             const eventData = {
+                                begin: startDate.toISOString(),
+                                end: endDate.toISOString(),
                                 title: eventInCreation.header || "Untitled Event",
                                 description: eventInCreation.description || "",
-                                start_time: startDate.toISOString(),
-                                end_time: endDate.toISOString(),
                                 location: eventInCreation.location || ""
                             };
                             

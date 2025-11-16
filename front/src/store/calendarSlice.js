@@ -4,9 +4,11 @@ import * as calendarAPI from "../apiSevises/calendar";
 // Async thunks
 export const fetchUserCalendars = createAsyncThunk(
   "calendar/fetchUserCalendars",
-  async (_, { rejectWithValue }) => {
+  async (_, { rejectWithValue, getState }) => {
     console.log('[calendarSlice] fetchUserCalendars thunk called');
-    const response = await calendarAPI.getUserCalendars();
+    const token = getState().auth.token;
+    console.log('[calendarSlice] Using token:', token ? 'present' : 'missing');
+    const response = await calendarAPI.getUserCalendars(token);
     console.log('[calendarSlice] getUserCalendars response:', response);
     if (response.success) {
       return response;
@@ -17,9 +19,10 @@ export const fetchUserCalendars = createAsyncThunk(
 
 export const fetchCalendarEvents = createAsyncThunk(
   "calendar/fetchCalendarEvents",
-  async (calendarId, { rejectWithValue }) => {
+  async (calendarId, { rejectWithValue, getState }) => {
     console.log('[calendarSlice] fetchCalendarEvents thunk called with calendarId:', calendarId);
-    const response = await calendarAPI.getEvents(calendarId);
+    const token = getState().auth.token;
+    const response = await calendarAPI.getEvents(calendarId, null, token);
     console.log('[calendarSlice] fetchCalendarEvents response:', response);
     if (response.success) {
       // Backend returns events in 'calendar' property, not 'events'
@@ -33,9 +36,10 @@ export const fetchCalendarEvents = createAsyncThunk(
 
 export const createNewEvent = createAsyncThunk(
   "calendar/createNewEvent",
-  async ({ calendarId, eventData }, { rejectWithValue }) => {
+  async ({ calendarId, eventData }, { rejectWithValue, getState }) => {
     console.log('[calendarSlice] createNewEvent thunk called with:', { calendarId, eventData });
-    const response = await calendarAPI.addEvent(calendarId, eventData);
+    const token = getState().auth.token;
+    const response = await calendarAPI.addEvent(calendarId, eventData, token);
     console.log('[calendarSlice] API response:', response);
     if (response.success) {
       return { calendarId, event: response.event };
@@ -46,8 +50,9 @@ export const createNewEvent = createAsyncThunk(
 
 export const updateExistingEvent = createAsyncThunk(
   "calendar/updateExistingEvent",
-  async ({ calendarId, eventId, updates }, { rejectWithValue }) => {
-    const response = await calendarAPI.updateEvent(calendarId, eventId, updates);
+  async ({ calendarId, eventId, updates }, { rejectWithValue, getState }) => {
+    const token = getState().auth.token;
+    const response = await calendarAPI.updateEvent(calendarId, eventId, updates, token);
     if (response.success) {
       return { calendarId, event: response.event };
     }
@@ -57,8 +62,9 @@ export const updateExistingEvent = createAsyncThunk(
 
 export const removeEvent = createAsyncThunk(
   "calendar/removeEvent",
-  async ({ calendarId, eventId }, { rejectWithValue }) => {
-    const response = await calendarAPI.deleteEvent(calendarId, eventId);
+  async ({ calendarId, eventId }, { rejectWithValue, getState }) => {
+    const token = getState().auth.token;
+    const response = await calendarAPI.deleteEvent(calendarId, eventId, token);
     if (response.success) {
       return { calendarId, eventId };
     }
@@ -68,8 +74,11 @@ export const removeEvent = createAsyncThunk(
 
 export const createNewCalendar = createAsyncThunk(
   "calendar/createNewCalendar",
-  async (calendarData, { rejectWithValue }) => {
-    const response = await calendarAPI.createCalendar(calendarData);
+  async (calendarData, { rejectWithValue, getState }) => {
+    const token = getState().auth.token;
+    console.log('[calendarSlice] createNewCalendar thunk called, token:', token ? 'present' : 'missing');
+    const response = await calendarAPI.createCalendar(calendarData, token);
+    console.log('[calendarSlice] createCalendar response:', response);
     if (response.success) {
       return response.calendar;
     }
@@ -79,8 +88,9 @@ export const createNewCalendar = createAsyncThunk(
 
 export const updateExistingCalendar = createAsyncThunk(
   "calendar/updateExistingCalendar",
-  async ({ calendarId, updates }, { rejectWithValue }) => {
-    const response = await calendarAPI.updateCalendar(calendarId, updates);
+  async ({ calendarId, updates }, { rejectWithValue, getState }) => {
+    const token = getState().auth.token;
+    const response = await calendarAPI.updateCalendar(calendarId, updates, token);
     if (response.success) {
       return response.calendar;
     }
@@ -90,8 +100,9 @@ export const updateExistingCalendar = createAsyncThunk(
 
 export const removeCalendar = createAsyncThunk(
   "calendar/removeCalendar",
-  async (calendarId, { rejectWithValue }) => {
-    const response = await calendarAPI.deleteCalendar(calendarId);
+  async (calendarId, { rejectWithValue, getState }) => {
+    const token = getState().auth.token;
+    const response = await calendarAPI.deleteCalendar(calendarId, token);
     if (response.success) {
       return calendarId;
     }
@@ -100,10 +111,11 @@ export const removeCalendar = createAsyncThunk(
 );
 
 const initialState = {
-  currentCalendarId: null, // Currently selected calendar
+  currentCalendarId: null, // Currently selected calendar (for creating events)
   mainCalendarId: null,
   internalCalendars: [], // Owned by user
   externalCalendars: [], // Shared with user
+  visibleCalendars: {}, // { [calendarId]: true/false } - which calendars are checked/visible
   events: {}, // { [calendarId]: [events] }
   loading: false,
   error: null,
@@ -115,6 +127,22 @@ const calendarSlice = createSlice({
   reducers: {
     setCurrentCalendar: (state, action) => {
       state.currentCalendarId = action.payload;
+    },
+    toggleCalendarVisibility: (state, action) => {
+      const calendarId = action.payload;
+      state.visibleCalendars[calendarId] = !state.visibleCalendars[calendarId];
+      // If this calendar becomes visible and no current calendar is set, set it as current
+      if (state.visibleCalendars[calendarId] && !state.currentCalendarId) {
+        state.currentCalendarId = calendarId;
+      }
+    },
+    setCalendarVisibility: (state, action) => {
+      const { calendarId, visible } = action.payload;
+      state.visibleCalendars[calendarId] = visible;
+      // If this calendar becomes visible and no current calendar is set, set it as current
+      if (visible && !state.currentCalendarId) {
+        state.currentCalendarId = calendarId;
+      }
     },
     clearCalendarError: (state) => {
       state.error = null;
@@ -156,8 +184,51 @@ const calendarSlice = createSlice({
         console.log('[calendarSlice] fetchUserCalendars fulfilled, payload:', action.payload);
         state.loading = false;
         state.mainCalendarId = action.payload.main_calendar;
-        state.internalCalendars = action.payload.internal || [];
-        state.externalCalendars = action.payload.external || [];
+        
+        // Normalize calendar objects to use 'id' field (backend might use '_id')
+        const normalizedInternal = (action.payload.internal || []).map(cal => ({
+          ...cal,
+          id: cal.id || cal._id
+        }));
+        
+        // Check if main calendar is in the internal array
+        const mainCalendarInList = normalizedInternal.some(cal => 
+          (cal.id || cal._id) === action.payload.main_calendar
+        );
+        
+        // If main calendar exists but not in internal array, we need to fetch it
+        // For now, if main calendar is not in list, add a placeholder
+        if (action.payload.main_calendar && !mainCalendarInList) {
+          console.log('[calendarSlice] Main calendar not in internal array, adding placeholder');
+          normalizedInternal.push({
+            id: action.payload.main_calendar,
+            _id: action.payload.main_calendar,
+            name: "Main",
+            owner_id: action.payload.main_calendar, // Will be replaced when fetched
+          });
+        }
+        
+        state.internalCalendars = normalizedInternal;
+        state.externalCalendars = (action.payload.external || []).map(cal => ({
+          ...cal,
+          id: cal.id || cal._id
+        }));
+        
+        console.log('[calendarSlice] Internal calendars after normalization:', state.internalCalendars);
+        
+        // Initialize visible calendars - all internal calendars are visible by default
+        normalizedInternal.forEach(cal => {
+          if (state.visibleCalendars[cal.id] === undefined) {
+            state.visibleCalendars[cal.id] = true;
+          }
+        });
+        (action.payload.external || []).forEach(cal => {
+          const calId = cal.id || cal._id;
+          if (state.visibleCalendars[calId] === undefined) {
+            state.visibleCalendars[calId] = true;
+          }
+        });
+        
         // Set current calendar to main calendar if not set
         if (!state.currentCalendarId && state.mainCalendarId) {
           console.log('[calendarSlice] Setting currentCalendarId to main calendar:', state.mainCalendarId);
@@ -248,7 +319,12 @@ const calendarSlice = createSlice({
       })
       .addCase(createNewCalendar.fulfilled, (state, action) => {
         state.loading = false;
-        state.internalCalendars.push(action.payload);
+        const newCalendar = {
+          ...action.payload,
+          id: action.payload.id || action.payload._id
+        };
+        state.internalCalendars.push(newCalendar);
+        console.log('[calendarSlice] New calendar added to internal calendars:', newCalendar);
       })
       .addCase(createNewCalendar.rejected, (state, action) => {
         state.loading = false;
@@ -300,7 +376,9 @@ const calendarSlice = createSlice({
 });
 
 export const { 
-  setCurrentCalendar, 
+  setCurrentCalendar,
+  toggleCalendarVisibility,
+  setCalendarVisibility,
   clearCalendarError,
   addLocalEvent,
   updateLocalEvent,

@@ -2,7 +2,8 @@ import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import styles from './GoogleCalendarSidebar.module.css';
 import MiniCalendar from '../MiniCalendar/MiniCalendar';
-import { setCurrentCalendar } from '../../store/calendarSlice';
+import CalendarCreationPopup from '../CalendarCreationPopup/CalendarCreationPopup';
+import { setCurrentCalendar, toggleCalendarVisibility, createNewCalendar, fetchUserCalendars } from '../../store/calendarSlice';
 
 export default function GoogleCalendarSidebar({ collapsed, currentDate, onDateSelect }) {
     const dispatch = useDispatch();
@@ -10,34 +11,24 @@ export default function GoogleCalendarSidebar({ collapsed, currentDate, onDateSe
     const mainCalendarId = useSelector((state) => state.calendar.mainCalendarId);
     const internalCalendars = useSelector((state) => state.calendar.internalCalendars);
     const externalCalendars = useSelector((state) => state.calendar.externalCalendars);
+    const visibleCalendars = useSelector((state) => state.calendar.visibleCalendars);
     
     const [myCalendarsExpanded, setMyCalendarsExpanded] = useState(true);
     const [otherCalendarsExpanded, setOtherCalendarsExpanded] = useState(false);
+    const [showCreatePopup, setShowCreatePopup] = useState(false);
 
-    // State to track which calendars are visible (checked)
-    const [visibleCalendars, setVisibleCalendars] = useState({});
-
-    // Initialize visible calendars when data loads
     useEffect(() => {
-        const initialVisible = {};
-        internalCalendars.forEach(cal => {
-            initialVisible[cal.id] = true;
+        console.log('[GoogleCalendarSidebar] Calendars loaded:', {
+            mainCalendarId,
+            internalCalendars,
+            externalCalendars,
+            currentCalendarId,
         });
-        externalCalendars.forEach(cal => {
-            initialVisible[cal.id] = true;
-        });
-        setVisibleCalendars(initialVisible);
-    }, [internalCalendars, externalCalendars]);
+    }, [mainCalendarId, internalCalendars, externalCalendars, currentCalendarId]);
 
     const handleCalendarClick = (calendarId) => {
+        // Click on row selects that calendar
         dispatch(setCurrentCalendar(calendarId));
-    };
-
-    const handleCalendarToggle = (calendarId) => {
-        setVisibleCalendars(prev => ({
-            ...prev,
-            [calendarId]: !prev[calendarId]
-        }));
     };
 
     if (collapsed) {
@@ -47,7 +38,7 @@ export default function GoogleCalendarSidebar({ collapsed, currentDate, onDateSe
     return (
         <aside className={styles.sidebar}>
             <div className={styles.createButtonContainer}>
-                <button className={styles.createButton}>
+                <button className={styles.createButton} onClick={() => setShowCreatePopup(true)}>
                     <svg className={styles.plusIcon} viewBox="0 0 36 36">
                         <path fill="#34A853" d="M16 16v14h4V20z"></path>
                         <path fill="#4285F4" d="M30 16H20l-4 4h14z"></path>
@@ -56,9 +47,6 @@ export default function GoogleCalendarSidebar({ collapsed, currentDate, onDateSe
                         <path fill="none" d="M0 0h36v36H0z"></path>
                     </svg>
                     <span>Create</span>
-                    <svg className={styles.dropdownChevron} viewBox="0 0 24 24">
-                        <path d="M7 10l5 5 5-5z" fill="currentColor"/>
-                    </svg>
                 </button>
             </div>
 
@@ -108,29 +96,40 @@ export default function GoogleCalendarSidebar({ collapsed, currentDate, onDateSe
                 </div>
                 {myCalendarsExpanded && (
                     <div className={styles.calendarList}>
-                        {internalCalendars.map(calendar => (
-                            <div 
-                                key={calendar.id} 
-                                className={`${styles.calendarItem} ${currentCalendarId === calendar.id ? styles.calendarItemActive : ''}`}
-                                onClick={() => handleCalendarClick(calendar.id)}
-                                style={{ cursor: 'pointer' }}
-                            >
-                                <input
-                                    type="checkbox"
-                                    checked={visibleCalendars[calendar.id] || false}
-                                    onChange={(e) => {
-                                        e.stopPropagation();
-                                        handleCalendarToggle(calendar.id);
-                                    }}
-                                    className={styles.calendarCheckbox}
-                                    style={{ accentColor: calendar.color || '#1a73e8' }}
-                                />
-                                <span className={styles.calendarName}>
-                                    {calendar.name || 'Untitled Calendar'}
-                                    {calendar.id === mainCalendarId && ' (Main)'}
-                                </span>
+                        {internalCalendars.length > 0 ? (
+                            internalCalendars.map(calendar => {
+                                const isActive = currentCalendarId === calendar.id;
+                                const isVisible = visibleCalendars[calendar.id] !== false; // Default to true
+                                return (
+                                    <div 
+                                        key={calendar.id} 
+                                        className={`${styles.calendarItem} ${isActive ? styles.calendarItemActive : ''}`}
+                                        onClick={() => handleCalendarClick(calendar.id)}
+                                        style={{ cursor: 'pointer' }}
+                                    >
+                                        <input
+                                            type="checkbox"
+                                            checked={isVisible}
+                                            onChange={(e) => {
+                                                e.stopPropagation();
+                                                // Toggle visibility of this calendar
+                                                dispatch(toggleCalendarVisibility(calendar.id));
+                                            }}
+                                            className={styles.calendarCheckbox}
+                                            style={{ accentColor: calendar.color || '#1a73e8' }}
+                                        />
+                                        <span className={styles.calendarName}>
+                                            {calendar.name || 'Untitled Calendar'}
+                                            {calendar.id === mainCalendarId && ' (Main)'}
+                                        </span>
+                                    </div>
+                                );
+                            })
+                        ) : (
+                            <div className={styles.emptyMessage}>
+                                No calendars yet. Click Create to add one.
                             </div>
-                        ))}
+                        )}
                     </div>
                 )}
             </div>
@@ -159,28 +158,33 @@ export default function GoogleCalendarSidebar({ collapsed, currentDate, onDateSe
                 {otherCalendarsExpanded && (
                     <div className={styles.calendarList}>
                         {externalCalendars.length > 0 ? (
-                            externalCalendars.map(calendar => (
-                                <div 
-                                    key={calendar.id} 
-                                    className={`${styles.calendarItem} ${currentCalendarId === calendar.id ? styles.calendarItemActive : ''}`}
-                                    onClick={() => handleCalendarClick(calendar.id)}
-                                    style={{ cursor: 'pointer' }}
-                                >
-                                    <input
-                                        type="checkbox"
-                                        checked={visibleCalendars[calendar.id] || false}
-                                        onChange={(e) => {
-                                            e.stopPropagation();
-                                            handleCalendarToggle(calendar.id);
-                                        }}
-                                        className={styles.calendarCheckbox}
-                                        style={{ accentColor: calendar.color || '#039be5' }}
-                                    />
-                                    <span className={styles.calendarName}>
-                                        {calendar.name || 'Untitled Calendar'}
-                                    </span>
-                                </div>
-                            ))
+                            externalCalendars.map(calendar => {
+                                const isActive = currentCalendarId === calendar.id;
+                                const isVisible = visibleCalendars[calendar.id] !== false; // Default to true
+                                return (
+                                    <div 
+                                        key={calendar.id} 
+                                        className={`${styles.calendarItem} ${isActive ? styles.calendarItemActive : ''}`}
+                                        onClick={() => handleCalendarClick(calendar.id)}
+                                        style={{ cursor: 'pointer' }}
+                                    >
+                                        <input
+                                            type="checkbox"
+                                            checked={isVisible}
+                                            onChange={(e) => {
+                                                e.stopPropagation();
+                                                // Toggle visibility of this calendar
+                                                dispatch(toggleCalendarVisibility(calendar.id));
+                                            }}
+                                            className={styles.calendarCheckbox}
+                                            style={{ accentColor: calendar.color || '#039be5' }}
+                                        />
+                                        <span className={styles.calendarName}>
+                                            {calendar.name || 'Untitled Calendar'}
+                                        </span>
+                                    </div>
+                                );
+                            })
                         ) : (
                             <div className={styles.emptyMessage}>
                                 No shared calendars
@@ -189,6 +193,31 @@ export default function GoogleCalendarSidebar({ collapsed, currentDate, onDateSe
                     </div>
                 )}
             </div>
+            
+            {showCreatePopup && (
+                <CalendarCreationPopup
+                    onClose={() => setShowCreatePopup(false)}
+                    onSave={async (calendarData) => {
+                        try {
+                            console.log('[GoogleCalendarSidebar] Creating calendar:', calendarData);
+                            
+                            await dispatch(createNewCalendar(calendarData)).unwrap();
+                            
+                            console.log('[GoogleCalendarSidebar] Calendar created successfully');
+                            
+                            // Refetch calendars to update the list
+                            await dispatch(fetchUserCalendars()).unwrap();
+                            
+                            setShowCreatePopup(false);
+                            
+                            alert('Calendar created successfully!');
+                        } catch (error) {
+                            console.error('[GoogleCalendarSidebar] Failed to create calendar:', error);
+                            alert('Failed to create calendar: ' + (error || 'Unknown error'));
+                        }
+                    }}
+                />
+            )}
         </aside>
     );
 }

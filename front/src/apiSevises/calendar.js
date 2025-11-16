@@ -2,15 +2,27 @@
 // All endpoints require authentication
 
 /**
+ * Helper function to get auth headers
+ */
+const getAuthHeaders = (token) => {
+  const headers = { "Content-Type": "application/json" };
+  if (token) {
+    headers["Authorization"] = `Bearer ${token}`;
+  }
+  return headers;
+};
+
+/**
  * Create a new calendar
  * POST /api/calendar/
  * @param {Object} calendarData - { name: string, description?: string, color?: string }
+ * @param {string} token - Access token for authentication
  * @returns {Promise<Object>} { success: boolean, calendar?: Object, message?: string }
  */
-export const createCalendar = async (calendarData) => {
+export const createCalendar = async (calendarData, token) => {
   const res = await fetch("/api/calendar/", {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: getAuthHeaders(token),
     credentials: "include",
     body: JSON.stringify(calendarData),
   });
@@ -30,11 +42,17 @@ export const createCalendar = async (calendarData) => {
  * Get calendar by ID
  * GET /api/calendar/:calendar_id/calendar
  * @param {string} calendarId
+ * @param {string} token - Access token for authentication
  * @returns {Promise<Object>} { success: boolean, calendar?: Object, message?: string }
  */
-export const getCalendarById = async (calendarId) => {
+export const getCalendarById = async (calendarId, token) => {
+  const headers = {};
+  if (token) {
+    headers["Authorization"] = `Bearer ${token}`;
+  }
   const res = await fetch(`/api/calendar/${calendarId}/calendar`, {
     method: "GET",
+    headers,
     credentials: "include",
   });
   try {
@@ -52,12 +70,18 @@ export const getCalendarById = async (calendarId) => {
 /**
  * Get user's calendars
  * GET /api/calendar/user
+ * @param {string} token - Access token for authentication
  * @returns {Promise<Object>} { success: boolean, main_calendar?: string, internal?: Array, external?: Array, message?: string }
  */
-export const getUserCalendars = async () => {
+export const getUserCalendars = async (token) => {
   console.log('[calendar API] getUserCalendars called');
+  const headers = {};
+  if (token) {
+    headers["Authorization"] = `Bearer ${token}`;
+  }
   const res = await fetch("/api/calendar/user", {
     method: "GET",
+    headers,
     credentials: "include",
   });
   console.log('[calendar API] getUserCalendars response status:', res.status);
@@ -82,12 +106,13 @@ export const getUserCalendars = async () => {
  * PATCH /api/calendar/:calendar_id
  * @param {string} calendarId
  * @param {Object} updates - { name?: string, description?: string, color?: string }
+ * @param {string} token - Access token for authentication
  * @returns {Promise<Object>} { success: boolean, calendar?: Object, message?: string }
  */
-export const updateCalendar = async (calendarId, updates) => {
+export const updateCalendar = async (calendarId, updates, token) => {
   const res = await fetch(`/api/calendar/${calendarId}`, {
     method: "PATCH",
-    headers: { "Content-Type": "application/json" },
+    headers: getAuthHeaders(token),
     credentials: "include",
     body: JSON.stringify(updates),
   });
@@ -107,11 +132,17 @@ export const updateCalendar = async (calendarId, updates) => {
  * Delete calendar
  * DELETE /api/calendar/:calendar_id
  * @param {string} calendarId
+ * @param {string} token - Access token for authentication
  * @returns {Promise<Object>} { success: boolean, message?: string }
  */
-export const deleteCalendar = async (calendarId) => {
+export const deleteCalendar = async (calendarId, token) => {
+  const headers = {};
+  if (token) {
+    headers["Authorization"] = `Bearer ${token}`;
+  }
   const res = await fetch(`/api/calendar/${calendarId}`, {
     method: "DELETE",
+    headers,
     credentials: "include",
   });
   try {
@@ -131,16 +162,17 @@ export const deleteCalendar = async (calendarId) => {
  * POST /api/calendar/:calendar_id/event
  * @param {string} calendarId
  * @param {Object} eventData - { title: string, description?: string, start_time: Date, end_time: Date, location?: string }
+ * @param {string} token - Access token for authentication
  * @returns {Promise<Object>} { success: boolean, event?: Object, message?: string }
  */
-export const addEvent = async (calendarId, eventData) => {
+export const addEvent = async (calendarId, eventData, token) => {
   console.log('[calendar API] addEvent called with:', calendarId, eventData);
   const url = `/api/calendar/${calendarId}/event`;
   console.log('[calendar API] Making POST request to:', url);
   
   const res = await fetch(url, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: getAuthHeaders(token),
     credentials: "include",
     body: JSON.stringify(eventData),
   });
@@ -169,10 +201,11 @@ export const addEvent = async (calendarId, eventData) => {
  * Optional query: ?id=event_id to get a specific event
  * @param {string} calendarId
  * @param {string} [eventId] - Optional specific event ID
+ * @param {string} token - Access token for authentication
  * @returns {Promise<Object>} { success: boolean, calendar?: Array, event?: Object, message?: string }
  * Note: Backend returns events in 'calendar' property, not 'events'
  */
-export const getEvents = async (calendarId, eventId = null) => {
+export const getEvents = async (calendarId, eventId = null, token) => {
   console.log('[calendar API] getEvents called with calendarId:', calendarId, 'eventId:', eventId);
   const url = eventId 
     ? `/api/calendar/${calendarId}/event?id=${eventId}`
@@ -180,8 +213,14 @@ export const getEvents = async (calendarId, eventId = null) => {
   
   console.log('[calendar API] Fetching from:', url);
   
+  const headers = {};
+  if (token) {
+    headers["Authorization"] = `Bearer ${token}`;
+  }
+  
   const res = await fetch(url, {
     method: "GET",
+    headers,
     credentials: "include",
   });
   
@@ -209,12 +248,13 @@ export const getEvents = async (calendarId, eventId = null) => {
  * @param {string} calendarId
  * @param {string} eventId
  * @param {Object} updates - { title?: string, description?: string, start_time?: Date, end_time?: Date, location?: string }
+ * @param {string} token - Access token for authentication
  * @returns {Promise<Object>} { success: boolean, event?: Object, message?: string }
  */
-export const updateEvent = async (calendarId, eventId, updates) => {
+export const updateEvent = async (calendarId, eventId, updates, token) => {
   const res = await fetch(`/api/calendar/${calendarId}/${eventId}`, {
     method: "PATCH",
-    headers: { "Content-Type": "application/json" },
+    headers: getAuthHeaders(token),
     credentials: "include",
     body: JSON.stringify(updates),
   });
@@ -235,11 +275,17 @@ export const updateEvent = async (calendarId, eventId, updates) => {
  * DELETE /api/calendar/:calendar_id/:event_id
  * @param {string} calendarId
  * @param {string} eventId
+ * @param {string} token - Access token for authentication
  * @returns {Promise<Object>} { success: boolean, message?: string }
  */
-export const deleteEvent = async (calendarId, eventId) => {
+export const deleteEvent = async (calendarId, eventId, token) => {
+  const headers = {};
+  if (token) {
+    headers["Authorization"] = `Bearer ${token}`;
+  }
   const res = await fetch(`/api/calendar/${calendarId}/${eventId}`, {
     method: "DELETE",
+    headers,
     credentials: "include",
   });
   try {
