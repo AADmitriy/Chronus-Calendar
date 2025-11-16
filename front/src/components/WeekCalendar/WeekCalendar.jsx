@@ -1,5 +1,4 @@
 import styles from "./WeekCalendar.module.css"
-import { useRef, useState } from "react";
 import DayCalendar from "../DayCalendar/DayCalendar";
 import TimeLabels from "../TimeLabels/TimeLabels";
 
@@ -17,15 +16,27 @@ function getWeekDates(currentDate = new Date()) {
     return weekDates;
 }
 
-export default function WeekCalendar({ currentDate }) {
+export default function WeekCalendar({ currentDate, holidays = [], disableEventCreation = false }) {
     const weekDates = getWeekDates(currentDate);
     
     return (
         <div className={styles.week_calendar}>
             <TimeLabels/>
-            <DayCalendar first_row={true} only_day_grid={true} date={weekDates[0]}/>
+            <DayCalendar
+                first_row={true}
+                only_day_grid={true}
+                date={weekDates[0]}
+                holidays={holidays}
+                disableEventCreation={disableEventCreation}
+            />
             {weekDates.slice(1).map((date, index) => (
-                <DayCalendar key={`day-${index}`} only_day_grid={true} date={date}/>
+                <DayCalendar
+                    key={`day-${index}`}
+                    only_day_grid={true}
+                    date={date}
+                    holidays={holidays}
+                    disableEventCreation={disableEventCreation}
+                />
             ))}
         </div>
     )

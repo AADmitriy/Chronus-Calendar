@@ -1,17 +1,16 @@
-import { useState } from 'react';
 import styles from './GoogleCalendarTopBar.module.css';
 
 export default function GoogleCalendarTopBar({
     currentDate,
     view,
     setView,
+    isViewDropdownOpen,
+    setIsViewDropdownOpen,
     onPreviousDay,
     onNextDay,
     onToday,
     onToggleSidebar
 }) {
-    const [showViewDropdown, setShowViewDropdown] = useState(false);
-
     const monthNames = [
         'January', 'February', 'March', 'April', 'May', 'June',
         'July', 'August', 'September', 'October', 'November', 'December'
@@ -83,14 +82,14 @@ export default function GoogleCalendarTopBar({
                 <div className={styles.viewSelector}>
                     <button 
                         className={styles.viewButton}
-                        onClick={() => setShowViewDropdown(!showViewDropdown)}
+                        onClick={() => setIsViewDropdownOpen(!isViewDropdownOpen)}
                     >
                         {view}
                         <svg className={styles.dropdownIcon} viewBox="0 0 24 24">
                             <path d="M7 10l5 5 5-5z" fill="currentColor"/>
                         </svg>
                     </button>
-                    {showViewDropdown && (
+                    {isViewDropdownOpen && (
                         <div className={styles.viewDropdown}>
                             {views.map((v) => (
                                 <div
@@ -98,7 +97,7 @@ export default function GoogleCalendarTopBar({
                                     className={`${styles.viewOption} ${v === view ? styles.viewOptionActive : ''}`}
                                     onClick={() => {
                                         setView(v);
-                                        setShowViewDropdown(false);
+                                        setIsViewDropdownOpen(false);
                                     }}
                                 >
                                     {v}

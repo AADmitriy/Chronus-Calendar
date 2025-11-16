@@ -9,7 +9,13 @@ import { calculate_slot_parameters } from "../../utils/slot_position_functions"
 
   
 
-export default function DayCalendar({first_row = false, only_day_grid=false, date = new Date()}) {
+export default function DayCalendar({
+    first_row = false,
+    only_day_grid = false,
+    date = new Date(),
+    holidays = [],
+    disableEventCreation = false
+}) {
     const [events, setEvents] = useState([])
     const [popupEvent, setPopupEvent] = useState(null)
     const [eventInCreation, setEventInCreation] = useState(null)
@@ -26,8 +32,25 @@ export default function DayCalendar({first_row = false, only_day_grid=false, dat
     const day_of_month = date.getDate()
     const day = get_name_of_week_day(date)
 
+    const todaysHolidays = holidays.filter((holiday) => {
+        if (!holiday?.date) return false;
+        const holidayDate = new Date(holiday.date);
+        return (
+            holidayDate.getFullYear() === date.getFullYear() &&
+            holidayDate.getMonth() === date.getMonth() &&
+            holidayDate.getDate() === date.getDate()
+        );
+    });
+
+    const MAX_HOLIDAYS_DISPLAY = 2;
+    const visibleHolidays = todaysHolidays.slice(0, MAX_HOLIDAYS_DISPLAY);
+    const extraHolidaysCount = todaysHolidays.length - visibleHolidays.length;
+
 
     const handleCreateEvent = (e) => {
+        if (disableEventCreation) {
+            return;
+        }
         if (e.target === e.eventTarget) {
             e.preventDefault()
             return
@@ -70,6 +93,23 @@ export default function DayCalendar({first_row = false, only_day_grid=false, dat
                         <div className={styles.day_of_week}>{day}</div>
                         <div className={styles.day_of_month}>{day_of_month}</div>
                     </div>
+                    {todaysHolidays.length > 0 && (
+                        <div className={styles.holidays_row}>
+                            {visibleHolidays.map((holiday) => (
+                                <div
+                                    key={holiday.date + holiday.name}
+                                    className={styles.holiday_label}
+                                >
+                                    {holiday.localName || holiday.name}
+                                </div>
+                            ))}
+                            {extraHolidaysCount > 0 && (
+                                <div className={styles.holiday_more}>
+                                    +{extraHolidaysCount} more
+                                </div>
+                            )}
+                        </div>
+                    )}
                 </div>
                 <div className={first_row ? styles.first_grid_row : styles.day_grid_rows}>
                     <div className={styles.events_container}>

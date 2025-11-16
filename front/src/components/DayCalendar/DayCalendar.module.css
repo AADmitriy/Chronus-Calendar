@@ -52,6 +52,7 @@
     padding-bottom: 16px;
     width: 100%;
     height: var(--time-slot_height);
+    flex-direction: column;
     position: relative;
     /* 8 + 16 + var(--time-slot_height) = 72*/
 }
@@ -85,6 +86,34 @@
 
 .day_of_month {
     font-size: 1.5rem;
+}
+
+.holidays_row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 4px 6px;
+    width: 100%;
+}
+
+.holiday_label {
+    font-size: 0.7rem;
+    color: #b71c1c;
+    background-color: #ffebee;
+    border-radius: 999px;
+    padding: 2px 8px;
+    border: 1px solid #ffcdd2;
+    white-space: nowrap;
+    max-width: 100%;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.holiday_more {
+    font-size: 0.7rem;
+    color: #5f6368;
 }
 
 .day_grid_row {
