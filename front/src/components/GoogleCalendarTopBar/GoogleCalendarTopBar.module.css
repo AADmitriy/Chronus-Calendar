@@ -7,7 +7,7 @@
     background-color: #ffffff;
     min-height: 64px;
     position: relative;
-    z-index: 10;
+    z-index: 300;
 }
 
 .leftSection {
@@ -119,6 +119,7 @@
 
 .viewSelector {
     position: relative;
+    z-index: 1001;
 }
 
 .viewButton {
