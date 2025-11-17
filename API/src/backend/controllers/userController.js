@@ -14,6 +14,46 @@ import {Calendar} from "../models/calendarModel.js";
 //
 //
 export class UserController {
+    static async calendarUsers(req, res) {
+        const {role, calendar} = req;
+        const response = {
+            success: true,
+            role,
+            calendar_id: calendar._id,
+            users: [],
+        }
+        const userIds = Object.keys(calendar.editors || {});
+        let users = null;
+        try {
+            users = await User.findAllArray('_id', userIds)
+            for (let user of users) {
+                const {_id, email, full_name} = user;
+                const approved = Boolean(user.external && user.external.includes(calendar._id))
+
+                user = {
+                    _id,
+                    email,
+                    full_name: full_name || 'No name',
+                    approved,
+                    role: (calendar.editors[user._id] ? "editor" : "reader")
+                };
+                response.users.push(user);
+            }
+            const owner = await User.findById(calendar.owner_id);
+            const {_id, email, full_name} = owner;
+            response.users.push({
+                _id,
+                email,
+                full_name: full_name || 'No name',
+                approved: true,
+                role: "owner"
+            });
+            return res.status(200).json(response);
+        } catch (error) {
+            console.error(error);
+            return res.status(400).send(err_resp(error));
+        }
+    };
 
 
     static async get_all_users(req, res) {
@@ -39,13 +79,14 @@ export class UserController {
                 return res.status(404).json(err_resp("User not found"));
             }
             const {_id, full_name, email, avatar} = user;
-            return res.status(200).json({success: true, user:{_id, full_name, email, avatar}});
+            return res.status(200).json({success: true, user: {_id, full_name, email, avatar}});
         } catch (error) {
             console.error(error);
             return res.status(400).json(err_resp(error.message));
         }
 
     };
+
 //
 //
 //     static async create_user(req, res) {
@@ -96,7 +137,7 @@ export class UserController {
 
         try {
             let newUser = new User(req.body);
-            const result  = await newUser.update(id);
+            const result = await newUser.update(id);
             if (result?.modifiedCount === 0) {
                 return res.status(200).json({success: true, updated_fields: 0});
             }
@@ -105,8 +146,6 @@ export class UserController {
             console.error(error);
             return res.status(400).json(err_resp(error.message));
         }
-
-
 
 
     }

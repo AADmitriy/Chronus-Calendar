@@ -7,10 +7,7 @@ import jwt from "jsonwebtoken";
 import {TokenController} from "./tokenController.js";
 
 
-
 export class CalendarController {
-
-
 
 
     static async share_calendar(req, res) {
@@ -19,9 +16,9 @@ export class CalendarController {
         }
         const donor = await User.findById(req.user)
         try {
-            const result =  Calendar.share_calendar(req.body.calendar_id, req.body.editors);
-            const userIds  = Object.keys(req.body.editors)
-            const users_to_send = await User.findAllArray("_id",userIds)
+            const result = Calendar.share_calendar(req.body.calendar_id, req.body.editors);
+            const userIds = Object.keys(req.body.editors)
+            const users_to_send = await User.findAllArray("_id", userIds)
             for (const user of users_to_send) {
                 const payload = {
                     invited_id: user._id,
@@ -29,22 +26,15 @@ export class CalendarController {
                 }
                 const inviteToken = jwt.sign(payload, TokenController.TOKEN_KEY)
 
-                const email = new EmailModel(user.full_name || user.login , user.email);
-                try {
-                    email.sendInvitation(donor.full_name || donor.login,
-                        req.calendar.name,
-                        req.body.editors[user._id] ? "editor" : "reader",
-                        `http://localhost:3001/api/auth/refresh/invite/${encodeURIComponent(inviteToken)}`);
-                }catch(err){
-                    console.log(err)
-                }
-
+                const email = new EmailModel(user.full_name || user.login, user.email);
+                email.sendInvitation(donor.full_name || donor.login,
+                    req.calendar.name,
+                    req.body.editors[user._id] ? "editor" : "reader",
+                    `http://localhost:3001/api/auth/refresh/invite/${encodeURIComponent(inviteToken)}`);
             }
             return res.status(200).json(success_resp({result: await result}));
-
-
         } catch (error) {
-            console.log(error);
+            console.error(error);
             return res.status(400).json(err_resp(error));
         }
     };
@@ -55,26 +45,29 @@ export class CalendarController {
             return res.status(401).json(err_resp("Permission denied"));
         }
         try {
-            const result =  Calendar.unshare_calendar(req.body.calendar_id, req.body.editors);
+            const result = Calendar.unshare_calendar(req.body.calendar_id, req.body.editors);
             return res.status(200).json(success_resp({result: await result}));
 
         } catch (error) {
+            console.error(error);
             return res.status(400).json(err_resp(error));
         }
     };
 
 
     static async acceptInvite(req, res) {
-        console.log(req.recepient , req.invite_payload?.invited_id)
+        console.log(req.recepient, req.invite_payload?.invited_id)
         if (req.recepient && req.invite_payload?.invited_id === req.recepient) {
             try {
                 await User.addExternal(req.recepient, req.invite_payload.calendar_id);
                 return res.redirect("http://localhost:5173/");
 
-            }catch (error){
+            } catch (error) {
                 console.log(error);
-                return res.redirect("http://localhost:5173/")
+                return res.redirect("http://localhost:5173/profile")
             }
+        } else {
+            return res.redirect("http://localhost:5173/profile")
         }
 
     }
