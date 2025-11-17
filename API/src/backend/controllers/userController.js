@@ -71,7 +71,6 @@ export class UserController {
 
 
     static async user_by_id(req, res) {
-        // const user_id = parseInt(req.params.user_id);
 
         try {
             const user = await User.findById(req.params.user_id);

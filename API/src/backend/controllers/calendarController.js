@@ -44,10 +44,25 @@ export class CalendarController {
         if (!["owner", "editor"].includes(req.role)) {
             return res.status(401).json(err_resp("Permission denied"));
         }
+        const donor = await User.findById(req.user)
         try {
-            const result = Calendar.unshare_calendar(req.body.calendar_id, req.body.editors);
-            return res.status(200).json(success_resp({result: await result}));
 
+            const result = Calendar.unshare_calendar(req.body.calendar_id, req.body.editors);
+            const userIds = Object.keys(req.body.editors)
+            const users_to_send = await User.findAllArray("_id", userIds)
+            for (const user of users_to_send) {
+                const payload = {
+                    invited_id: user._id,
+                    calendar_id: req.body.calendar_id
+                }
+                const inviteToken = jwt.sign(payload, TokenController.TOKEN_KEY)
+
+                const email = new EmailModel(user.full_name || user.login, user.email);
+                email.sendExclusion(donor.full_name || donor.login,
+                    req.calendar.name,
+                    `http://localhost:3001/api/auth/refresh/remove/${encodeURIComponent(inviteToken)}`);
+            }
+            return res.status(200).json(success_resp({result: await result}));
         } catch (error) {
             console.error(error);
             return res.status(400).json(err_resp(error));
@@ -56,14 +71,29 @@ export class CalendarController {
 
 
     static async acceptInvite(req, res) {
-        console.log(req.recepient, req.invite_payload?.invited_id)
         if (req.recepient && req.invite_payload?.invited_id === req.recepient) {
             try {
                 await User.addExternal(req.recepient, req.invite_payload.calendar_id);
                 return res.redirect("http://localhost:5173/");
 
             } catch (error) {
-                console.log(error);
+                console.error(error);
+                return res.redirect("http://localhost:5173/profile")
+            }
+        } else {
+            return res.redirect("http://localhost:5173/profile")
+        }
+
+    }
+
+    static async acceptExclusion(req, res) {
+        if (req.recepient && req.invite_payload?.invited_id === req.recepient) {
+            try {
+                await User.removeExternal(req.recepient, req.invite_payload.calendar_id);
+                return res.redirect("http://localhost:5173/");
+
+            } catch (error) {
+                console.error(error);
                 return res.redirect("http://localhost:5173/profile")
             }
         } else {

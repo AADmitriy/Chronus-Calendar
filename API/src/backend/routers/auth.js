@@ -39,13 +39,14 @@ router.get("/check-email",
     validateEmail,
     AuthController.check_email);
 
-function acceptInvite() {
-
-}
-
 router.get("/refresh/invite/:invite_token",
     checkInvite,
     CalendarController.acceptInvite
     )
+
+router.get("/refresh/remove/:invite_token",
+    checkInvite,
+    CalendarController.acceptExclusion
+)
 
 export default router;

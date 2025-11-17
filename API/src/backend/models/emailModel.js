@@ -29,8 +29,20 @@ export class EmailModel {
             subject: "Invitation to join the calendar",
             text: `Dear user ${this.user_name}!\nUser ${sender} invites you to join the calendar "${calendarName}" as`+
                 ` the ${role}.\nUse this link to confirm adding a new calendar \n` + confirm_url +
-                '\nJust ignore this letter if you dont want to.'
+                '\nJust ignore this letter if you dont want to.'+
+                '\nIgnore this letter if you are a user of this calendar and your role has been changed.'
 
+        }
+    };
+
+    exclusion(sender, calendarName, confirm_url) {
+        return {
+            from: this.__my_mail,
+            to: this.recipient_mail,
+            subject: "Exclusion from the calendar users",
+            text: `Dear user ${this.user_name}!\nUser ${sender} removed` +
+                `you from the participants list of the calendar "${calendarName}"`+
+                `\nUse this link to remove this calendar from your list \n` + confirm_url
         }
     };
 
@@ -71,8 +83,13 @@ export class EmailModel {
         await this.__send(this.passwordConfirm())
     }
 
+    async sendExclusion(sender, calendarName, confirm_url) {
+        await this.__send(this.exclusion(sender, calendarName, confirm_url))
+    }
+
     async sendInvitation(sender, calendarName, role, confirm_url) {
         await this.__send(this.invitation(sender, calendarName,  role, confirm_url))
     }
+
 }
 

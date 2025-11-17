@@ -42,6 +42,13 @@ export class User extends Model {
         )
     }
 
+    static async removeExternal(userId, calendarId) {
+        const collection = await this._set_collection();
+        return await collection.updateOne(
+            { _id: userId},
+            { $pull: { external: calendarId } },
+        )
+    }
 
 
 }
