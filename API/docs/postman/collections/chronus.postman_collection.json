@@ -960,9 +960,19 @@
         {
           "name": "single user info",
           "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
             "method": "GET",
             "url": {
-              "raw": "http://localhost:3001/api/users/69186702ad1c8ac0610b0834",
+              "raw": "http://localhost:3001/api/users/691b24d547883b9eb4a383a2",
               "protocol": "http",
               "host": [
                 "localhost"
@@ -971,7 +981,7 @@
               "path": [
                 "api",
                 "users",
-                "69186702ad1c8ac0610b0834"
+                "691b24d547883b9eb4a383a2"
               ]
             }
           }

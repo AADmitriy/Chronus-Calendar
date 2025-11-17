@@ -37,7 +37,6 @@ export class TokenController {
         }
         try {
             const payload = jwt.verify(refresh, key);
-            console.log(payload)
             delete payload.iat;
             delete payload.exp;
 

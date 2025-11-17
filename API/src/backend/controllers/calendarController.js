@@ -126,6 +126,25 @@ export class CalendarController {
         }
         try {
             const result = await Event.deleteById(req.params.event_id);
+
+            const {calendar, user} = req;
+            const userIds = Object.keys(calendar.editors || {});
+
+            if (userIds.length > 0) {
+                userIds.push(calendar.owner_id);
+                const index = userIds.indexOf(user);
+                if (index !== -1) userIds.splice(index, 1);
+                const recipients = await CalendarController._getRecipientsList(userIds, calendar._id);
+                if (recipients.length > 0) {
+                    const author = await User.findById(user);
+                    for (let recipient of recipients) {
+                        const email = new EmailModel(recipient.full_name, recipient.email);
+                        email.sendDeleteNotification(author.full_name || author.login,
+                            req.calendar.name, JSON.stringify(req.body)
+                        );
+                    }
+                }
+            }
             return res.status(200).json(result);
         } catch (error) {
             return res.status(400).json(err_resp(error.message));
@@ -159,12 +178,51 @@ export class CalendarController {
             newEvent.calendar_id = req.params.calendar_id;
             newEvent.author_id = req.user;
             const result = await newEvent.create()
+
+            const {calendar, user} = req;
+            const userIds = Object.keys(calendar.editors || {});
+
+            if (userIds.length > 0) {
+                userIds.push(calendar.owner_id);
+                const index = userIds.indexOf(user);
+                if (index !== -1) userIds.splice(index, 1);
+                const recipients = await CalendarController._getRecipientsList(userIds, calendar._id);
+                if (recipients.length > 0) {
+                    const author = await User.findById(user);
+                    for (let recipient of recipients) {
+                        const email = new EmailModel(recipient.full_name, recipient.email);
+                        email.sendCreateNotification(author.full_name || author.login,
+                            req.calendar.name, JSON.stringify(req.body)
+                            );
+                    }
+                }
+            }
             return res.status(201).json({success: true, event: result});
         } catch (error) {
             console.error(error);
             return res.status(400).json(err_resp(error.message));
         }
     };
+
+
+    static async _getRecipientsList(userIds, calendar_id) {
+        const recipients = [];
+        const users = await User.findAllArray('_id', userIds)
+        for (let user of users) {
+            const {_id, email, full_name} = user;
+            const approved = Boolean(user.external && user.external.includes(calendar_id))
+            if (approved) {
+                user = {
+                    _id,
+                    email,
+                    full_name: full_name || 'No name',
+                };
+                recipients.push(user);
+            }
+        }
+        return recipients;
+    }
+
 
     static async update_event(req, res) {
         if (!["owner", "editor"].includes(req.role)) {
@@ -177,6 +235,26 @@ export class CalendarController {
             if (result?.modifiedCount === 0) {
                 return res.status(200).json({success: true, updated_fields: 0});
             }
+
+            const {calendar, user} = req;
+            const userIds = Object.keys(calendar.editors || {});
+
+            if (userIds.length > 0) {
+                userIds.push(calendar.owner_id);
+                const index = userIds.indexOf(user);
+                if (index !== -1) userIds.splice(index, 1);
+                const recipients = await CalendarController._getRecipientsList(userIds, calendar._id);
+                if (recipients.length > 0) {
+                    const author = await User.findById(user);
+                    for (let recipient of recipients) {
+                        const email = new EmailModel(recipient.full_name, recipient.email);
+                        email.sendUpdateNotification(author.full_name || author.login,
+                            req.calendar.name, JSON.stringify(req.body)
+                        );
+                    }
+                }
+            }
+
             return res.status(200).json({success: true, updated_fields: newEvent});
         } catch (error) {
             console.error(error);
