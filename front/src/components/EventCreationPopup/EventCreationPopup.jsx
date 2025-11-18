@@ -22,6 +22,7 @@ export default function EventCreationPopup({event, onClose, onHeaderChange, onSa
             <div className={styles.popup_header_wrapper}>
                 <input className={styles.popup_header_input} 
                        placeholder="Type event header here..."
+                       value={event.header || ""}
                        onChange={onHeaderChange} />
                 <div className={styles.date_of_event}>
                     {date_label}

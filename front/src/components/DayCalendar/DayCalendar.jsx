@@ -109,9 +109,13 @@ export default function DayCalendar({
                 const endMinutes = endTime.getHours() * 60 + endTime.getMinutes();
                 
                 // Calculate y position and height based on time
-                const hourHeight = 60; // pixels per hour (adjust based on your CSS)
-                const y = (startMinutes / 60) * hourHeight;
-                const height = ((endMinutes - startMinutes) / 60) * hourHeight;
+                // Use the same slotHeight as in slot_position_functions.js (48px)
+                // The grid starts at hour 1 (1 AM = 60 minutes from midnight), so we need to subtract 60 minutes
+                // to align with the grid where hour 1 is at y=0
+                const slotHeight = 48; // pixels per hour (matches --time-slot_height CSS variable)
+                const gridStartMinutes = 60; // Grid starts at hour 1 (1 AM)
+                const y = ((startMinutes - gridStartMinutes) / 60) * slotHeight;
+                const height = ((endMinutes - startMinutes) / 60) * slotHeight;
                 
                 console.log('[DayCalendar] Converted event:', event.title, 'time:', startMinutes, '-', endMinutes);
                 
@@ -345,16 +349,22 @@ export default function DayCalendar({
                     setEventInCreation(null);
                   }}
                   onHeaderChange={(e) => {
+                    const newHeader = e.target.value;
                     setEvents(events =>
                         events.map(ev =>
                         ev.id === eventInCreation.id
                           ? {
                               ...ev,
-                              header: e.target.value
+                              header: newHeader
                             }
                           : ev
                       )
                     );
+                    // Also update eventInCreation so it has the latest header when saving
+                    setEventInCreation(prev => ({
+                      ...prev,
+                      header: newHeader
+                    }));
                   }}
                   onSave={async () => {
                     console.log('[DayCalendar] onSave called! currentCalendarId:', currentCalendarId, 'eventInCreation:', eventInCreation);
