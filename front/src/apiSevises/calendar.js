@@ -290,7 +290,23 @@ export const deleteEvent = async (calendarId, eventId, token) => {
   });
   try {
     if (res.ok || res.status === 403 || res.status === 404) {
-      return await res.json();
+      const data = await res.json();
+      // Backend returns MongoDB result object { acknowledged: true, deletedCount: 1 }
+      // Normalize it to { success: true } format
+      // A 200 status means the deletion was processed successfully (even if deletedCount is 0)
+      // A 404 status means the event was already deleted, which is also a success case
+      if (data.acknowledged !== undefined) {
+        return { 
+          success: (res.status === 200 && data.acknowledged) || res.status === 404,
+          deletedCount: data.deletedCount 
+        };
+      }
+      // Handle 404 as success (event already deleted)
+      if (res.status === 404) {
+        return { success: true, message: "Event already deleted" };
+      }
+      // If it already has success field, return as is
+      return data;
     }
     const text = await res.text().catch(() => "");
     return { success: false, message: text || res.statusText };

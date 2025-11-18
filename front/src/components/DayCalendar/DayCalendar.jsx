@@ -268,15 +268,22 @@ export default function DayCalendar({
                     setEventInEdit(popupEvent);
                     setPopupEvent(null);
                   }}
-                  onDelete={() => {
+                  onDelete={async () => {
                     // Delete from backend if it has a backendId
                     if (popupEvent.backendId && currentCalendarId) {
-                        dispatch(removeEvent({ 
-                            calendarId: currentCalendarId, 
-                            eventId: popupEvent.backendId 
-                        }));
+                        try {
+                            await dispatch(removeEvent({ 
+                                calendarId: currentCalendarId, 
+                                eventId: popupEvent.backendId 
+                            })).unwrap();
+                        } catch (error) {
+                            console.error('[DayCalendar] Failed to delete event:', error);
+                            alert("Failed to delete event. Please try again.");
+                            return;
+                        }
                     }
-                    setEvents(events.filter(event => event.id !== popupEvent.id));
+                    // Remove from local state immediately
+                    setEvents(prevEvents => prevEvents.filter(event => event.id !== popupEvent.id));
                     setPopupEvent(null);
                 }}/> 
                 : ""}
@@ -327,15 +334,22 @@ export default function DayCalendar({
                         setEventInEdit(null);
                     }
                   }}
-                  onDelete={() => {
+                  onDelete={async () => {
                     // Delete from backend if it has a backendId
                     if (eventInEdit.backendId && currentCalendarId) {
-                        dispatch(removeEvent({ 
-                            calendarId: currentCalendarId, 
-                            eventId: eventInEdit.backendId 
-                        }));
+                        try {
+                            await dispatch(removeEvent({ 
+                                calendarId: currentCalendarId, 
+                                eventId: eventInEdit.backendId 
+                            })).unwrap();
+                        } catch (error) {
+                            console.error('[DayCalendar] Failed to delete event:', error);
+                            alert("Failed to delete event. Please try again.");
+                            return;
+                        }
                     }
-                    setEvents(events.filter(event => event.id !== eventInEdit.id));
+                    // Remove from local state immediately
+                    setEvents(prevEvents => prevEvents.filter(event => event.id !== eventInEdit.id));
                     setEventInEdit(null);
                   }}/>
                 : ""}
