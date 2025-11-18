@@ -2,7 +2,7 @@ import { configureStore } from "@reduxjs/toolkit";
 import authReducer from "./authSlice";
 import categoriesReducer from "./categSlice";
 import postsReducer, {categListenerMiddleware} from "./postsSlice.js";
-import usersReducer from "./userSlice";
+import usersReducer, {avatarListenerMiddleware} from "./userSlice";
 import likesReducer from './likeSlice';
 import commentReducer from "./commentSlice";
 import calendarReducer from "./calendarSlice";
@@ -21,7 +21,13 @@ export const store = configureStore({
         calendar: calendarReducer
     },
     middleware: (getDefaultMiddleware) =>
-        getDefaultMiddleware()
+        getDefaultMiddleware({
+            serializableCheck: {
+                ignoredActions: ['api/call'],
+                ignoredActionPaths: ['payload.request.options.body'],
+            },
+        })
             .prepend(categListenerMiddleware.middleware)
+            .prepend(avatarListenerMiddleware.middleware)
             .concat(authMiddleware),
 });

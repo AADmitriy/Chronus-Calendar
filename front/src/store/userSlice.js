@@ -1,5 +1,7 @@
 import {createAsyncThunk, createSlice} from "@reduxjs/toolkit";
+import {createListenerMiddleware} from "@reduxjs/toolkit";
 import {getUsers} from "../apiSevises/users.js";
+import {getProfile} from "../apiSevises/users.js";
 
 
 const initialState = {
@@ -7,6 +9,21 @@ const initialState = {
     showAvaPopup: false,
     newUser: false,
 }
+
+// Create listener middleware for avatar upload
+export const avatarListenerMiddleware = createListenerMiddleware();
+
+avatarListenerMiddleware.startListening({
+    predicate: (action) => action.type === "avatar/uploadSuccess",
+    effect: async (action, listenerApi) => {
+        const state = listenerApi.getState();
+        const userId = state.auth.user?._id;
+        if (userId) {
+            // Refresh profile after avatar upload
+            listenerApi.dispatch(getProfile(userId, "profile/getSuccess"));
+        }
+    },
+});
 
 export const fetchUsers = createAsyncThunk(
     "users/fetch",
@@ -30,6 +47,9 @@ const usersSlice = createSlice({
     extraReducers: (builder) => {
         builder
             .addCase("login/updateSuccess", (state) => {
+                state.newUser = !state.newUser;
+            })
+            .addCase("profile/getSuccess", (state) => {
                 state.newUser = !state.newUser;
             })
 
