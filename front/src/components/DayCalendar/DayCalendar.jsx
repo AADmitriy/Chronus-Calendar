@@ -7,7 +7,7 @@ import EventPopup from "../EventPopup/EventPopup";
 import EventCreationPopup from "../EventCreationPopup/EventCreationPopup";
 import EventEditPopup from "../EventEditPopup/EventEditPopup";
 import { get_name_of_week_day } from "../../utils/time_functions"
-import { calculate_slot_parameters } from "../../utils/slot_position_functions"
+import { calculate_slot_parameters, slotHeight } from "../../utils/slot_position_functions"
 import { 
     fetchUserCalendars, 
     fetchCalendarEvents, 
@@ -108,14 +108,12 @@ export default function DayCalendar({
                 const startMinutes = startTime.getHours() * 60 + startTime.getMinutes();
                 const endMinutes = endTime.getHours() * 60 + endTime.getMinutes();
                 
-                // Calculate y position and height based on time
-                // Use the same slotHeight as in slot_position_functions.js (48px)
-                // The grid starts at hour 1 (1 AM = 60 minutes from midnight), so we need to subtract 60 minutes
-                // to align with the grid where hour 1 is at y=0
-                const slotHeight = 48; // pixels per hour (matches --time-slot_height CSS variable)
-                const gridStartMinutes = 60; // Grid starts at hour 1 (1 AM)
-                const y = ((startMinutes - gridStartMinutes) / 60) * slotHeight;
-                const height = ((endMinutes - startMinutes) / 60) * slotHeight;
+                // Calculate y position and height based on time.
+                // Use the same pixels-per-hour value as used in drag/resize logic
+                // (`slotHeight`) so that events align exactly with the grid and time labels.
+                const pixelsPerHour = slotHeight;
+                const y = (startMinutes / 60) * pixelsPerHour;
+                const height = ((endMinutes - startMinutes) / 60) * pixelsPerHour;
                 
                 console.log('[DayCalendar] Converted event:', event.title, 'time:', startMinutes, '-', endMinutes);
                 

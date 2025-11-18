@@ -1,4 +1,7 @@
-const slotHeight = 48;
+// Height (in px) of one hour slot in the calendar grid.
+// This should stay in sync with the CSS variable `--time-slot_height`
+// defined in `index.css`.
+export const slotHeight = 48;
 const slotPadding = 8;
 const snapMinutes = 30;
 // const gridPadding = 0;
