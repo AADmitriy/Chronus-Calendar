@@ -1,0 +1,1122 @@
+{
+	"info": {
+		"_postman_id": "3acb95df-2ab0-4c28-9e5b-93ef58fb9b5c",
+		"name": "chronus",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "14385209"
+	},
+	"item": [
+		{
+			"name": "autorization cronus",
+			"item": [
+				{
+					"name": "registration",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// let resp = pm.response.json()\r",
+									"// pm.environment.set(\"authToken\", resp.token );\r",
+									"// pm.environment.set(\"refreshToken\", resp.refreshToken );\r",
+									"\r",
+									"// pm.test(\"Status code is 200\", function () {\r",
+									"//     pm.response.to.have.status(200);\r",
+									"// });\r",
+									"const req = JSON.parse( pm.request.body.raw)\r",
+									"pm.environment.set(\"login\", req.login)\r",
+									"pm.environment.set(\"password\", req.password)\r",
+									"pm.environment.set(\"email\", req.email)\r",
+									"const cookie = pm.response.headers.get(\"Set-Cookie\");\r",
+									"pm.environment.set(\"email_code\", parseInt((cookie.trim().split(';')[0]).split('=')[1], 10))"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"login\": \"lazebnyi_k12\",\r\n    \"email\": \"lazebnyi_k@ukr.net\",\r\n    \"password\": \"AdminPass1\",\r\n    \"confirmation\": \"AdminPass1\",\r\n    \"role\": \"user\"\r\n    ,\"full_name\": \"Po\"\r\n}\r\n\r\n\r\n// {\r\n//     \"login\": \"testuser1\",\r\n//     \"email\": \"user1aa@ukr.net\",\r\n//     \"password\": \"userPassword1\",\r\n//     \"confirmation\": \"userPassword1\",\r\n//     \"role\": \"admin\"\r\n//     ,\"full_name\": \"user1\"\r\n// }",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3001/api/auth/register",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3001",
+							"path": [
+								"api",
+								"auth",
+								"register"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Confirm Email",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.environment.set(\"token\", pm.response.json().token)\r",
+									"// pm.environment.set(\"login\", pm.response.json().login)\r",
+									"// pm.environment.set(\"email\", pm.response.json().email)\r",
+									"const req = JSON.parse( pm.request.body.raw)\r",
+									"// pm.environment.set(\"password\", req.password)"
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"code\": {{email_code}}\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3001/api/auth/register/confirm",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3001",
+							"path": [
+								"api",
+								"auth",
+								"register",
+								"confirm"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "login",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code = 200) {\r",
+									"    pm.environment.set(\"token\", pm.response.json().token)\r",
+									"    pm.environment.set(\"login\", pm.response.json().login)\r",
+									"    pm.environment.set(\"email\", pm.response.json().email)\r",
+									"    const req = JSON.parse( pm.request.body.raw)\r",
+									"    pm.environment.set(\"password\", req.password)\r",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "// {\r\n//     \"login\": \"user 5\",\r\n//     \"password\": \"userPassword1\"\r\n// }\r\n\r\n{\r\n    \"login\": \"lazebnyi_k12\",\r\n    \"password\": \"AdminPass1\"\r\n}\r\n\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3001/api/auth/login",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3001",
+							"path": [
+								"api",
+								"auth",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "refresh",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.environment.set(\"token\", pm.response.json().token)"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3001/api/auth/refresh",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3001",
+							"path": [
+								"api",
+								"auth",
+								"refresh"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "logout",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3001/api/auth/logout",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3001",
+							"path": [
+								"api",
+								"auth",
+								"logout"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "password_reset",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"const cookie = pm.response.headers.get(\"Set-Cookie\");\r",
+									"if (pm.response.code === 200) {\r",
+									"    pm.environment.set(\"email_code\", parseInt((cookie.trim().split(';')[0]).split('=')[1], 10))\r",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"email\": \"{{email}}\"\r\n    // \"email\": \"xcvxv@ssdd\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3001/api/auth/password-reset",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3001",
+							"path": [
+								"api",
+								"auth",
+								"password-reset"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "password-reset/confirm",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"const req = JSON.parse( pm.request.body.raw)\r",
+									"pm.environment.set(\"password\", req.password)"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"code\": {{email_code}},\r\n    \"password\": \"new Pass2\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3001/api/auth/password-reset/confirm",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3001",
+							"path": [
+								"api",
+								"auth",
+								"password-reset",
+								"confirm"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "check-email",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3001/api/auth/check-email?email={{email}}",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3001",
+							"path": [
+								"api",
+								"auth",
+								"check-email"
+							],
+							"query": [
+								{
+									"key": "email",
+									"value": "{{email}}"
+								},
+								{
+									"key": "email",
+									"value": "assdd@nnn.ff",
+									"disabled": true
+								},
+								{
+									"key": "email",
+									"value": "aaa@jkhkjhkjhkjh",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "check-login",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3001/api/auth/check-login?login=asdfghy",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3001",
+							"path": [
+								"api",
+								"auth",
+								"check-login"
+							],
+							"query": [
+								{
+									"key": "login",
+									"value": "{{login}}",
+									"description": "exsits",
+									"disabled": true
+								},
+								{
+									"key": "login",
+									"value": "assdd@nnn.ff",
+									"description": "invalid",
+									"disabled": true
+								},
+								{
+									"key": "login",
+									"value": "asdfghy",
+									"description": "ok"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "calendars",
+			"item": [
+				{
+					"name": "add calendar",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"name\": \"main_u2\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3001/api/calendar",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3001",
+							"path": [
+								"api",
+								"calendar"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "single calendar by ID",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3001/api/calendar/6911056e44a17ef74ebe4bcb/calendar",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3001",
+							"path": [
+								"api",
+								"calendar",
+								"6911056e44a17ef74ebe4bcb",
+								"calendar"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "update calendar",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "\r\n{\r\n    \"name\": \"updated\",\r\n    \"editors\":{\r\n        // \"69186702ad1c8ac0610b0834\": false\r\n    }\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3001/api/calendar/6918669cad1c8ac0610b0833",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3001",
+							"path": [
+								"api",
+								"calendar",
+								"6918669cad1c8ac0610b0833"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "all calendars",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3001/api/calendar/user",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3001",
+							"path": [
+								"api",
+								"calendar",
+								"user"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "create ivent",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "\r\n{\r\n    \"begin\" : \"some date\",\r\n    \"end\" : \"some date\",\r\n    \"what_ever_you_want\": \"any\",\r\n    \"type\": \"example\",\r\n    \"color\": \"red\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3001/api/calendar/691b0e57bef664439dfb0247/event",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3001",
+							"path": [
+								"api",
+								"calendar",
+								"691b0e57bef664439dfb0247",
+								"event"
+							]
+						},
+						"description": "## Create Calendar Event\n\nThis POST request creates a new event in a specific calendar.\n\n**Endpoint:**\n`POST /api/calendar/:calendar_id/event`\n\n### Purpose\nUse this endpoint to add a new event to a calendar identified by `calendar_id`.\n\n### Request Body Parameters\nSend a JSON object in the request body with the following fields:\n\n- `begin` (string, required): The start date/time of the event.\n- `end` (string, required): The end date/time of the event.\n- `what_ever_you_want` (string, optional): Additional information or notes about the event.\n- `type` (string, required): The type/category of the event.\n- `color` (string, optional): The color associated with the event (e.g., for calendar display).\n\n**Example Request Body:**\n```json\n{\n  \"begin\": \"2024-06-01T09:00:00Z\",\n  \"end\": \"2024-06-01T10:00:00Z\",\n  \"what_ever_you_want\": \"Team meeting\",\n  \"type\": \"meeting\",\n  \"color\": \"blue\"\n}\n```\n\n### Typical Response\nOn success, returns HTTP 201 and a JSON object with the created event details:\n\n```json\n{\n  \"success\": true,\n  \"event\": {\n    \"begin\": \"2024-06-01T09:00:00Z\",\n    \"end\": \"2024-06-01T10:00:00Z\",\n    \"what_ever_you_want\": \"Team meeting\",\n    \"type\": \"meeting\",\n    \"color\": \"blue\",\n    \"_id\": \"<event_id>\",\n    \"calendar_id\": \"<calendar_id>\",\n    \"author_id\": \"<author_id>\"\n  }\n}\n```\n\n- `success`: Indicates if the event was created successfully.\n- `event`: Contains the details of the newly created event, including its unique ID and associated calendar/author IDs.\n\n### Notes\n- Ensure the `calendar_id` in the URL matches the calendar you want to add the event to.\n- Required fields must be provided; missing required fields may result in a 400 Bad Request response."
+					},
+					"response": []
+				},
+				{
+					"name": "get all calendar's events",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3001/api/calendar/691216ef531eeec25c39c12e/event",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3001",
+							"path": [
+								"api",
+								"calendar",
+								"691216ef531eeec25c39c12e",
+								"event"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get single calendar's event",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3001/api/calendar/691216ef531eeec25c39c12e/event?id=69125b3bc3ec09031dd6e18d",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3001",
+							"path": [
+								"api",
+								"calendar",
+								"691216ef531eeec25c39c12e",
+								"event"
+							],
+							"query": [
+								{
+									"key": "id",
+									"value": "69125b3bc3ec09031dd6e18d"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update event",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n            \"begin\": \"new2 date\",\r\n            \"end\": \"new33 date\",\r\n            \"what_ever_you_want\": \"sleep88\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3001/api/calendar/691b0e57bef664439dfb0247/691b71389434f5077ea5991a",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3001",
+							"path": [
+								"api",
+								"calendar",
+								"691b0e57bef664439dfb0247",
+								"691b71389434f5077ea5991a"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "delete event",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3001/api/calendar/691b0e57bef664439dfb0247/691b71389434f5077ea5991a",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3001",
+							"path": [
+								"api",
+								"calendar",
+								"691b0e57bef664439dfb0247",
+								"691b71389434f5077ea5991a"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete calendar",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "\r\n{\r\n    \"name\": \"updated\",\r\n    \"editors\":{\r\n        \"6910fe06287f922b994f70a8\": false\r\n    }\r\n}"
+						},
+						"url": {
+							"raw": "http://localhost:3001/api/calendar/69173993637a952675cc1f3b",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3001",
+							"path": [
+								"api",
+								"calendar",
+								"69173993637a952675cc1f3b"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "share calendar",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "\r\n{\r\n    \"calendar_id\": \"69190b9f574bd734c49f9b00\",\r\n    \"editors\":{\r\n        \"6919ba878034e704a6d0833a\": true,\r\n        \"69186702ad1c8ac0610b0834\": true\r\n\r\n    }\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3001/api/calendar/share",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3001",
+							"path": [
+								"api",
+								"calendar",
+								"share"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "unshare calendar",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "\r\n{\r\n    \"calendar_id\": \"691216ef531eeec25c39c12e\",\r\n    \"editors\":{\r\n        // \"6910fe06287f922b994f70a8\": true,\r\n        \"6910fe06287f9232994f7999\": true,\r\n        \"6910fe06287f9232994f7111\": false\r\n    }\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3001/api/calendar/unshare",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3001",
+							"path": [
+								"api",
+								"calendar",
+								"unshare"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "confirm add calendar",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3001/api/auth/refresh/invite/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpbnZpdGVkX2lkIjoiNjkxODY3MDJhZDFjOGFjMDYxMGIwODM0IiwiY2FsZW5kYXJfaWQiOiI2OTE5MGI5ZjU3NGJkNzM0YzQ5ZjliMDAiLCJpYXQiOjE3NjMzMjI2MjN9.mVx14cYrH50AErbggubnzqR5Ps4vewIVccUaCapBO5o",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3001",
+							"path": [
+								"api",
+								"auth",
+								"refresh",
+								"invite",
+								"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpbnZpdGVkX2lkIjoiNjkxODY3MDJhZDFjOGFjMDYxMGIwODM0IiwiY2FsZW5kYXJfaWQiOiI2OTE5MGI5ZjU3NGJkNzM0YzQ5ZjliMDAiLCJpYXQiOjE3NjMzMjI2MjN9.mVx14cYrH50AErbggubnzqR5Ps4vewIVccUaCapBO5o"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "user",
+			"item": [
+				{
+					"name": "update",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "\r\n{\r\n    \"external\":[\"6918669cad1c8ac0610b0833\"]\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3001/api/users",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3001",
+							"path": [
+								"api",
+								"users"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "search users",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3001/api/users?mail=a",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3001",
+							"path": [
+								"api",
+								"users"
+							],
+							"query": [
+								{
+									"key": "mail",
+									"value": "a"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "single user info",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3001/api/users/691b24d547883b9eb4a383a2",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3001",
+							"path": [
+								"api",
+								"users",
+								"691b24d547883b9eb4a383a2"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "calendar's users",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3001/api/users/calendar/691b0e57bef664439dfb0247",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3001",
+							"path": [
+								"api",
+								"users",
+								"calendar",
+								"691b0e57bef664439dfb0247"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Upload avatar",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "file",
+									"type": "file",
+									"src": "Screenshot_1.png"
+								}
+							]
+						},
+						"url": {
+							"raw": "http://localhost:3001/api/users/avatar",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3001",
+							"path": [
+								"api",
+								"users",
+								"avatar"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get avatar",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3001/api/upload/691b0c8fbef664439dfb0243_ava.jpg",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3001",
+							"path": [
+								"api",
+								"upload",
+								"691b0c8fbef664439dfb0243_ava.jpg"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}

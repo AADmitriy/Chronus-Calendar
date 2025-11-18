@@ -1,7 +1,6 @@
 import crypto from "crypto";
 import bcrypt from "bcrypt";
 import {User} from "../models/userModel.js";
-// import {Post} from "../models/postModel.js";
 import {EmailModel} from "../models/emailModel.js";
 import {TokenController} from "./tokenController.js";
 import {Calendar} from "../models/calendarModel.js";
