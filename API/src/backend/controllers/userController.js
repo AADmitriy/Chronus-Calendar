@@ -70,8 +70,8 @@ export class UserController {
             if (!user) {
                 return res.status(404).json(err_resp("User not found"));
             }
-            const {_id, full_name, email, avatar} = user;
-            return res.status(200).json({success: true, user: {_id, full_name, email, avatar}});
+            const {_id, full_name, email, avatar, login} = user;
+            return res.status(200).json({success: true, user: {_id, full_name, email, avatar, login}});
         } catch (error) {
             console.error(error);
             return res.status(400).json(err_resp(error.message));

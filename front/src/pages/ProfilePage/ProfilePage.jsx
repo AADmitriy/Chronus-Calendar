@@ -28,7 +28,7 @@ export default function ProfilePage() {
     }
 
     const {
-        id,
+        _id: id,
         login,
         full_name,
         email,
@@ -37,11 +37,13 @@ export default function ProfilePage() {
 
     const updatedLogin = useSelector(state => state.users.newUser)
     useEffect(() => {
-        dispatch(getProfile(id, "profile/getSuccess"));
+        if (id) {
+            dispatch(getProfile(id, "profile/getSuccess"));
+        }
         setLoginEdit(false)
         setFullNameEdit(false)
         setPassEdit(false)
-    }, [updatedLogin])
+    }, [updatedLogin, id, dispatch])
 
 
 
