@@ -1,0 +1,85 @@
+import styles from "./MonthDayEvent.module.css"
+import { formatMinutesTo12Clock } from "../../utils/time_functions"
+import { useRef } from "react"
+
+
+export default function MonthDayEvent({
+    event, setEvents, dragEventHandlers, 
+    setPopupEvent, isGhost=false, top_offset=null, setListPopupEvents=null}) {
+    const startPos = useRef({ x: 0, y: 0 });
+    const isDragging = useRef(false);
+
+    const change_event = (event_to_change, key_values) => {
+        setEvents(events =>
+            events.map(event =>
+            event.id === event_to_change.id
+              ? {
+                  ...event,
+                  ...key_values
+                }
+              : event
+          )
+        );
+    }
+
+    const handleMouseDown = (e) => {
+        e.stopPropagation();
+        startPos.current = { x: e.clientX, y: e.clientY };
+        isDragging.current = false;
+
+        document.addEventListener("mousemove", handleMouseMove);
+        document.addEventListener("mouseup", handleMouseUp);
+    };
+
+    const handleMouseMove = (e) => {
+        const dx = e.clientX - startPos.current.x;
+        const dy = e.clientY - startPos.current.y;
+
+        if (!isDragging.current && (Math.abs(dx) > 5 || Math.abs(dy) > 5)) {
+            isDragging.current = true;
+            dragEventHandlers.onDragStart(event);
+            change_event(event, {"isGhostOrigin": true})
+        }
+
+        if (isDragging.current) {
+            dragEventHandlers.onDrag();
+        }
+    };
+
+    const handleMouseUp = () => {
+        document.removeEventListener("mousemove", handleMouseMove);
+        document.removeEventListener("mouseup", handleMouseUp);
+
+        if (isDragging.current) {
+            dragEventHandlers.onDragEnd();
+            change_event(event, {"isGhostOrigin": false})
+        }
+        else {
+            setPopupEvent(event)
+            change_event(event, {"isPopupOpen": true})
+            event.isPopupOpen = true;
+        }
+    };
+
+
+
+    const isAllDayEvent = event.startMinutes === 0 && event.endMinutes === 24 * 60
+    const event_header = (event.header === "" ? "(No header)" : event.header)
+    const event_time_range = formatMinutesTo12Clock(event.startMinutes, true);
+    
+
+    return (
+        <div className={
+            `${styles.month_day_event} ${isGhost ? styles.ghost_event : ""} ${event.isGhostOrigin ? styles.ghost_origin : ""}`
+            }
+             key={event.id}
+             style={{ top: (isGhost ? 0 : (top_offset ? top_offset : 0))}}
+             onMouseDown={handleMouseDown}>
+            {isAllDayEvent ? "" :
+            <span className={styles.event_time_range}>{event_time_range}</span>}
+            <div className={styles.event_header_wrapper}>
+                <span className={styles.event_header}>{event_header}</span>
+            </div>
+        </div>
+    )
+}

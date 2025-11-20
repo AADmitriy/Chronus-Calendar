@@ -35,34 +35,30 @@ function isMinutesAM(minutes) {
     return minutes < 12 * 60 || minutes >= 24 * 60
 }
 
+export function formatMinutesTo12Clock(minutes, with_label) {
+    const isAM = isMinutesAM(minutes)
+    let minutes_12clock = minutes % (13 * 60)
+
+    if (minutes >= 13 * 60) {
+        minutes_12clock += 60
+    }
+    else if (isAM && minutes < 60) {
+        minutes_12clock += 12 * 60
+    }
+
+    return formatTimeFromMinutes(minutes_12clock) + (with_label ? (isAM ? "AM" : "PM" ) : "")
+}
+
 export function formatTimeRangeMinutes(startMinutes, endMinutes) {
     const isStartAM = isMinutesAM(startMinutes)
     const isEndAM = isMinutesAM(endMinutes)
 
-
-    let startMinutes_12clock = startMinutes % (13 * 60)
-    let endMinutes_12clock = endMinutes % (13 * 60)
-
-    if (startMinutes >= 13 * 60) {
-        startMinutes_12clock += 60
-    }
-    else if (isStartAM && startMinutes < 60) {
-        startMinutes_12clock += 12 * 60
-    }
-
-    if (endMinutes >= 13 * 60) {
-        endMinutes_12clock += 60
-    }
-    else if (isEndAM && endMinutes < 60) {
-        endMinutes_12clock += 12 * 60
-    }
-
     if (isStartAM === isEndAM) {
-        return formatTimeFromMinutes(startMinutes_12clock) + " - " 
-               + formatTimeFromMinutes(endMinutes_12clock) + (isStartAM ? "AM" : "PM" )
+        return formatMinutesTo12Clock(startMinutes, false) + " - "
+               + formatMinutesTo12Clock(endMinutes, true)
     }
-    return formatTimeFromMinutes(startMinutes_12clock) + (isStartAM ? "AM" : "PM" ) + " - " 
-            + formatTimeFromMinutes(endMinutes_12clock) + (isEndAM ? "AM" : "PM" )
+    return formatMinutesTo12Clock(startMinutes, true) + " - "
+            + formatMinutesTo12Clock(endMinutes, true)
 }
 
 export function beautify_date(date) {

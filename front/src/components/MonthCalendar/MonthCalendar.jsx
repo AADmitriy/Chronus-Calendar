@@ -1,0 +1,271 @@
+import styles from "./MonthCalendar.module.css"
+import MonthDay from "../MonthDay/MonthDay"
+import EventPopup from "../EventPopup/EventPopup";
+import EventsListPopup from "../EventsListPopup/EventsListPopup"
+import EventEditPopup from "../EventEditPopup/EventEditPopup";
+import { useRef, useState, useEffect } from "react";
+
+function isSameDate(date1, date2) {
+    return (
+      date1.getFullYear() === date2.getFullYear() &&
+      date1.getMonth() === date2.getMonth() &&
+      date1.getDate() === date2.getDate()
+    );
+}
+
+function getMonthMatrix(currentDate) {
+    const year = currentDate.getFullYear()
+    const month = currentDate.getMonth()
+
+    const firstDayOfMonth = new Date(year, month, 1);
+  
+    const startOfCalendar = new Date(firstDayOfMonth);
+    startOfCalendar.setDate(- firstDayOfMonth.getDay())
+  
+    const days = [];
+    let current = new Date(startOfCalendar);
+  
+    for (let i = 0; i <= 42; i++) {
+        days.push({
+            date: new Date(current),
+            inCurrentMonth: current.getMonth() === month,
+            isToday: isSameDate(current, new Date()),
+            key: `day-${i}`
+        });
+        current.setDate(current.getDate() + 1);
+    }
+  
+    return days;
+}
+
+
+function setup_popupEventFunctions(
+    setEvents, setPopupEvent, setEventInEdit, setListPopupEvents, popupEvent) {
+    return {
+        onClose: () => {
+            setEvents(events =>
+                events.map(ev =>
+                ev.id === popupEvent.id
+                  ? {
+                      ...ev,
+                      isPopupOpen: false
+                    }
+                  : ev
+              )
+            );
+            setPopupEvent(null);
+        },
+        
+        onEdit: (popupEvent) => {
+            setEventInEdit(popupEvent);
+            setPopupEvent(null);
+        },
+          
+        onDelete: (popupEvent, listPopupEvents) => {
+            setEvents(events => events.filter(event => event.id !== popupEvent.id));
+            if (listPopupEvents && listPopupEvents.length) {
+                setListPopupEvents(events => events.filter(event => event.id !== popupEvent.id))
+            }
+            setPopupEvent(null);
+        }
+    }
+}
+
+
+function setup_eventEditPopupFunctions(setEventInEdit,) {
+    return {
+        onClose: () => {
+            setEventInEdit(null);
+        },
+        onSave: async ({ title, description }) => {
+            setEventInEdit(null);
+            // if (eventInEdit.backendId && currentCalendarId) {
+            //     try {
+            //         console.log('[DayCalendar] Updating event:', eventInEdit.backendId);
+                    
+            //         const updates = {
+            //             title: title || "Untitled Event",
+            //             description: description || "",
+            //         };
+                    
+            //         await dispatch(updateExistingEvent({
+            //             calendarId: currentCalendarId,
+            //             eventId: eventInEdit.backendId,
+            //             updates
+            //         })).unwrap();
+                    
+            //         // Update local event
+            //         setEvents(events =>
+            //             events.map(ev =>
+            //             ev.id === eventInEdit.id
+            //                 ? {
+            //                     ...ev,
+            //                     header: title,
+            //                     description: description
+            //                 }
+            //                 : ev
+            //             )
+            //         );
+                    
+            //         setEventInEdit(null);
+                    
+            //         // Refetch to ensure sync
+            //         dispatch(fetchCalendarEvents(currentCalendarId));
+            //     } catch (error) {
+            //         console.error('[DayCalendar] Failed to update event:', error);
+            //         alert("Failed to update event. Please try again.");
+            //     }
+            // } else {
+            //     setEventInEdit(null);
+            // }
+        },
+        onDelete: (eventInEdit) => {
+            // // Delete from backend if it has a backendId
+            // if (eventInEdit.backendId && currentCalendarId) {
+            //     dispatch(removeEvent({ 
+            //         calendarId: currentCalendarId, 
+            //         eventId: eventInEdit.backendId 
+            //     }));
+            // }
+            setEvents(events.filter(event => event.id !== eventInEdit.id));
+            setEventInEdit(null);
+        }
+    }
+}
+
+
+export default function MonthCalendar({currentDate = new Date()}) {
+    const [events, setEvents] = useState([])
+    const [dragTargetDay, setDragTargetDay] = useState(null);
+    const [listPopupEvents, setListPopupEvents] = useState(null)
+    const [listPopupPosition, setListPopupPosition] = useState({'x':0, 'y':0})
+    const [dragEvent, setDragEvent] = useState(null);
+    const [popupEvent, setPopupEvent] = useState(null)
+    const [eventInEdit, setEventInEdit] = useState(null)
+
+    const dragTargetDayRef = useRef(null);
+    const dragEventRef = useRef(null);
+
+    useEffect(() => { dragTargetDayRef.current = dragTargetDay }, [dragTargetDay]);
+    useEffect(() => { dragEventRef.current = dragEvent }, [dragEvent]);
+
+    const monthDays = getMonthMatrix(currentDate);
+
+    const onDrag = () => {}
+
+    const onDragStart = (event) => {
+        setDragEvent(event)
+        setDragTargetDay(event.date)
+    }
+
+    const moveEventToDay = (event, newDate) => {
+        setEvents((prev) => {
+            const withoutOld = prev.filter(e => e.id !== event.id);
+            const moved = { ...event, date: newDate };
+            return [...withoutOld, moved];
+        });
+        if (listPopupEvents !== null 
+            && listPopupEvents.length > 0 
+            && isSameDate(listPopupEvents[0].date, event.date)
+            && !isSameDate(listPopupEvents[0].date, newDate)) {
+            setListPopupEvents(prev => prev.filter(e => e.id !== event.id))
+        }
+    }
+
+    const onDragEnd = () => {
+        const event = dragEventRef.current;
+        const day = dragTargetDayRef.current;
+
+        if (event && day) {
+            moveEventToDay(event, day)
+            
+        }
+
+        setDragEvent(null)
+        setDragTargetDay(null)
+    }
+
+
+    const onDayHover = (date) => {
+        if (dragEvent) {
+            setDragTargetDay(date)
+        }
+    }
+
+    const drag_events = {
+        onDrag, onDragEnd, onDragStart
+    }
+
+    const popupEventFunctions = setup_popupEventFunctions(
+        setEvents,
+        setPopupEvent,
+        setEventInEdit,
+        setListPopupEvents,
+        popupEvent
+    )
+
+    const eventEditPopupFunctions = setup_eventEditPopupFunctions(
+        setEventInEdit,
+        eventInEdit
+    )
+
+    
+    return (
+        <div className={styles.month_calendar_wrapper}>
+            <div className={styles.week_day_names}>
+                <div>Sun</div>
+                <div>Mon</div>
+                <div>Tue</div>
+                <div>Wed</div>
+                <div>Thu</div>
+                <div>Fri</div>
+                <div>Sat</div>
+            </div>
+            <div className={styles.month_calendar}>
+                {monthDays.slice(1).map((day, index) => (
+                    <MonthDay
+                        day={day}
+                        setEvents={setEvents}
+                        setPopupEvent={setPopupEvent}
+                        setListPopupEvents={setListPopupEvents}
+                        setListPopupPosition={setListPopupPosition}
+                        events={events.filter(val => isSameDate(val.date, day.date))}
+                        isDragTargetDay={dragTargetDay && isSameDate(dragTargetDay, day.date)}
+                        onHoverDay={onDayHover}
+                        dragEventHandlers={drag_events}
+                        ghostEvent={dragEvent}
+                        
+                        // holidays={holidays}
+                        // disableEventCreation={disableEventCreation}
+                    />
+                ))}
+            </div>
+            {popupEvent ? 
+                <EventPopup
+                    event={popupEvent}
+                    onClose={popupEventFunctions.onClose}
+                    onEdit={() => popupEventFunctions.onEdit(popupEvent)}
+                    onDelete={() => popupEventFunctions.onDelete(popupEvent, listPopupEvents)} 
+                /> 
+            : ""}
+            {listPopupEvents && listPopupEvents.length ?
+                <EventsListPopup
+                   events={listPopupEvents}
+                   position={listPopupPosition}
+                   onCloseList={() => setListPopupEvents(null)}
+                   setEvents={setEvents}
+                   dragEventHandlers={drag_events}
+                   setPopupEvent={setPopupEvent}
+                   setListPopupEvents={setListPopupEvents}
+                />
+            : ""}
+            {eventInEdit ?
+                <EventEditPopup
+                  event={eventInEdit}
+                  onClose={eventEditPopupFunctions.onClose}
+                  onSave={eventEditPopupFunctions.onSave}
+                  onDelete={() => eventEditPopupFunctions.onDelete(eventInEdit)}/>
+            : ""}
+        </div>
+    )
+}

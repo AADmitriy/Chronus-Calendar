@@ -356,6 +356,30 @@ export default function DayCalendar({
                       )
                     );
                   }}
+                  onStartTimeSet={(minutes) => {
+                    setEvents(events =>
+                        events.map(ev =>
+                        ev.id === eventInCreation.id
+                        ? {
+                            ...ev,
+                            startMinutes: minutes
+                            }
+                        : ev
+                      )
+                    );
+                  }}
+                  onEndTimeSet={(minutes) => {
+                    setEvents(events =>
+                        events.map(ev =>
+                        ev.id === eventInCreation.id
+                        ? {
+                            ...ev,
+                            endMinutes: minutes
+                            }
+                        : ev
+                      )
+                    );
+                  }}
                   onSave={async () => {
                     console.log('[DayCalendar] onSave called! currentCalendarId:', currentCalendarId, 'eventInCreation:', eventInCreation);
                     
