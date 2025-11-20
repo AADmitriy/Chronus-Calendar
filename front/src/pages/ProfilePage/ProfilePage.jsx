@@ -28,20 +28,22 @@ export default function ProfilePage() {
     }
 
     const {
-        id,
+        _id: id,
         login,
         full_name,
         email,
-        profile_picture,
+        avatar,
     } = user
 
     const updatedLogin = useSelector(state => state.users.newUser)
     useEffect(() => {
-        dispatch(getProfile(id, "profile/getSuccess"));
+        if (id) {
+            dispatch(getProfile(id, "profile/getSuccess"));
+        }
         setLoginEdit(false)
         setFullNameEdit(false)
         setPassEdit(false)
-    }, [updatedLogin])
+    }, [updatedLogin, id, dispatch])
 
 
 
@@ -83,7 +85,9 @@ export default function ProfilePage() {
             </div>
 
             <div className={styles.profileRight}>
-                <img className="profile-picture" src="https://avatarfiles.alphacoders.com/377/thumb-1920-377617.png" alt="Profile" />
+                <img className="profile-picture"
+                     src={avatar ? `/api/upload/${avatar}` : "https://avatarfiles.alphacoders.com/377/thumb-1920-377617.png"}
+                     alt="Profile"/>
                 <AuthorizedButton className={styles.editBtn} onChange={() => {
                     console.log(("clicked"));
                     dispatch(updateShowAvaPopup(true))
@@ -91,8 +95,9 @@ export default function ProfilePage() {
 
                 {pickAva && (
                     <ProfilePhoto
-                        currentPhoto="https://avatarfiles.alphacoders.com/377/thumb-1920-377617.png"
+                        currentPhoto={avatar ? `/api/upload/${avatar}` : "https://avatarfiles.alphacoders.com/377/thumb-1920-377617.png"}
                         onClose={() => dispatch(updateShowAvaPopup(false))}
+                        onUpload={() => dispatch(getProfile(id, "profile/getSuccess"))}
                     />
                 )}
 

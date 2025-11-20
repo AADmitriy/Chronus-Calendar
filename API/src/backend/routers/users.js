@@ -1,6 +1,7 @@
 import { Router } from "express";
 import { UserController } from "../controllers/userController.js";
 import {validateToken} from "../middlewares/validateToken.js";
+import {validateCalendarPermissions} from "../middlewares/validateCalendarPermissions.js";
 
 const router = Router();
 //
@@ -10,13 +11,15 @@ router.get("/",
 router.get("/:user_id",
     validateToken,
     UserController.user_by_id);
-// router.post("/", UserController.create_user); //Admin only
-// router.patch("/avatar", UserController.set_avatar)
+router.patch("/avatar",
+    validateToken,
+    UserController.set_avatar)
 router.patch("/",
     validateToken,
     UserController.update_user);
-// router.delete("/:user_id", UserController.delete_user);
-//
-//
-//
+router.get("/calendar/:calendar_id",
+    validateToken,
+    validateCalendarPermissions,
+    UserController.calendarUsers);
+
 export default router;

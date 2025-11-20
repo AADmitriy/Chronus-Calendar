@@ -6,9 +6,7 @@ import {validatePassword} from "../middlewares/validatePassword.js";
 import {validateUsername} from "../middlewares/validateUsername.js";
 import {validateConfirmation} from "../middlewares/validateConfirmation.js";
 import {validateSignIn} from "../middlewares/validateSignIn.js";
-import {validateToken} from "../middlewares/validateToken.js";
 import {checkInvite} from "../middlewares/validateInvite.js";
-import {Calendar} from "../models/calendarModel.js";
 import {CalendarController} from "../controllers/calendarController.js";
 
 const router = Router();
@@ -39,13 +37,14 @@ router.get("/check-email",
     validateEmail,
     AuthController.check_email);
 
-function acceptInvite() {
-
-}
-
 router.get("/refresh/invite/:invite_token",
     checkInvite,
     CalendarController.acceptInvite
     )
+
+router.get("/refresh/remove/:invite_token",
+    checkInvite,
+    CalendarController.acceptExclusion
+)
 
 export default router;

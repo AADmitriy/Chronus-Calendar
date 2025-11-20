@@ -1,5 +1,4 @@
 import {TokenController} from "../controllers/tokenController.js";
-import {err_resp} from "../controllers/authController.js";
 import jwt from "jsonwebtoken";
 
 
@@ -13,7 +12,7 @@ export function checkInvite(req, res, next) {
             const payload = jwt.verify(refresh, TokenController.TOKEN_KEY);
             req.recepient = payload._id;
         } catch (error) {
-            console.log(error);
+            console.error(error);
             req.recepient = null;
         }
     }
@@ -22,11 +21,9 @@ export function checkInvite(req, res, next) {
     }else{
         try{
             const invite_token = decodeURIComponent(req.params.invite_token);
-            const payload = jwt.verify(invite_token, TokenController.TOKEN_KEY);
-            console.log(payload);
-            req.invite_payload = payload
+            req.invite_payload = jwt.verify(invite_token, TokenController.TOKEN_KEY)
         } catch (error){
-            console.log(error);
+            console.error(error);
             req.invite_payload = null
         }
     }

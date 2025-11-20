@@ -1,6 +1,4 @@
-import {validate} from "./validateLogin.js";
 import {err_resp} from "../controllers/authController.js";
-import {validEmail} from "./validateEmail.js";
 
 
 export function validateConfirmation(req, res, next) {

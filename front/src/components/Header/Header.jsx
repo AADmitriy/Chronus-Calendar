@@ -40,7 +40,11 @@ export default function Header() {
     }, [dispatch]);
 
     useEffect(() => {
-        setAvatar('https://avatarfiles.alphacoders.com/377/thumb-1920-377617.png');
+        if (user?.avatar) {
+            setAvatar(`/api/upload/${user.avatar}`);
+        } else {
+            setAvatar('https://avatarfiles.alphacoders.com/377/thumb-1920-377617.png');
+        }
     }, [user]);
 
     const goToProfile = () => {

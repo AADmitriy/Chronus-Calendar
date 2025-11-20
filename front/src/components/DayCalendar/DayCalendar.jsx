@@ -7,7 +7,7 @@ import EventPopup from "../EventPopup/EventPopup";
 import EventCreationPopup from "../EventCreationPopup/EventCreationPopup";
 import EventEditPopup from "../EventEditPopup/EventEditPopup";
 import { get_name_of_week_day } from "../../utils/time_functions"
-import { calculate_slot_parameters } from "../../utils/slot_position_functions"
+import { calculate_slot_parameters, slotHeight } from "../../utils/slot_position_functions"
 import { 
     fetchUserCalendars, 
     fetchCalendarEvents, 
@@ -108,10 +108,12 @@ export default function DayCalendar({
                 const startMinutes = startTime.getHours() * 60 + startTime.getMinutes();
                 const endMinutes = endTime.getHours() * 60 + endTime.getMinutes();
                 
-                // Calculate y position and height based on time
-                const hourHeight = 60; // pixels per hour (adjust based on your CSS)
-                const y = (startMinutes / 60) * hourHeight;
-                const height = ((endMinutes - startMinutes) / 60) * hourHeight;
+                // Calculate y position and height based on time.
+                // Use the same pixels-per-hour value as used in drag/resize logic
+                // (`slotHeight`) so that events align exactly with the grid and time labels.
+                const pixelsPerHour = slotHeight;
+                const y = (startMinutes / 60) * pixelsPerHour;
+                const height = ((endMinutes - startMinutes) / 60) * pixelsPerHour;
                 
                 console.log('[DayCalendar] Converted event:', event.title, 'time:', startMinutes, '-', endMinutes);
                 
@@ -266,15 +268,22 @@ export default function DayCalendar({
                     setEventInEdit(popupEvent);
                     setPopupEvent(null);
                   }}
-                  onDelete={() => {
+                  onDelete={async () => {
                     // Delete from backend if it has a backendId
                     if (popupEvent.backendId && currentCalendarId) {
-                        dispatch(removeEvent({ 
-                            calendarId: currentCalendarId, 
-                            eventId: popupEvent.backendId 
-                        }));
+                        try {
+                            await dispatch(removeEvent({ 
+                                calendarId: currentCalendarId, 
+                                eventId: popupEvent.backendId 
+                            })).unwrap();
+                        } catch (error) {
+                            console.error('[DayCalendar] Failed to delete event:', error);
+                            alert("Failed to delete event. Please try again.");
+                            return;
+                        }
                     }
-                    setEvents(events.filter(event => event.id !== popupEvent.id));
+                    // Remove from local state immediately
+                    setEvents(prevEvents => prevEvents.filter(event => event.id !== popupEvent.id));
                     setPopupEvent(null);
                 }}/> 
                 : ""}
@@ -325,15 +334,22 @@ export default function DayCalendar({
                         setEventInEdit(null);
                     }
                   }}
-                  onDelete={() => {
+                  onDelete={async () => {
                     // Delete from backend if it has a backendId
                     if (eventInEdit.backendId && currentCalendarId) {
-                        dispatch(removeEvent({ 
-                            calendarId: currentCalendarId, 
-                            eventId: eventInEdit.backendId 
-                        }));
+                        try {
+                            await dispatch(removeEvent({ 
+                                calendarId: currentCalendarId, 
+                                eventId: eventInEdit.backendId 
+                            })).unwrap();
+                        } catch (error) {
+                            console.error('[DayCalendar] Failed to delete event:', error);
+                            alert("Failed to delete event. Please try again.");
+                            return;
+                        }
                     }
-                    setEvents(events.filter(event => event.id !== eventInEdit.id));
+                    // Remove from local state immediately
+                    setEvents(prevEvents => prevEvents.filter(event => event.id !== eventInEdit.id));
                     setEventInEdit(null);
                   }}/>
                 : ""}
@@ -345,16 +361,22 @@ export default function DayCalendar({
                     setEventInCreation(null);
                   }}
                   onHeaderChange={(e) => {
+                    const newHeader = e.target.value;
                     setEvents(events =>
                         events.map(ev =>
                         ev.id === eventInCreation.id
                           ? {
                               ...ev,
-                              header: e.target.value
+                              header: newHeader
                             }
                           : ev
                       )
                     );
+                    // Also update eventInCreation so it has the latest header when saving
+                    setEventInCreation(prev => ({
+                      ...prev,
+                      header: newHeader
+                    }));
                   }}
                   onStartTimeSet={(minutes) => {
                     setEvents(events =>

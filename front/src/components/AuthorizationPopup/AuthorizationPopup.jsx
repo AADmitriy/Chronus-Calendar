@@ -30,7 +30,7 @@ export default function AuthorizationPopup({onClose}) {
     };
 
     return createPortal(
-        <div className={styles.overlay} onClick={onClose}>
+        <div className={styles.overlay}>
             <div className={styles.popupContainer} onClick={e => e.stopPropagation()}>
                 <button onClick={onClose} className={styles.closeButton}>x</button>
                 <h2>Authorization</h2>
@@ -57,7 +57,7 @@ export default function AuthorizationPopup({onClose}) {
                         <button type="submit" className={styles.submitButton}>
                             Welcome on the dark side)
                         </button>
-                        <button type="button" onClick={onClose} className={styles.runAwayButton}>
+                        <button type="button" className={styles.runAwayButton} disabled>
                             Run away
                         </button>
                     </div>

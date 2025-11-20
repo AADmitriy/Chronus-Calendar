@@ -19,13 +19,19 @@ export const authMiddleware = (storeAPI) => (next) => async (action) => {
     const token = state.auth.token;
 
     try {
+        // Check if body is FormData - don't set Content-Type header for FormData
+        const isFormData = request.options.body instanceof FormData;
+        const headers = isFormData 
+            ? { Authorization: `Bearer ${token}` }
+            : {
+                ...request.options.headers,
+                Authorization: `Bearer ${token}`,
+            };
+
         // fetch с токеном
         let res = await fetch(request.url, {
             ...request.options,
-            headers: {
-                ...request.options.headers,
-                Authorization: `Bearer ${token}`,
-            },
+            headers,
         });
 
         // дальше будем обрабатывать 403 и повтор запроса
@@ -42,13 +48,16 @@ export const authMiddleware = (storeAPI) => (next) => async (action) => {
             storeAPI.dispatch(updateToken({token: refreshRes.token}));
 
             // Повторяем исходный запрос с новым токеном
+            const retryHeaders = isFormData
+                ? { Authorization: `Bearer ${refreshRes.token}` }
+                : {
+                    ...request.options.headers,
+                    Authorization: `Bearer ${refreshRes.token}`,
+                };
 
             res = await fetch(request.url, {
                 ...request.options,
-                headers: {
-                    ...request.options.headers,
-                    Authorization: `Bearer ${refreshRes.token}`,
-                },
+                headers: retryHeaders,
             });
         } else if (!res.ok) {
             const errData = await res.json();

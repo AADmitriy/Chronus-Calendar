@@ -304,7 +304,9 @@ const calendarSlice = createSlice({
         state.loading = false;
         const { calendarId, eventId } = action.payload;
         if (state.events[calendarId]) {
-          state.events[calendarId] = state.events[calendarId].filter(e => e.id !== eventId);
+          state.events[calendarId] = state.events[calendarId].filter(e => 
+            (e.id !== eventId && e._id !== eventId)
+          );
         }
       })
       .addCase(removeEvent.rejected, (state, action) => {

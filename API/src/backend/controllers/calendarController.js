@@ -7,10 +7,7 @@ import jwt from "jsonwebtoken";
 import {TokenController} from "./tokenController.js";
 
 
-
 export class CalendarController {
-
-
 
 
     static async share_calendar(req, res) {
@@ -19,9 +16,9 @@ export class CalendarController {
         }
         const donor = await User.findById(req.user)
         try {
-            const result =  Calendar.share_calendar(req.body.calendar_id, req.body.editors);
-            const userIds  = Object.keys(req.body.editors)
-            const users_to_send = await User.findAllArray("_id",userIds)
+            const result = Calendar.share_calendar(req.body.calendar_id, req.body.editors);
+            const userIds = Object.keys(req.body.editors)
+            const users_to_send = await User.findAllArray("_id", userIds)
             for (const user of users_to_send) {
                 const payload = {
                     invited_id: user._id,
@@ -29,22 +26,15 @@ export class CalendarController {
                 }
                 const inviteToken = jwt.sign(payload, TokenController.TOKEN_KEY)
 
-                const email = new EmailModel(user.full_name || user.login , user.email);
-                try {
-                    email.sendInvitation(donor.full_name || donor.login,
-                        req.calendar.name,
-                        req.body.editors[user._id] ? "editor" : "reader",
-                        `http://localhost:3001/api/auth/refresh/invite/${encodeURIComponent(inviteToken)}`);
-                }catch(err){
-                    console.log(err)
-                }
-
+                const email = new EmailModel(user.full_name || user.login, user.email);
+                email.sendInvitation(donor.full_name || donor.login,
+                    req.calendar.name,
+                    req.body.editors[user._id] ? "editor" : "reader",
+                    `http://localhost:3001/api/auth/refresh/invite/${encodeURIComponent(inviteToken)}`);
             }
             return res.status(200).json(success_resp({result: await result}));
-
-
         } catch (error) {
-            console.log(error);
+            console.error(error);
             return res.status(400).json(err_resp(error));
         }
     };
@@ -54,27 +44,60 @@ export class CalendarController {
         if (!["owner", "editor"].includes(req.role)) {
             return res.status(401).json(err_resp("Permission denied"));
         }
+        const donor = await User.findById(req.user)
         try {
-            const result =  Calendar.unshare_calendar(req.body.calendar_id, req.body.editors);
-            return res.status(200).json(success_resp({result: await result}));
 
+            const result = Calendar.unshare_calendar(req.body.calendar_id, req.body.editors);
+            const userIds = Object.keys(req.body.editors)
+            const users_to_send = await User.findAllArray("_id", userIds)
+            for (const user of users_to_send) {
+                const payload = {
+                    invited_id: user._id,
+                    calendar_id: req.body.calendar_id
+                }
+                const inviteToken = jwt.sign(payload, TokenController.TOKEN_KEY)
+
+                const email = new EmailModel(user.full_name || user.login, user.email);
+                email.sendExclusion(donor.full_name || donor.login,
+                    req.calendar.name,
+                    `http://localhost:3001/api/auth/refresh/remove/${encodeURIComponent(inviteToken)}`);
+            }
+            return res.status(200).json(success_resp({result: await result}));
         } catch (error) {
+            console.error(error);
             return res.status(400).json(err_resp(error));
         }
     };
 
 
     static async acceptInvite(req, res) {
-        console.log(req.recepient , req.invite_payload?.invited_id)
         if (req.recepient && req.invite_payload?.invited_id === req.recepient) {
             try {
                 await User.addExternal(req.recepient, req.invite_payload.calendar_id);
                 return res.redirect("http://localhost:5173/");
 
-            }catch (error){
-                console.log(error);
-                return res.redirect("http://localhost:5173/")
+            } catch (error) {
+                console.error(error);
+                return res.redirect("http://localhost:5173/profile")
             }
+        } else {
+            return res.redirect("http://localhost:5173/profile")
+        }
+
+    }
+
+    static async acceptExclusion(req, res) {
+        if (req.recepient && req.invite_payload?.invited_id === req.recepient) {
+            try {
+                await User.removeExternal(req.recepient, req.invite_payload.calendar_id);
+                return res.redirect("http://localhost:5173/");
+
+            } catch (error) {
+                console.error(error);
+                return res.redirect("http://localhost:5173/profile")
+            }
+        } else {
+            return res.redirect("http://localhost:5173/profile")
         }
 
     }
@@ -103,6 +126,25 @@ export class CalendarController {
         }
         try {
             const result = await Event.deleteById(req.params.event_id);
+
+            const {calendar, user} = req;
+            const userIds = Object.keys(calendar.editors || {});
+
+            if (userIds.length > 0) {
+                userIds.push(calendar.owner_id);
+                const index = userIds.indexOf(user);
+                if (index !== -1) userIds.splice(index, 1);
+                const recipients = await CalendarController._getRecipientsList(userIds, calendar._id);
+                if (recipients.length > 0) {
+                    const author = await User.findById(user);
+                    for (let recipient of recipients) {
+                        const email = new EmailModel(recipient.full_name, recipient.email);
+                        email.sendDeleteNotification(author.full_name || author.login,
+                            req.calendar.name, JSON.stringify(req.body)
+                        );
+                    }
+                }
+            }
             return res.status(200).json(result);
         } catch (error) {
             return res.status(400).json(err_resp(error.message));
@@ -136,12 +178,51 @@ export class CalendarController {
             newEvent.calendar_id = req.params.calendar_id;
             newEvent.author_id = req.user;
             const result = await newEvent.create()
+
+            const {calendar, user} = req;
+            const userIds = Object.keys(calendar.editors || {});
+
+            if (userIds.length > 0) {
+                userIds.push(calendar.owner_id);
+                const index = userIds.indexOf(user);
+                if (index !== -1) userIds.splice(index, 1);
+                const recipients = await CalendarController._getRecipientsList(userIds, calendar._id);
+                if (recipients.length > 0) {
+                    const author = await User.findById(user);
+                    for (let recipient of recipients) {
+                        const email = new EmailModel(recipient.full_name, recipient.email);
+                        email.sendCreateNotification(author.full_name || author.login,
+                            req.calendar.name, JSON.stringify(req.body)
+                            );
+                    }
+                }
+            }
             return res.status(201).json({success: true, event: result});
         } catch (error) {
             console.error(error);
             return res.status(400).json(err_resp(error.message));
         }
     };
+
+
+    static async _getRecipientsList(userIds, calendar_id) {
+        const recipients = [];
+        const users = await User.findAllArray('_id', userIds)
+        for (let user of users) {
+            const {_id, email, full_name} = user;
+            const approved = Boolean(user.external && user.external.includes(calendar_id))
+            if (approved) {
+                user = {
+                    _id,
+                    email,
+                    full_name: full_name || 'No name',
+                };
+                recipients.push(user);
+            }
+        }
+        return recipients;
+    }
+
 
     static async update_event(req, res) {
         if (!["owner", "editor"].includes(req.role)) {
@@ -154,6 +235,26 @@ export class CalendarController {
             if (result?.modifiedCount === 0) {
                 return res.status(200).json({success: true, updated_fields: 0});
             }
+
+            const {calendar, user} = req;
+            const userIds = Object.keys(calendar.editors || {});
+
+            if (userIds.length > 0) {
+                userIds.push(calendar.owner_id);
+                const index = userIds.indexOf(user);
+                if (index !== -1) userIds.splice(index, 1);
+                const recipients = await CalendarController._getRecipientsList(userIds, calendar._id);
+                if (recipients.length > 0) {
+                    const author = await User.findById(user);
+                    for (let recipient of recipients) {
+                        const email = new EmailModel(recipient.full_name, recipient.email);
+                        email.sendUpdateNotification(author.full_name || author.login,
+                            req.calendar.name, JSON.stringify(req.body)
+                        );
+                    }
+                }
+            }
+
             return res.status(200).json({success: true, updated_fields: newEvent});
         } catch (error) {
             console.error(error);
