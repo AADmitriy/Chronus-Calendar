@@ -1,5 +1,5 @@
 import styles from "./DayCalendar.module.css"
-import { useRef, useState, useEffect } from "react";
+import { useRef, useState, useEffect, useMemo } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import TimeLabels from "../TimeLabels/TimeLabels";
 import CalendarEvent from "../CalendarEvent/CalendarEvent";
@@ -30,10 +30,12 @@ export default function DayCalendar({
     const visibleCalendars = useSelector((state) => state.calendar.visibleCalendars);
     const allEvents = useSelector((state) => state.calendar.events);
     
-    // Get events from all visible calendars
-    const calendarEvents = Object.keys(visibleCalendars)
-        .filter(calId => visibleCalendars[calId] !== false) // Only visible calendars
-        .flatMap(calId => allEvents[calId] || []);
+    // Get events from all visible calendars (memoized to prevent infinite re-renders)
+    const calendarEvents = useMemo(() => {
+        return Object.keys(visibleCalendars)
+            .filter(calId => visibleCalendars[calId] !== false) // Only visible calendars
+            .flatMap(calId => allEvents[calId] || []);
+    }, [visibleCalendars, allEvents]);
     
     const [events, setEvents] = useState([])
     const [popupEvent, setPopupEvent] = useState(null)

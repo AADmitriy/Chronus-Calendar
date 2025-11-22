@@ -19,7 +19,6 @@ export default function ProfilePage() {
 
     const [passEdit, setPassEdit] = useState(false);
 
-
     let user = useSelector((state) => state.auth.user) || {
         login: "no_name",
         email: "no_name",
@@ -36,14 +35,20 @@ export default function ProfilePage() {
     } = user
 
     const updatedLogin = useSelector(state => state.users.newUser)
+    
+    // Завантажуємо профіль один раз при монтуванні, якщо дані ще не завантажені
     useEffect(() => {
-        if (id) {
+        // Завантажуємо профіль тільки якщо:
+        // 1. Є id
+        // 2. Дані ще не завантажені (login === "no_name" - це placeholder)
+        // Це зупиняє цикл, бо після першого успішного завантаження login стане нормальним значенням
+        if (id && user.login === "no_name") {
             dispatch(getProfile(id, "profile/getSuccess"));
         }
         setLoginEdit(false)
         setFullNameEdit(false)
         setPassEdit(false)
-    }, [updatedLogin, id, dispatch])
+    }, []) // Порожній масив = виконати 1 раз при відкритті сторінки
 
 
 
