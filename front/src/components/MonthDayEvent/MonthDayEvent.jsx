@@ -5,7 +5,7 @@ import { useRef } from "react"
 
 export default function MonthDayEvent({
     event, setEvents, dragEventHandlers, 
-    setPopupEvent, isGhost=false, top_offset=null, setListPopupEvents=null}) {
+    setPopupEvent, isGhost=false, top_offset=null, setListPopupEvents=null, calendarColor = '#1a73e8'}) {
     const startPos = useRef({ x: 0, y: 0 });
     const isDragging = useRef(false);
 
@@ -67,13 +67,22 @@ export default function MonthDayEvent({
     const event_header = (event.header === "" ? "(No header)" : event.header)
     const event_time_range = formatMinutesTo12Clock(event.startMinutes, true);
     
+    // Convert hex color to rgba with 0.6 opacity for background
+    const hexToRgba = (hex, alpha = 0.6) => {
+        const r = parseInt(hex.slice(1, 3), 16);
+        const g = parseInt(hex.slice(3, 5), 16);
+        const b = parseInt(hex.slice(5, 7), 16);
+        return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+    };
+    
+    const backgroundColor = hexToRgba(calendarColor, 0.6);
 
     return (
         <div className={
             `${styles.month_day_event} ${isGhost ? styles.ghost_event : ""} ${event.isGhostOrigin ? styles.ghost_origin : ""}`
             }
              key={event.id}
-             style={{ top: (isGhost ? 0 : (top_offset ? top_offset : 0))}}
+             style={{ top: (isGhost ? 0 : (top_offset ? top_offset : 0)), background: backgroundColor }}
              onMouseDown={handleMouseDown}>
             {isAllDayEvent ? "" :
             <span className={styles.event_time_range}>{event_time_range}</span>}

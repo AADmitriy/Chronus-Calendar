@@ -7,7 +7,7 @@ import { updateExistingEvent } from "../../store/calendarSlice";
 
 
 
-export default function CalendarEvent({event, setEvents, setPopupEvent}) {
+export default function CalendarEvent({event, setEvents, setPopupEvent, calendarColor = '#1a73e8'}) {
     const dispatch = useDispatch();
     const currentCalendarId = useSelector((state) => state.calendar.currentCalendarId);
     const change_event = (event_to_change, key_values) => {
@@ -193,12 +193,20 @@ export default function CalendarEvent({event, setEvents, setPopupEvent}) {
     const event_time_range = formatTimeRangeMinutes(event.startMinutes, event.endMinutes);
     const max_header_height = calculate_header_height(event.startMinutes, event.endMinutes)
     
-
+    // Convert hex color to rgba with 0.6 opacity for background
+    const hexToRgba = (hex, alpha = 0.6) => {
+        const r = parseInt(hex.slice(1, 3), 16);
+        const g = parseInt(hex.slice(3, 5), 16);
+        const b = parseInt(hex.slice(5, 7), 16);
+        return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+    };
+    
+    const backgroundColor = hexToRgba(calendarColor, 0.6);
 
     return (
         <div className={`${styles.event} ${is_event_small ? styles.small_event : ""}`}
             key={event.id}
-            style={{ top: event.y, height: event.height }}
+            style={{ top: event.y, height: event.height, background: backgroundColor }}
             onMouseDown={(e) => {
                 handleMouseDown(e)
                 startDrag(e, event.id)

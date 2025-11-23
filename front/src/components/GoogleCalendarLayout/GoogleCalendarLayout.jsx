@@ -4,10 +4,11 @@ import GoogleCalendarTopBar from '../GoogleCalendarTopBar/GoogleCalendarTopBar';
 import GoogleCalendarSidebar from '../GoogleCalendarSidebar/GoogleCalendarSidebar';
 import DayCalendar from '../DayCalendar/DayCalendar';
 import WeekCalendar from '../WeekCalendar/WeekCalendar';
+import MonthCalendar from '../MonthCalendar/MonthCalendar';
 
-export default function GoogleCalendarLayout() {
+export default function GoogleCalendarLayout({ initialView = 'Day' }) {
     const [currentDate, setCurrentDate] = useState(new Date());
-    const [view, setView] = useState('Day');
+    const [view, setView] = useState(initialView);
     const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
     const [holidays, setHolidays] = useState([]);
     const [isViewDropdownOpen, setIsViewDropdownOpen] = useState(false);
@@ -49,14 +50,30 @@ export default function GoogleCalendarLayout() {
         setCurrentDate(newDate);
     };
 
+    const changeCurrentDateByMonths = (months) => {
+        const newDate = new Date(currentDate);
+        newDate.setMonth(newDate.getMonth() + months);
+        setCurrentDate(newDate);
+    };
+
     const handlePrevious = () => {
-        const step = view === 'Week' ? -7 : -1;
-        changeCurrentDateByDays(step);
+        if (view === 'Month') {
+            changeCurrentDateByMonths(-1);
+        } else if (view === 'Week') {
+            changeCurrentDateByDays(-7);
+        } else {
+            changeCurrentDateByDays(-1);
+        }
     };
 
     const handleNext = () => {
-        const step = view === 'Week' ? 7 : 1;
-        changeCurrentDateByDays(step);
+        if (view === 'Month') {
+            changeCurrentDateByMonths(1);
+        } else if (view === 'Week') {
+            changeCurrentDateByDays(7);
+        } else {
+            changeCurrentDateByDays(1);
+        }
     };
 
     const handleToday = () => {
@@ -65,9 +82,9 @@ export default function GoogleCalendarLayout() {
 
     const handleDateSelect = (date) => {
         setCurrentDate(date);
-        // When in week view, stay in week view and show the week that contains the selected date.
+        // When in week or month view, stay in that view and show the week/month that contains the selected date.
         // For other views, default to day view of the selected date.
-        if (view !== 'Week') {
+        if (view !== 'Week' && view !== 'Month') {
             setView('Day');
         }
     };
@@ -107,6 +124,10 @@ export default function GoogleCalendarLayout() {
                             currentDate={currentDate}
                             holidays={holidays}
                             disableEventCreation={isViewDropdownOpen}
+                          />
+                        : view === 'Month'
+                        ? <MonthCalendar
+                            currentDate={currentDate}
                           />
                         : <DayCalendar
                             date={currentDate}

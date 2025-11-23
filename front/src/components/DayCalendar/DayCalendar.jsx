@@ -29,13 +29,28 @@ export default function DayCalendar({
     const currentCalendarId = useSelector((state) => state.calendar.currentCalendarId);
     const visibleCalendars = useSelector((state) => state.calendar.visibleCalendars);
     const allEvents = useSelector((state) => state.calendar.events);
+    const internalCalendars = useSelector((state) => state.calendar.internalCalendars);
+    const externalCalendars = useSelector((state) => state.calendar.externalCalendars);
     
     // Get events from all visible calendars (memoized to prevent infinite re-renders)
+    // Include calendarId with each event so we can look up the calendar color
     const calendarEvents = useMemo(() => {
         return Object.keys(visibleCalendars)
             .filter(calId => visibleCalendars[calId] !== false) // Only visible calendars
-            .flatMap(calId => allEvents[calId] || []);
+            .flatMap(calId => {
+                const events = allEvents[calId] || [];
+                return events.map(event => ({ ...event, calendarId: calId }));
+            });
     }, [visibleCalendars, allEvents]);
+    
+    // Create a map of calendarId -> color for quick lookup
+    const calendarColorMap = useMemo(() => {
+        const map = {};
+        [...internalCalendars, ...externalCalendars].forEach(cal => {
+            map[cal.id] = cal.color || '#1a73e8'; // Default to blue if no color
+        });
+        return map;
+    }, [internalCalendars, externalCalendars]);
     
     const [events, setEvents] = useState([])
     const [popupEvent, setPopupEvent] = useState(null)
@@ -131,7 +146,8 @@ export default function DayCalendar({
                     isPopupOpen: false,
                     header: event.title || "",
                     description: event.description || "",
-                    location: event.location || ""
+                    location: event.location || "",
+                    calendarId: event.calendarId // Preserve calendarId from the event
                 };
             });
         
@@ -199,7 +215,8 @@ export default function DayCalendar({
             y: y,
             height: height,
             isPopupOpen: false,
-            header: ""
+            header: "",
+            calendarId: currentCalendarId // Associate new event with current calendar
         };
         console.log(newEvent)
 
@@ -235,14 +252,19 @@ export default function DayCalendar({
                 </div>
                 <div className={first_row ? styles.first_grid_row : styles.day_grid_rows}>
                     <div className={styles.events_container}>
-                        {events.map(event => (
-                            <CalendarEvent 
-                              key={event.id}
-                              event={event}
-                              setEvents={setEvents}
-                              setPopupEvent={setPopupEvent}
-                            />
-                        ))}
+                        {events.map(event => {
+                            const calendarId = event.calendarId || currentCalendarId;
+                            const calendarColor = calendarColorMap[calendarId] || '#1a73e8';
+                            return (
+                                <CalendarEvent 
+                                  key={event.id}
+                                  event={event}
+                                  setEvents={setEvents}
+                                  setPopupEvent={setPopupEvent}
+                                  calendarColor={calendarColor}
+                                />
+                            );
+                        })}
                     </div>
                     <div className={styles.create_event_area} ref={gridRef} onClick={handleCreateEvent}></div>
                     {hours.map((h) => (
