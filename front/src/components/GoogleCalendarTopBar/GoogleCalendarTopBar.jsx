@@ -25,7 +25,7 @@ export default function GoogleCalendarTopBar({
 
     const currentMonthYear = getDateDisplay();
 
-    const views = ['Day', 'Week', 'Month', 'Year', 'Schedule', '4 days'];
+    const views = ['Day', 'Week', 'Month', 'Year'];
 
     return (
         <header className={styles.topBar}>

@@ -508,6 +508,12 @@ const calendarSlice = createSlice({
       .addCase(fetchCalendarEvents.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload;
+        // If auth error, clear events for the calendar so they can be refetched
+        // The calendarId is in action.meta.arg
+        if (action.payload === "auth_required" && action.meta.arg) {
+          const calendarId = action.meta.arg;
+          delete state.events[calendarId];
+        }
       })
       
       // Create new event

@@ -31,6 +31,7 @@ export default function DayCalendar({
     const allEvents = useSelector((state) => state.calendar.events);
     const internalCalendars = useSelector((state) => state.calendar.internalCalendars);
     const externalCalendars = useSelector((state) => state.calendar.externalCalendars);
+    const token = useSelector((state) => state.auth.token);
     
     // Get events from all visible calendars (memoized to prevent infinite re-renders)
     // Include calendarId with each event so we can look up the calendar color
@@ -69,7 +70,11 @@ export default function DayCalendar({
         console.log('[DayCalendar] currentCalendarId changed to:', currentCalendarId);
     }, [currentCalendarId]);
 
+    // Track previous token to detect token refresh
+    const prevTokenRef = useRef(token);
+    
     // Fetch events for all visible calendars
+    // Also refetch when token changes (e.g., after token refresh)
     useEffect(() => {
         const visibleCalendarIds = Object.keys(visibleCalendars).filter(
             calId => visibleCalendars[calId] !== false
@@ -77,15 +82,23 @@ export default function DayCalendar({
         
         console.log('[DayCalendar] Visible calendars:', visibleCalendarIds);
         
+        // Check if token was refreshed (changed from non-null to different non-null)
+        const tokenWasRefreshed = prevTokenRef.current && token && prevTokenRef.current !== token;
+        
         // Fetch events for each visible calendar
         visibleCalendarIds.forEach(calId => {
-            // Only fetch if we don't already have events for this calendar
-            if (!allEvents[calId]) {
-                console.log('[DayCalendar] Fetching events for calendar:', calId);
+            // Fetch if:
+            // 1. We don't have events for this calendar, OR
+            // 2. Token was refreshed (to ensure we get fresh data after token expiration)
+            if (!allEvents[calId] || tokenWasRefreshed) {
+                console.log('[DayCalendar] Fetching events for calendar:', calId, tokenWasRefreshed ? '(token refreshed)' : '');
                 dispatch(fetchCalendarEvents(calId));
             }
         });
-    }, [visibleCalendars, dispatch, allEvents]);
+        
+        // Update previous token reference
+        prevTokenRef.current = token;
+    }, [visibleCalendars, dispatch, allEvents, token]);
 
     // Convert backend events to frontend format when they arrive
     useEffect(() => {

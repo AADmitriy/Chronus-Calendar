@@ -143,6 +143,7 @@ export default function MonthCalendar({currentDate = new Date()}) {
     const allEvents = useSelector((state) => state.calendar.events);
     const internalCalendars = useSelector((state) => state.calendar.internalCalendars);
     const externalCalendars = useSelector((state) => state.calendar.externalCalendars);
+    const token = useSelector((state) => state.auth.token);
 
     const [events, setEvents] = useState([])
     const [dragTargetDay, setDragTargetDay] = useState(null);
@@ -163,18 +164,31 @@ export default function MonthCalendar({currentDate = new Date()}) {
         dispatch(fetchUserCalendars());
     }, [dispatch]);
 
+    // Track previous token to detect token refresh
+    const prevTokenRef = useRef(token);
+    
     // Fetch events for all visible calendars
+    // Also refetch when token changes (e.g., after token refresh)
     useEffect(() => {
         const visibleCalendarIds = Object.keys(visibleCalendars).filter(
             calId => visibleCalendars[calId] !== false
         );
         
+        // Check if token was refreshed (changed from non-null to different non-null)
+        const tokenWasRefreshed = prevTokenRef.current && token && prevTokenRef.current !== token;
+        
         visibleCalendarIds.forEach(calId => {
-            if (!allEvents[calId]) {
+            // Fetch if:
+            // 1. We don't have events for this calendar, OR
+            // 2. Token was refreshed (to ensure we get fresh data after token expiration)
+            if (!allEvents[calId] || tokenWasRefreshed) {
                 dispatch(fetchCalendarEvents(calId));
             }
         });
-    }, [visibleCalendars, dispatch, allEvents]);
+        
+        // Update previous token reference
+        prevTokenRef.current = token;
+    }, [visibleCalendars, dispatch, allEvents, token]);
 
     // Get events from all visible calendars for the month
     // Expand multi-day events to show on all days they span
