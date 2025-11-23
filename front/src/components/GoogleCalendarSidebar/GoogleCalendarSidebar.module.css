@@ -148,6 +148,7 @@
     padding: 6px 24px;
     cursor: pointer;
     transition: background-color 0.2s;
+    position: relative;
 }
 
 .calendarItem:hover {
@@ -172,6 +173,10 @@
 .calendarName {
     font-size: 14px;
     color: #3c4043;
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .emptyMessage {
@@ -179,6 +184,66 @@
     font-size: 13px;
     color: #5f6368;
     font-style: italic;
+}
+
+.menuContainer {
+    margin-left: auto;
+    position: relative;
+}
+
+.menuButton {
+    width: 32px;
+    height: 32px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: background-color 0.2s;
+    color: #5f6368;
+    padding: 4px;
+    flex-shrink: 0;
+}
+
+.menuButton:hover {
+    background-color: #e8eaed;
+}
+
+.menuIcon {
+    width: 20px;
+    height: 20px;
+}
+
+.menuDropdown {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background-color: #ffffff;
+    border: 1px solid #dadce0;
+    border-radius: 4px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    z-index: 1000;
+    min-width: 150px;
+    margin-top: 4px;
+    overflow: hidden;
+}
+
+.menuItem {
+    width: 100%;
+    padding: 12px 16px;
+    border: none;
+    background: none;
+    text-align: left;
+    font-size: 14px;
+    color: #3c4043;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.menuItem:hover {
+    background-color: #f1f3f4;
 }
 
 

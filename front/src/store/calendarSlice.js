@@ -1,15 +1,45 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import * as calendarAPI from "../apiSevises/calendar";
+import { refreshToken } from "../apiSevises/authorization";
+import { updateToken, logout, showLoginModal } from "./authSlice";
 
 // Async thunks
 export const fetchUserCalendars = createAsyncThunk(
   "calendar/fetchUserCalendars",
-  async (_, { rejectWithValue, getState }) => {
-    console.log('[calendarSlice] fetchUserCalendars thunk called');
+  async (_, { rejectWithValue, getState, dispatch }) => {
+    console.log("[calendarSlice] fetchUserCalendars thunk called");
     const token = getState().auth.token;
-    console.log('[calendarSlice] Using token:', token ? 'present' : 'missing');
-    const response = await calendarAPI.getUserCalendars(token);
-    console.log('[calendarSlice] getUserCalendars response:', response);
+    console.log(
+      "[calendarSlice] Using token:",
+      token ? "present" : "missing"
+    );
+    let response = await calendarAPI.getUserCalendars(token);
+    console.log("[calendarSlice] getUserCalendars response:", response);
+
+    // If access token is missing/expired, backend returns 403 -> try refresh flow
+    if (response.status === 403) {
+      console.log(
+        "[calendarSlice] fetchUserCalendars got 403, trying to refresh token..."
+      );
+      try {
+        const refreshRes = await refreshToken();
+        dispatch(updateToken({ token: refreshRes.token }));
+        response = await calendarAPI.getUserCalendars(refreshRes.token);
+        console.log(
+          "[calendarSlice] fetchUserCalendars retry response:",
+          response
+        );
+      } catch (error) {
+        console.error(
+          "[calendarSlice] Failed to refresh token while fetching calendars:",
+          error
+        );
+        dispatch(logout());
+        dispatch(showLoginModal(true));
+        return rejectWithValue("auth_required");
+      }
+    }
+
     if (response.success) {
       return response;
     }
@@ -19,15 +49,46 @@ export const fetchUserCalendars = createAsyncThunk(
 
 export const fetchCalendarEvents = createAsyncThunk(
   "calendar/fetchCalendarEvents",
-  async (calendarId, { rejectWithValue, getState }) => {
-    console.log('[calendarSlice] fetchCalendarEvents thunk called with calendarId:', calendarId);
+  async (calendarId, { rejectWithValue, getState, dispatch }) => {
+    console.log(
+      "[calendarSlice] fetchCalendarEvents thunk called with calendarId:",
+      calendarId
+    );
     const token = getState().auth.token;
-    const response = await calendarAPI.getEvents(calendarId, null, token);
-    console.log('[calendarSlice] fetchCalendarEvents response:', response);
+    let response = await calendarAPI.getEvents(calendarId, null, token);
+    console.log("[calendarSlice] fetchCalendarEvents response:", response);
+
+    if (response.status === 403) {
+      console.log(
+        "[calendarSlice] fetchCalendarEvents got 403, trying to refresh token..."
+      );
+      try {
+        const refreshRes = await refreshToken();
+        dispatch(updateToken({ token: refreshRes.token }));
+        response = await calendarAPI.getEvents(
+          calendarId,
+          null,
+          refreshRes.token
+        );
+        console.log(
+          "[calendarSlice] fetchCalendarEvents retry response:",
+          response
+        );
+      } catch (error) {
+        console.error(
+          "[calendarSlice] Failed to refresh token while fetching events:",
+          error
+        );
+        dispatch(logout());
+        dispatch(showLoginModal(true));
+        return rejectWithValue("auth_required");
+      }
+    }
+
     if (response.success) {
       // Backend returns events in 'calendar' property, not 'events'
       const events = response.calendar || [];
-      console.log('[calendarSlice] Extracted events:', events);
+      console.log("[calendarSlice] Extracted events:", events);
       return { calendarId, events };
     }
     return rejectWithValue(response.message || "Failed to fetch events");
@@ -36,11 +97,42 @@ export const fetchCalendarEvents = createAsyncThunk(
 
 export const createNewEvent = createAsyncThunk(
   "calendar/createNewEvent",
-  async ({ calendarId, eventData }, { rejectWithValue, getState }) => {
-    console.log('[calendarSlice] createNewEvent thunk called with:', { calendarId, eventData });
+  async ({ calendarId, eventData }, { rejectWithValue, getState, dispatch }) => {
+    console.log("[calendarSlice] createNewEvent thunk called with:", {
+      calendarId,
+      eventData,
+    });
     const token = getState().auth.token;
-    const response = await calendarAPI.addEvent(calendarId, eventData, token);
-    console.log('[calendarSlice] API response:', response);
+    let response = await calendarAPI.addEvent(calendarId, eventData, token);
+    console.log("[calendarSlice] API response:", response);
+
+    if (response.status === 403) {
+      console.log(
+        "[calendarSlice] createNewEvent got 403, trying to refresh token..."
+      );
+      try {
+        const refreshRes = await refreshToken();
+        dispatch(updateToken({ token: refreshRes.token }));
+        response = await calendarAPI.addEvent(
+          calendarId,
+          eventData,
+          refreshRes.token
+        );
+        console.log(
+          "[calendarSlice] createNewEvent retry response:",
+          response
+        );
+      } catch (error) {
+        console.error(
+          "[calendarSlice] Failed to refresh token while creating event:",
+          error
+        );
+        dispatch(logout());
+        dispatch(showLoginModal(true));
+        return rejectWithValue("auth_required");
+      }
+    }
+
     if (response.success) {
       return { calendarId, event: response.event };
     }
@@ -50,9 +142,42 @@ export const createNewEvent = createAsyncThunk(
 
 export const updateExistingEvent = createAsyncThunk(
   "calendar/updateExistingEvent",
-  async ({ calendarId, eventId, updates }, { rejectWithValue, getState }) => {
+  async (
+    { calendarId, eventId, updates },
+    { rejectWithValue, getState, dispatch }
+  ) => {
     const token = getState().auth.token;
-    const response = await calendarAPI.updateEvent(calendarId, eventId, updates, token);
+    let response = await calendarAPI.updateEvent(
+      calendarId,
+      eventId,
+      updates,
+      token
+    );
+
+    if (response.status === 403) {
+      console.log(
+        "[calendarSlice] updateExistingEvent got 403, trying to refresh token..."
+      );
+      try {
+        const refreshRes = await refreshToken();
+        dispatch(updateToken({ token: refreshRes.token }));
+        response = await calendarAPI.updateEvent(
+          calendarId,
+          eventId,
+          updates,
+          refreshRes.token
+        );
+      } catch (error) {
+        console.error(
+          "[calendarSlice] Failed to refresh token while updating event:",
+          error
+        );
+        dispatch(logout());
+        dispatch(showLoginModal(true));
+        return rejectWithValue("auth_required");
+      }
+    }
+
     if (response.success) {
       return { calendarId, event: response.event };
     }
@@ -62,9 +187,33 @@ export const updateExistingEvent = createAsyncThunk(
 
 export const removeEvent = createAsyncThunk(
   "calendar/removeEvent",
-  async ({ calendarId, eventId }, { rejectWithValue, getState }) => {
+  async ({ calendarId, eventId }, { rejectWithValue, getState, dispatch }) => {
     const token = getState().auth.token;
-    const response = await calendarAPI.deleteEvent(calendarId, eventId, token);
+    let response = await calendarAPI.deleteEvent(calendarId, eventId, token);
+
+    if (response.status === 403) {
+      console.log(
+        "[calendarSlice] removeEvent got 403, trying to refresh token..."
+      );
+      try {
+        const refreshRes = await refreshToken();
+        dispatch(updateToken({ token: refreshRes.token }));
+        response = await calendarAPI.deleteEvent(
+          calendarId,
+          eventId,
+          refreshRes.token
+        );
+      } catch (error) {
+        console.error(
+          "[calendarSlice] Failed to refresh token while deleting event:",
+          error
+        );
+        dispatch(logout());
+        dispatch(showLoginModal(true));
+        return rejectWithValue("auth_required");
+      }
+    }
+
     if (response.success) {
       return { calendarId, eventId };
     }
@@ -74,11 +223,64 @@ export const removeEvent = createAsyncThunk(
 
 export const createNewCalendar = createAsyncThunk(
   "calendar/createNewCalendar",
-  async (calendarData, { rejectWithValue, getState }) => {
+  async (calendarData, { rejectWithValue, getState, dispatch }) => {
     const token = getState().auth.token;
-    console.log('[calendarSlice] createNewCalendar thunk called, token:', token ? 'present' : 'missing');
-    const response = await calendarAPI.createCalendar(calendarData, token);
-    console.log('[calendarSlice] createCalendar response:', response);
+    console.log(
+      "[calendarSlice] createNewCalendar thunk called, token:",
+      token ? "present" : "missing"
+    );
+    let response = await calendarAPI.createCalendar(calendarData, token);
+    console.log("[calendarSlice] createCalendar response:", response);
+
+    if (response.status === 403) {
+      console.log(
+        "[calendarSlice] createNewCalendar got 403, trying to refresh token..."
+      );
+      console.log(
+        "[calendarSlice] Current token state:",
+        token ? "had token (expired)" : "no token at all"
+      );
+      try {
+        const refreshRes = await refreshToken();
+        console.log(
+          "[calendarSlice] Refresh successful, new token received:",
+          refreshRes.token ? "YES" : "NO"
+        );
+        if (!refreshRes.token) {
+          throw new Error("Refresh returned no token");
+        }
+        dispatch(updateToken({ token: refreshRes.token }));
+        response = await calendarAPI.createCalendar(
+          calendarData,
+          refreshRes.token
+        );
+        console.log(
+          "[calendarSlice] createNewCalendar retry response:",
+          response
+        );
+      } catch (error) {
+        console.error(
+          "[calendarSlice] Failed to refresh token while creating calendar:",
+          error
+        );
+        console.error(
+          "[calendarSlice] Error details:",
+          error.message,
+          error
+        );
+        dispatch(logout());
+        dispatch(showLoginModal(true));
+        return rejectWithValue("auth_required");
+      }
+    } else if (!response.success && response.status !== 403) {
+      // If we got a non-403 error, log it but don't try to refresh
+      console.warn(
+        "[calendarSlice] createNewCalendar got non-403 error:",
+        response.status,
+        response
+      );
+    }
+
     if (response.success) {
       return response.calendar;
     }
@@ -88,9 +290,37 @@ export const createNewCalendar = createAsyncThunk(
 
 export const updateExistingCalendar = createAsyncThunk(
   "calendar/updateExistingCalendar",
-  async ({ calendarId, updates }, { rejectWithValue, getState }) => {
+  async ({ calendarId, updates }, { rejectWithValue, getState, dispatch }) => {
     const token = getState().auth.token;
-    const response = await calendarAPI.updateCalendar(calendarId, updates, token);
+    let response = await calendarAPI.updateCalendar(
+      calendarId,
+      updates,
+      token
+    );
+
+    if (response.status === 403) {
+      console.log(
+        "[calendarSlice] updateExistingCalendar got 403, trying to refresh token..."
+      );
+      try {
+        const refreshRes = await refreshToken();
+        dispatch(updateToken({ token: refreshRes.token }));
+        response = await calendarAPI.updateCalendar(
+          calendarId,
+          updates,
+          refreshRes.token
+        );
+      } catch (error) {
+        console.error(
+          "[calendarSlice] Failed to refresh token while updating calendar:",
+          error
+        );
+        dispatch(logout());
+        dispatch(showLoginModal(true));
+        return rejectWithValue("auth_required");
+      }
+    }
+
     if (response.success) {
       return response.calendar;
     }
@@ -100,9 +330,32 @@ export const updateExistingCalendar = createAsyncThunk(
 
 export const removeCalendar = createAsyncThunk(
   "calendar/removeCalendar",
-  async (calendarId, { rejectWithValue, getState }) => {
+  async (calendarId, { rejectWithValue, getState, dispatch }) => {
     const token = getState().auth.token;
-    const response = await calendarAPI.deleteCalendar(calendarId, token);
+    let response = await calendarAPI.deleteCalendar(calendarId, token);
+
+    if (response.status === 403) {
+      console.log(
+        "[calendarSlice] removeCalendar got 403, trying to refresh token..."
+      );
+      try {
+        const refreshRes = await refreshToken();
+        dispatch(updateToken({ token: refreshRes.token }));
+        response = await calendarAPI.deleteCalendar(
+          calendarId,
+          refreshRes.token
+        );
+      } catch (error) {
+        console.error(
+          "[calendarSlice] Failed to refresh token while deleting calendar:",
+          error
+        );
+        dispatch(logout());
+        dispatch(showLoginModal(true));
+        return rejectWithValue("auth_required");
+      }
+    }
+
     if (response.success) {
       return calendarId;
     }

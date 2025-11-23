@@ -17,12 +17,23 @@ export default function AuthorizationPopup({onClose}) {
         e.preventDefault();
         try {
             const data = await login(username, password);
+            console.log('[AuthorizationPopup] Login response:', data);
             if (data.success) {
+                console.log('[AuthorizationPopup] Login successful, token:', data.token ? 'present' : 'missing');
                 dispatch(loginSuccess(data));
+                // Verify token was stored
+                setTimeout(() => {
+                    const storedToken = sessionStorage.getItem("accessToken");
+                    console.log('[AuthorizationPopup] Token stored in sessionStorage:', storedToken ? 'YES' : 'NO');
+                    if (storedToken) {
+                        console.log('[AuthorizationPopup] Token value:', storedToken.substring(0, 20) + '...');
+                    }
+                }, 100);
                 onClose();
             } else {
                 setError(data?.message || "Invalid login or password");
-                dispatch(loginSuccess(null, null));
+                // Fix: loginSuccess expects an object, not two nulls
+                dispatch(loginSuccess({ user: null, token: null }));
             }
         } catch (err) {
             setError(err.message);

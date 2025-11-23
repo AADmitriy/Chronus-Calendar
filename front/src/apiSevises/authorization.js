@@ -79,14 +79,19 @@ export const logoutUser = async () => {
 
 
 export async function refreshToken() {
+  console.log('[authorization] refreshToken called - checking for refresh_token cookie...');
   const res = await fetch("/api/auth/refresh", {
     credentials: 'include'
   });
+  console.log('[authorization] refreshToken response status:', res.status);
   if (!res.ok) {
     const errorData = await res.json().catch(() => ({ message: 'Failed to refresh token' }));
+    console.error('[authorization] refreshToken failed:', errorData);
     throw new Error(errorData.message || 'Failed to refresh token');
   }
-  return res.json();
+  const data = await res.json();
+  console.log('[authorization] refreshToken success, token received:', data.token ? 'YES' : 'NO');
+  return data;
 }
 
 export const requestPasswordReset = async (email) => {

@@ -16,6 +16,7 @@ export default function GoogleCalendarSidebar({ collapsed, currentDate, onDateSe
     const [myCalendarsExpanded, setMyCalendarsExpanded] = useState(true);
     const [otherCalendarsExpanded, setOtherCalendarsExpanded] = useState(false);
     const [showCreatePopup, setShowCreatePopup] = useState(false);
+    const [openMenuId, setOpenMenuId] = useState(null);
 
     useEffect(() => {
         console.log('[GoogleCalendarSidebar] Calendars loaded:', {
@@ -30,6 +31,29 @@ export default function GoogleCalendarSidebar({ collapsed, currentDate, onDateSe
         // Click on row selects that calendar
         dispatch(setCurrentCalendar(calendarId));
     };
+
+    const handleMenuClick = (e, calendarId) => {
+        e.stopPropagation();
+        setOpenMenuId(openMenuId === calendarId ? null : calendarId);
+    };
+
+    const handleShareClick = (e, calendarId) => {
+        e.stopPropagation();
+        setOpenMenuId(null);
+        // TODO: Implement share functionality
+        console.log('Share calendar:', calendarId);
+    };
+
+    // Close menu when clicking outside
+    useEffect(() => {
+        const handleClickOutside = () => {
+            setOpenMenuId(null);
+        };
+        if (openMenuId) {
+            document.addEventListener('click', handleClickOutside);
+            return () => document.removeEventListener('click', handleClickOutside);
+        }
+    }, [openMenuId]);
 
     if (collapsed) {
         return null;
@@ -122,6 +146,27 @@ export default function GoogleCalendarSidebar({ collapsed, currentDate, onDateSe
                                             {calendar.name || 'Untitled Calendar'}
                                             {calendar.id === mainCalendarId && ' (Main)'}
                                         </span>
+                                        <div className={styles.menuContainer}>
+                                            <button
+                                                className={styles.menuButton}
+                                                onClick={(e) => handleMenuClick(e, calendar.id)}
+                                                onMouseDown={(e) => e.stopPropagation()}
+                                            >
+                                                <svg className={styles.menuIcon} viewBox="0 0 24 24">
+                                                    <path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z" fill="currentColor"/>
+                                                </svg>
+                                            </button>
+                                            {openMenuId === calendar.id && (
+                                                <div className={styles.menuDropdown}>
+                                                    <button
+                                                        className={styles.menuItem}
+                                                        onClick={(e) => handleShareClick(e, calendar.id)}
+                                                    >
+                                                        Share with
+                                                    </button>
+                                                </div>
+                                            )}
+                                        </div>
                                     </div>
                                 );
                             })
@@ -182,6 +227,27 @@ export default function GoogleCalendarSidebar({ collapsed, currentDate, onDateSe
                                         <span className={styles.calendarName}>
                                             {calendar.name || 'Untitled Calendar'}
                                         </span>
+                                        <div className={styles.menuContainer}>
+                                            <button
+                                                className={styles.menuButton}
+                                                onClick={(e) => handleMenuClick(e, calendar.id)}
+                                                onMouseDown={(e) => e.stopPropagation()}
+                                            >
+                                                <svg className={styles.menuIcon} viewBox="0 0 24 24">
+                                                    <path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z" fill="currentColor"/>
+                                                </svg>
+                                            </button>
+                                            {openMenuId === calendar.id && (
+                                                <div className={styles.menuDropdown}>
+                                                    <button
+                                                        className={styles.menuItem}
+                                                        onClick={(e) => handleShareClick(e, calendar.id)}
+                                                    >
+                                                        Share with
+                                                    </button>
+                                                </div>
+                                            )}
+                                        </div>
                                     </div>
                                 );
                             })

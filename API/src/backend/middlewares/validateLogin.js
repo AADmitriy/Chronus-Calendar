@@ -3,8 +3,8 @@ import {err_resp} from "../controllers/authController.js";
 export function validate(val, regexp) {
     return typeof val === "string" && regexp.test(val);
 }
-export const validLogin = /^(?! )(?!.* {2})[-A-Za-z0-9_ ]{6,64}(?<! )$/;
-// Use A-z, 0-9,  _-, 6-64 Symbols
+export const validLogin = /^(?! )(?!.* {2})[-A-Za-z0-9_ ]{2,32}(?<! )$/;
+// Use A-z, 0-9,  _-, 2-32 Symbols
 
 
 

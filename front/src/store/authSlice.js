@@ -16,7 +16,9 @@ const authSlice = createSlice({
             state.user = action.payload.user;
             state.token = action.payload.token;
             localStorage.setItem("user", JSON.stringify(action.payload.user));
-            sessionStorage.setItem("accessToken", action.payload.token);
+            if (action.payload.token) {
+                sessionStorage.setItem("accessToken", action.payload.token);
+            }
         },
         logout: (state) => {
 
@@ -27,7 +29,9 @@ const authSlice = createSlice({
         },
         updateToken: (state, action) => {
             state.token = action.payload.token;
-            sessionStorage.setItem("accessToken", action.payload.token);
+            if (action.payload.token) {
+                sessionStorage.setItem("accessToken", action.payload.token);
+            }
         },
         showLoginModal: (state, action) => {
             state.loginModal = action.payload;
