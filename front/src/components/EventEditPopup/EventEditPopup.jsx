@@ -5,20 +5,57 @@ import EventIcon from '../../svgs/Event.svg?react';
 
 import { 
     beautify_date,
-    formatTimeRangeMinutes
+    formatTimeRangeMinutes,
+    formatMinutesTo12Clock
 } from "../../utils/time_functions";
 
 
 
+function get_end_time_choices(startTime) {
+    const end_time_choices = []
+    for (let i = startTime; i <= 24 * 60 - 30; i+=30) {
+        end_time_choices.push(i)
+    }
+    return end_time_choices
+}
+
 export default function EventEditPopup({event, onClose, onSave, onDelete}) {
     const [title, setTitle] = useState(event.header || "");
     const [description, setDescription] = useState(event.description || "");
+    const [chosedStartTime, setChosedStartTime] = useState(event.startMinutes || 0);
+    const [chosedEndTime, setChosedEndTime] = useState(event.endMinutes || 30);
     
-    const date_label = beautify_date(event.date) + " " 
-                       + formatTimeRangeMinutes(event.startMinutes, event.endMinutes);
+    const start_time_choices = []
+    for (let i = 0; i <= 24 * 60 - 30; i+=30) {
+        start_time_choices.push(i)
+    }
+
+    const [endTimeChoices, setEndTimeChoices] = useState(() => get_end_time_choices(chosedStartTime));
+    const [startTimeOpen, setStartTimeOpen] = useState(false);
+    const [endTimeOpen, setEndTimeOpen] = useState(false);
+    
+    const date_label = beautify_date(event.date);
+    
+    function handleSelectStartTime(minutes) {
+        const start_end_diff = chosedEndTime - chosedStartTime;
+        setChosedStartTime(minutes);
+        setEndTimeChoices(get_end_time_choices(minutes));
+        setChosedEndTime(Math.min(minutes + start_end_diff, 24 * 60 - 30));
+        setStartTimeOpen(false);
+    }
+
+    function handleSelectEndTime(minutes) {
+        setChosedEndTime(minutes);
+        setEndTimeOpen(false);
+    }
     
     const handleSave = () => {
-        onSave({ title, description });
+        onSave({ 
+            title, 
+            description,
+            startMinutes: chosedStartTime,
+            endMinutes: chosedEndTime
+        });
     };
     
     return (
@@ -36,7 +73,40 @@ export default function EventEditPopup({event, onClose, onSave, onDelete}) {
                     onChange={(e) => setTitle(e.target.value)}
                 />
                 <div className={styles.date_of_event}>
-                    {date_label}
+                    <div>{date_label}</div>
+                    <div className={`${styles.time_selector} ${startTimeOpen ? styles.time_selector_focus : ""}`}>
+                        <button onClick={() => {setStartTimeOpen((o) => !o); setEndTimeOpen(false)}}>
+                            {formatMinutesTo12Clock(chosedStartTime, true)}
+                        </button>
+
+                        {startTimeOpen && (
+                            <div className={styles.time_options}>
+                                {start_time_choices.map(minutes => (
+                                    <div key={minutes}
+                                         onClick={() => { handleSelectStartTime(minutes) }}>
+                                        {formatMinutesTo12Clock(minutes, true)}
+                                    </div>
+                                ))}
+                            </div>
+                        )}
+                    </div>
+                    <div className={styles.time_range_separator}><span>-</span></div>
+                    <div className={`${styles.time_selector} ${endTimeOpen ? styles.time_selector_focus : ""}`}>
+                        <button onClick={() => {setEndTimeOpen((o) => !o); setStartTimeOpen(false)}}>
+                            {formatMinutesTo12Clock(chosedEndTime, true)}
+                        </button>
+
+                        {endTimeOpen && (
+                            <div className={styles.time_options}>
+                                {endTimeChoices.map(minutes => (
+                                    <div key={minutes}
+                                         onClick={() => { handleSelectEndTime(minutes) }}>
+                                        {formatMinutesTo12Clock(minutes, true)}
+                                    </div>
+                                ))}
+                            </div>
+                        )}
+                    </div>
                 </div>
             </div>
             <div className={styles.description_section}>

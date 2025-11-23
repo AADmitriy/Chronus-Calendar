@@ -317,14 +317,28 @@ export default function DayCalendar({
                   onClose={() => {
                     setEventInEdit(null);
                   }}
-                  onSave={async ({ title, description }) => {
+                  onSave={async ({ title, description, startMinutes, endMinutes }) => {
                     if (eventInEdit.backendId && currentCalendarId) {
                         try {
                             console.log('[DayCalendar] Updating event:', eventInEdit.backendId);
                             
+                            // Convert minutes to ISO date strings for backend
+                            const startDate = new Date(eventInEdit.date);
+                            const endDate = new Date(eventInEdit.date);
+                            
+                            const startHours = Math.floor((startMinutes !== undefined ? startMinutes : eventInEdit.startMinutes) / 60);
+                            const startMins = (startMinutes !== undefined ? startMinutes : eventInEdit.startMinutes) % 60;
+                            startDate.setHours(startHours, startMins, 0, 0);
+                            
+                            const endHours = Math.floor((endMinutes !== undefined ? endMinutes : eventInEdit.endMinutes) / 60);
+                            const endMins = (endMinutes !== undefined ? endMinutes : eventInEdit.endMinutes) % 60;
+                            endDate.setHours(endHours, endMins, 0, 0);
+                            
                             const updates = {
                                 title: title || "Untitled Event",
                                 description: description || "",
+                                start_time: startDate.toISOString(),
+                                end_time: endDate.toISOString(),
                             };
                             
                             await dispatch(updateExistingEvent({
@@ -334,13 +348,25 @@ export default function DayCalendar({
                             })).unwrap();
                             
                             // Update local event
+                            const updatedStartMinutes = startMinutes !== undefined ? startMinutes : eventInEdit.startMinutes;
+                            const updatedEndMinutes = endMinutes !== undefined ? endMinutes : eventInEdit.endMinutes;
+                            
+                            // Recalculate y position and height based on new times
+                            const pixelsPerHour = slotHeight;
+                            const y = (updatedStartMinutes / 60) * pixelsPerHour;
+                            const height = ((updatedEndMinutes - updatedStartMinutes) / 60) * pixelsPerHour;
+                            
                             setEvents(events =>
                                 events.map(ev =>
                                 ev.id === eventInEdit.id
                                   ? {
                                       ...ev,
                                       header: title,
-                                      description: description
+                                      description: description,
+                                      startMinutes: updatedStartMinutes,
+                                      endMinutes: updatedEndMinutes,
+                                      y: y,
+                                      height: height
                                     }
                                   : ev
                               )
