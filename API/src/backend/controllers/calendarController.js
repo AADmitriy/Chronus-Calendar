@@ -310,12 +310,27 @@ export class CalendarController {
             const id = req.user;
             const user = await User.findById(id);
             let their = []
+            
+            // Get calendars from user.external array (accepted invitations)
             if (user.external) {
                 their = await Calendar.findAllArray("_id", user.external);
                 their = their.filter(calendar =>
                     calendar.editors && (user._id in calendar.editors)
                 );
             }
+            
+            // Also find calendars where user is in editors but not yet in external (pending invitations)
+            const collection = await Calendar._set_collection();
+            const pendingCalendars = await collection.find({
+                [`editors.${user._id}`]: { $exists: true },
+                owner_id: { $ne: user._id } // Exclude own calendars
+            }).toArray();
+            
+            // Filter out calendars already in 'their' array and add pending ones
+            const theirIds = their.map(cal => cal._id);
+            const newPending = pendingCalendars.filter(cal => !theirIds.includes(cal._id));
+            their = [...their, ...newPending];
+            
             const my = Calendar.findAll("owner_id", id);
             return res.status(200).json({
                 success: true,

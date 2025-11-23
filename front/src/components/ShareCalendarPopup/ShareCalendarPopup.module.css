@@ -1,0 +1,317 @@
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.popup {
+    background-color: white;
+    border-radius: 8px;
+    width: 500px;
+    max-width: 90%;
+    max-height: 80vh;
+    box-shadow: 0 24px 38px rgba(0, 0, 0, 0.14), 0 9px 46px rgba(0, 0, 0, 0.12), 0 11px 15px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 24px 16px;
+    border-bottom: 1px solid #dadce0;
+}
+
+.title {
+    font-size: 22px;
+    font-weight: 400;
+    color: #3c4043;
+    margin: 0;
+}
+
+.closeButton {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s;
+}
+
+.closeButton:hover {
+    background-color: #f1f3f4;
+}
+
+.closeButton svg {
+    width: 24px;
+    height: 24px;
+    fill: #5f6368;
+}
+
+.content {
+    padding: 24px;
+    overflow-y: auto;
+    flex: 1;
+}
+
+.inputGroup {
+    margin-bottom: 16px;
+}
+
+.label {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    color: #3c4043;
+    margin-bottom: 8px;
+}
+
+.searchContainer {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.searchIcon {
+    position: absolute;
+    left: 12px;
+    width: 20px;
+    height: 20px;
+    fill: #5f6368;
+    pointer-events: none;
+}
+
+.input {
+    width: 100%;
+    font-size: 16px;
+    border: 1px solid #dadce0;
+    border-radius: 4px;
+    padding: 12px 12px 12px 44px;
+    outline: none;
+    color: #3c4043;
+    font-family: inherit;
+    transition: border-color 0.2s;
+}
+
+.input:focus {
+    border-color: #1a73e8;
+}
+
+.loadingSpinner {
+    position: absolute;
+    right: 12px;
+    width: 20px;
+    height: 20px;
+    border: 2px solid #dadce0;
+    border-top-color: #1a73e8;
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.errorMessage {
+    padding: 12px;
+    background-color: #fce8e6;
+    color: #c5221f;
+    border-radius: 4px;
+    font-size: 14px;
+    margin-bottom: 16px;
+}
+
+.emptyMessage {
+    padding: 24px;
+    text-align: center;
+    color: #5f6368;
+    font-size: 14px;
+}
+
+.usersList {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.userItem {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.userItem:hover {
+    background-color: #f1f3f4;
+}
+
+.userAvatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    overflow: hidden;
+    flex-shrink: 0;
+    background-color: #e8f0fe;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.avatarImage {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.avatarPlaceholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: 500;
+    color: #1a73e8;
+}
+
+.userInfo {
+    flex: 1;
+    min-width: 0;
+}
+
+.userName {
+    font-size: 14px;
+    font-weight: 500;
+    color: #3c4043;
+    margin-bottom: 2px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.userEmail {
+    font-size: 12px;
+    color: #5f6368;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    padding: 16px 24px;
+    border-top: 1px solid #dadce0;
+    background-color: #f8f9fa;
+}
+
+.cancelButton {
+    padding: 10px 24px;
+    border: none;
+    background-color: transparent;
+    color: #1a73e8;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    transition: background-color 0.2s;
+}
+
+.cancelButton:hover {
+    background-color: #e8f0fe;
+}
+
+.successMessage {
+    padding: 12px;
+    background-color: #e6f4ea;
+    color: #137333;
+    border-radius: 4px;
+    font-size: 14px;
+    margin-bottom: 16px;
+}
+
+.userItemSelected {
+    background-color: #e8f0fe;
+    border: 1px solid #1a73e8;
+}
+
+.permissionSelector {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-left: auto;
+}
+
+.permissionButton {
+    padding: 6px 12px;
+    border: 1px solid #dadce0;
+    background-color: white;
+    color: #3c4043;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+.permissionButton:hover:not(:disabled) {
+    background-color: #f1f3f4;
+    border-color: #1a73e8;
+}
+
+.permissionButton:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.permissionButtonActive {
+    background-color: #1a73e8;
+    color: white;
+    border-color: #1a73e8;
+}
+
+.permissionButtonActive:hover:not(:disabled) {
+    background-color: #1765cc;
+}
+
+.cancelButtonSmall {
+    padding: 6px 12px;
+    border: none;
+    background-color: transparent;
+    color: #5f6368;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 500;
+    transition: background-color 0.2s;
+}
+
+.cancelButtonSmall:hover:not(:disabled) {
+    background-color: #f1f3f4;
+}
+
+.cancelButtonSmall:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+

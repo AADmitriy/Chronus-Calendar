@@ -251,4 +251,46 @@ export const deleteEvent = async (calendarId, eventId, token) => {
   return parsed;
 };
 
+/**
+ * Share calendar with users
+ * PUT /api/calendar/share
+ * @param {string} calendarId
+ * @param {Object} editors - { "user_id": true|false } where true = editor, false = reader
+ * @param {string} token - Access token for authentication
+ * @returns {Promise<Object>} { status: number, success: boolean, result?: Object, message?: string }
+ */
+export const shareCalendar = async (calendarId, editors, token) => {
+  const res = await fetch("/api/calendar/share", {
+    method: "PUT",
+    headers: getAuthHeaders(token),
+    credentials: "include",
+    body: JSON.stringify({
+      calendar_id: calendarId,
+      editors: editors,
+    }),
+  });
+  return parseWithStatus(res);
+};
+
+/**
+ * Unshare calendar (remove users)
+ * PUT /api/calendar/unshare
+ * @param {string} calendarId
+ * @param {Object} editors - { "user_id": true } - user IDs to remove
+ * @param {string} token - Access token for authentication
+ * @returns {Promise<Object>} { status: number, success: boolean, result?: Object, message?: string }
+ */
+export const unshareCalendar = async (calendarId, editors, token) => {
+  const res = await fetch("/api/calendar/unshare", {
+    method: "PUT",
+    headers: getAuthHeaders(token),
+    credentials: "include",
+    body: JSON.stringify({
+      calendar_id: calendarId,
+      editors: editors,
+    }),
+  });
+  return parseWithStatus(res);
+};
+
 

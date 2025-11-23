@@ -4,6 +4,20 @@ export async function getUsers() {
     return res.json();
 }
 
+export const searchUsers = (mail, onSuccess, onError) => ({
+    type: "api/call",
+    payload: {
+        request: {
+            url: `/api/users?mail=${encodeURIComponent(mail)}`,
+            options: {
+                method: "GET",
+            }
+        },
+        onSuccess,
+        onError
+    }
+});
+
 
 export const uploadAvatar = (formData, onSuccess, onError) => ({
     type: "api/call",

@@ -3,6 +3,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import styles from './GoogleCalendarSidebar.module.css';
 import MiniCalendar from '../MiniCalendar/MiniCalendar';
 import CalendarCreationPopup from '../CalendarCreationPopup/CalendarCreationPopup';
+import ShareCalendarPopup from '../ShareCalendarPopup/ShareCalendarPopup';
 import { setCurrentCalendar, toggleCalendarVisibility, createNewCalendar, fetchUserCalendars } from '../../store/calendarSlice';
 
 export default function GoogleCalendarSidebar({ collapsed, currentDate, onDateSelect }) {
@@ -14,9 +15,10 @@ export default function GoogleCalendarSidebar({ collapsed, currentDate, onDateSe
     const visibleCalendars = useSelector((state) => state.calendar.visibleCalendars);
     
     const [myCalendarsExpanded, setMyCalendarsExpanded] = useState(true);
-    const [otherCalendarsExpanded, setOtherCalendarsExpanded] = useState(false);
+    const [otherCalendarsExpanded, setOtherCalendarsExpanded] = useState(true);
     const [showCreatePopup, setShowCreatePopup] = useState(false);
     const [openMenuId, setOpenMenuId] = useState(null);
+    const [shareCalendarId, setShareCalendarId] = useState(null);
 
     useEffect(() => {
         console.log('[GoogleCalendarSidebar] Calendars loaded:', {
@@ -40,8 +42,7 @@ export default function GoogleCalendarSidebar({ collapsed, currentDate, onDateSe
     const handleShareClick = (e, calendarId) => {
         e.stopPropagation();
         setOpenMenuId(null);
-        // TODO: Implement share functionality
-        console.log('Share calendar:', calendarId);
+        setShareCalendarId(calendarId);
     };
 
     // Close menu when clicking outside
@@ -282,6 +283,13 @@ export default function GoogleCalendarSidebar({ collapsed, currentDate, onDateSe
                             alert('Failed to create calendar: ' + (error || 'Unknown error'));
                         }
                     }}
+                />
+            )}
+
+            {shareCalendarId && (
+                <ShareCalendarPopup
+                    calendarId={shareCalendarId}
+                    onClose={() => setShareCalendarId(null)}
                 />
             )}
         </aside>
