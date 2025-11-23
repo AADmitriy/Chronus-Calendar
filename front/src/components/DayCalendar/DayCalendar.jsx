@@ -317,14 +317,17 @@ export default function DayCalendar({
                   onClose={() => {
                     setEventInEdit(null);
                   }}
-                  onSave={async ({ title, description, startMinutes, endMinutes }) => {
+                  onSave={async ({ title, description, startMinutes, endMinutes, date }) => {
                     if (eventInEdit.backendId && currentCalendarId) {
                         try {
                             console.log('[DayCalendar] Updating event:', eventInEdit.backendId);
                             
+                            // Use the new date if provided, otherwise use the original event date
+                            const eventDate = date || eventInEdit.date;
+                            
                             // Convert minutes to ISO date strings for backend
-                            const startDate = new Date(eventInEdit.date);
-                            const endDate = new Date(eventInEdit.date);
+                            const startDate = new Date(eventDate);
+                            const endDate = new Date(eventDate);
                             
                             const startHours = Math.floor((startMinutes !== undefined ? startMinutes : eventInEdit.startMinutes) / 60);
                             const startMins = (startMinutes !== undefined ? startMinutes : eventInEdit.startMinutes) % 60;
@@ -350,27 +353,41 @@ export default function DayCalendar({
                             // Update local event
                             const updatedStartMinutes = startMinutes !== undefined ? startMinutes : eventInEdit.startMinutes;
                             const updatedEndMinutes = endMinutes !== undefined ? endMinutes : eventInEdit.endMinutes;
+                            const updatedDate = date || eventInEdit.date;
                             
-                            // Recalculate y position and height based on new times
-                            const pixelsPerHour = slotHeight;
-                            const y = (updatedStartMinutes / 60) * pixelsPerHour;
-                            const height = ((updatedEndMinutes - updatedStartMinutes) / 60) * pixelsPerHour;
-                            
-                            setEvents(events =>
-                                events.map(ev =>
-                                ev.id === eventInEdit.id
-                                  ? {
-                                      ...ev,
-                                      header: title,
-                                      description: description,
-                                      startMinutes: updatedStartMinutes,
-                                      endMinutes: updatedEndMinutes,
-                                      y: y,
-                                      height: height
-                                    }
-                                  : ev
-                              )
+                            // Check if the date changed - if so, remove the event from current view
+                            const dateChanged = date && (
+                                date.getFullYear() !== eventInEdit.date.getFullYear() ||
+                                date.getMonth() !== eventInEdit.date.getMonth() ||
+                                date.getDate() !== eventInEdit.date.getDate()
                             );
+                            
+                            if (dateChanged) {
+                                // Remove event from current day's view since it moved to a different date
+                                setEvents(events => events.filter(ev => ev.id !== eventInEdit.id));
+                            } else {
+                                // Recalculate y position and height based on new times
+                                const pixelsPerHour = slotHeight;
+                                const y = (updatedStartMinutes / 60) * pixelsPerHour;
+                                const height = ((updatedEndMinutes - updatedStartMinutes) / 60) * pixelsPerHour;
+                                
+                                setEvents(events =>
+                                    events.map(ev =>
+                                    ev.id === eventInEdit.id
+                                      ? {
+                                          ...ev,
+                                          header: title,
+                                          description: description,
+                                          startMinutes: updatedStartMinutes,
+                                          endMinutes: updatedEndMinutes,
+                                          date: updatedDate,
+                                          y: y,
+                                          height: height
+                                        }
+                                      : ev
+                                  )
+                                );
+                            }
                             
                             setEventInEdit(null);
                             

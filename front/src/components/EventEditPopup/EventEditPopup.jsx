@@ -25,6 +25,17 @@ export default function EventEditPopup({event, onClose, onSave, onDelete}) {
     const [chosedStartTime, setChosedStartTime] = useState(event.startMinutes || 0);
     const [chosedEndTime, setChosedEndTime] = useState(event.endMinutes || 30);
     
+    // Format date for date input (YYYY-MM-DD)
+    const formatDateForInput = (date) => {
+        const d = new Date(date);
+        const year = d.getFullYear();
+        const month = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${year}-${month}-${day}`;
+    };
+    
+    const [selectedDate, setSelectedDate] = useState(() => formatDateForInput(event.date));
+    
     const start_time_choices = []
     for (let i = 0; i <= 24 * 60 - 30; i+=30) {
         start_time_choices.push(i)
@@ -34,7 +45,7 @@ export default function EventEditPopup({event, onClose, onSave, onDelete}) {
     const [startTimeOpen, setStartTimeOpen] = useState(false);
     const [endTimeOpen, setEndTimeOpen] = useState(false);
     
-    const date_label = beautify_date(event.date);
+    const date_label = beautify_date(new Date(selectedDate));
     
     function handleSelectStartTime(minutes) {
         const start_end_diff = chosedEndTime - chosedStartTime;
@@ -54,7 +65,8 @@ export default function EventEditPopup({event, onClose, onSave, onDelete}) {
             title, 
             description,
             startMinutes: chosedStartTime,
-            endMinutes: chosedEndTime
+            endMinutes: chosedEndTime,
+            date: new Date(selectedDate)
         });
     };
     
@@ -73,7 +85,15 @@ export default function EventEditPopup({event, onClose, onSave, onDelete}) {
                     onChange={(e) => setTitle(e.target.value)}
                 />
                 <div className={styles.date_of_event}>
-                    <div>{date_label}</div>
+                    <div className={styles.date_input_wrapper}>
+                        <input 
+                            type="date"
+                            className={styles.date_input}
+                            value={selectedDate}
+                            onChange={(e) => setSelectedDate(e.target.value)}
+                        />
+                        <span className={styles.date_display}>{date_label}</span>
+                    </div>
                     <div className={`${styles.time_selector} ${startTimeOpen ? styles.time_selector_focus : ""}`}>
                         <button onClick={() => {setStartTimeOpen((o) => !o); setEndTimeOpen(false)}}>
                             {formatMinutesTo12Clock(chosedStartTime, true)}
