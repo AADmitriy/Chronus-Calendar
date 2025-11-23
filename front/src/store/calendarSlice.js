@@ -363,6 +363,41 @@ export const removeCalendar = createAsyncThunk(
   }
 );
 
+export const leaveSharedCalendar = createAsyncThunk(
+  "calendar/leaveSharedCalendar",
+  async (calendarId, { rejectWithValue, getState, dispatch }) => {
+    const token = getState().auth.token;
+    let response = await calendarAPI.leaveCalendar(calendarId, token);
+
+    if (response.status === 403) {
+      console.log(
+        "[calendarSlice] leaveSharedCalendar got 403, trying to refresh token..."
+      );
+      try {
+        const refreshRes = await refreshToken();
+        dispatch(updateToken({ token: refreshRes.token }));
+        response = await calendarAPI.leaveCalendar(
+          calendarId,
+          refreshRes.token
+        );
+      } catch (error) {
+        console.error(
+          "[calendarSlice] Failed to refresh token while leaving calendar:",
+          error
+        );
+        dispatch(logout());
+        dispatch(showLoginModal(true));
+        return rejectWithValue("auth_required");
+      }
+    }
+
+    if (response.success) {
+      return calendarId;
+    }
+    return rejectWithValue(response.message || "Failed to leave calendar");
+  }
+);
+
 const initialState = {
   currentCalendarId: null, // Currently selected calendar (for creating events)
   mainCalendarId: null,
@@ -630,6 +665,26 @@ const calendarSlice = createSlice({
         }
       })
       .addCase(removeCalendar.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload;
+      })
+      
+      // Leave shared calendar
+      .addCase(leaveSharedCalendar.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(leaveSharedCalendar.fulfilled, (state, action) => {
+        state.loading = false;
+        const calendarId = action.payload;
+        state.externalCalendars = state.externalCalendars.filter(c => c.id !== calendarId);
+        delete state.events[calendarId];
+        delete state.visibleCalendars[calendarId];
+        if (state.currentCalendarId === calendarId) {
+          state.currentCalendarId = state.mainCalendarId;
+        }
+      })
+      .addCase(leaveSharedCalendar.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload;
       });

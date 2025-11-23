@@ -120,6 +120,19 @@ export class CalendarController {
 
     };
 
+    static async leave(req, res) {
+        // Allow users to leave a shared calendar (remove it from their external calendars)
+        if (req.role === "owner") {
+            return res.status(401).json(err_resp("Calendar owner cannot leave their own calendar"));
+        }
+        try {
+            const result = await User.removeExternal(req.user, req.params.calendar_id);
+            return res.status(200).json(success_resp(result));
+        } catch (error) {
+            return res.status(400).json(err_resp(error));
+        }
+    };
+
     static async delete_event(req, res) {
         if (!["owner", "editor"].includes(req.role)) {
             return res.status(401).json(err_resp("Permission denied"));

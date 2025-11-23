@@ -4,7 +4,7 @@ import styles from './GoogleCalendarSidebar.module.css';
 import MiniCalendar from '../MiniCalendar/MiniCalendar';
 import CalendarCreationPopup from '../CalendarCreationPopup/CalendarCreationPopup';
 import ShareCalendarPopup from '../ShareCalendarPopup/ShareCalendarPopup';
-import { setCurrentCalendar, toggleCalendarVisibility, createNewCalendar, fetchUserCalendars } from '../../store/calendarSlice';
+import { setCurrentCalendar, toggleCalendarVisibility, createNewCalendar, fetchUserCalendars, removeCalendar, leaveSharedCalendar } from '../../store/calendarSlice';
 
 export default function GoogleCalendarSidebar({ collapsed, currentDate, onDateSelect }) {
     const dispatch = useDispatch();
@@ -19,6 +19,7 @@ export default function GoogleCalendarSidebar({ collapsed, currentDate, onDateSe
     const [showCreatePopup, setShowCreatePopup] = useState(false);
     const [openMenuId, setOpenMenuId] = useState(null);
     const [shareCalendarId, setShareCalendarId] = useState(null);
+    const [menuPosition, setMenuPosition] = useState({ top: 0, left: 0 });
 
     useEffect(() => {
         console.log('[GoogleCalendarSidebar] Calendars loaded:', {
@@ -36,13 +37,80 @@ export default function GoogleCalendarSidebar({ collapsed, currentDate, onDateSe
 
     const handleMenuClick = (e, calendarId) => {
         e.stopPropagation();
-        setOpenMenuId(openMenuId === calendarId ? null : calendarId);
+        
+        if (openMenuId === calendarId) {
+            setOpenMenuId(null);
+            return;
+        }
+        
+        // Calculate position to the right of the sidebar using fixed positioning
+        const button = e.currentTarget;
+        const buttonRect = button.getBoundingClientRect();
+        const sidebar = button.closest(`.${styles.sidebar}`);
+        
+        if (sidebar) {
+            const sidebarRect = sidebar.getBoundingClientRect();
+            // Position dropdown to the right of the sidebar, aligned with the button vertically
+            // Using fixed positioning relative to viewport
+            setMenuPosition({
+                top: buttonRect.top,
+                left: sidebarRect.right + 8 // 8px gap from sidebar right edge
+            });
+        }
+        
+        setOpenMenuId(calendarId);
     };
 
     const handleShareClick = (e, calendarId) => {
         e.stopPropagation();
         setOpenMenuId(null);
         setShareCalendarId(calendarId);
+    };
+
+    const handleDeleteClick = async (e, calendarId) => {
+        e.stopPropagation();
+        setOpenMenuId(null);
+        
+        // Prevent deletion of main calendar
+        if (calendarId === mainCalendarId) {
+            alert('Main calendar cannot be deleted!');
+            return;
+        }
+
+        // Confirm deletion
+        if (!window.confirm('Are you sure you want to delete this calendar? This action cannot be undone.')) {
+            return;
+        }
+
+        try {
+            await dispatch(removeCalendar(calendarId)).unwrap();
+            // Refetch calendars to update the list
+            await dispatch(fetchUserCalendars()).unwrap();
+            alert('Calendar deleted successfully!');
+        } catch (error) {
+            console.error('[GoogleCalendarSidebar] Failed to delete calendar:', error);
+            alert('Failed to delete calendar: ' + (error || 'Unknown error'));
+        }
+    };
+
+    const handleLeaveClick = async (e, calendarId) => {
+        e.stopPropagation();
+        setOpenMenuId(null);
+
+        // Confirm leaving
+        if (!window.confirm('Are you sure you want to leave this calendar? You will no longer have access to it.')) {
+            return;
+        }
+
+        try {
+            await dispatch(leaveSharedCalendar(calendarId)).unwrap();
+            // Refetch calendars to update the list
+            await dispatch(fetchUserCalendars()).unwrap();
+            alert('Left calendar successfully!');
+        } catch (error) {
+            console.error('[GoogleCalendarSidebar] Failed to leave calendar:', error);
+            alert('Failed to leave calendar: ' + (error || 'Unknown error'));
+        }
     };
 
     // Close menu when clicking outside
@@ -133,16 +201,6 @@ export default function GoogleCalendarSidebar({ collapsed, currentDate, onDateSe
                                                     <path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z" fill="currentColor"/>
                                                 </svg>
                                             </button>
-                                            {openMenuId === calendar.id && (
-                                                <div className={styles.menuDropdown}>
-                                                    <button
-                                                        className={styles.menuItem}
-                                                        onClick={(e) => handleShareClick(e, calendar.id)}
-                                                    >
-                                                        Share with
-                                                    </button>
-                                                </div>
-                                            )}
                                         </div>
                                     </div>
                                 );
@@ -214,16 +272,6 @@ export default function GoogleCalendarSidebar({ collapsed, currentDate, onDateSe
                                                     <path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z" fill="currentColor"/>
                                                 </svg>
                                             </button>
-                                            {openMenuId === calendar.id && (
-                                                <div className={styles.menuDropdown}>
-                                                    <button
-                                                        className={styles.menuItem}
-                                                        onClick={(e) => handleShareClick(e, calendar.id)}
-                                                    >
-                                                        Share with
-                                                    </button>
-                                                </div>
-                                            )}
                                         </div>
                                     </div>
                                 );
@@ -268,6 +316,54 @@ export default function GoogleCalendarSidebar({ collapsed, currentDate, onDateSe
                     onClose={() => setShareCalendarId(null)}
                 />
             )}
+
+            {openMenuId && (() => {
+                const calendar = [...internalCalendars, ...externalCalendars].find(c => c.id === openMenuId);
+                if (!calendar) return null;
+                
+                const isExternal = externalCalendars.some(c => c.id === calendar.id);
+                
+                return (
+                    <div 
+                        className={styles.menuDropdown}
+                        style={{
+                            top: `${menuPosition.top}px`,
+                            left: `${menuPosition.left}px`
+                        }}
+                        onClick={(e) => e.stopPropagation()}
+                    >
+                        {isExternal ? (
+                            // Shared calendar menu - only Leave option
+                            <button
+                                className={styles.menuItem}
+                                onClick={(e) => handleLeaveClick(e, calendar.id)}
+                                style={{ color: '#d32f2f' }}
+                            >
+                                Leave
+                            </button>
+                        ) : (
+                            // Own calendar menu - Share and Delete options
+                            <>
+                                <button
+                                    className={styles.menuItem}
+                                    onClick={(e) => handleShareClick(e, calendar.id)}
+                                >
+                                    Share with
+                                </button>
+                                {calendar.id !== mainCalendarId && (
+                                    <button
+                                        className={styles.menuItem}
+                                        onClick={(e) => handleDeleteClick(e, calendar.id)}
+                                        style={{ color: '#d32f2f' }}
+                                    >
+                                        Delete
+                                    </button>
+                                )}
+                            </>
+                        )}
+                    </div>
+                );
+            })()}
         </aside>
     );
 }

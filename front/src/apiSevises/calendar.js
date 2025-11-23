@@ -293,4 +293,24 @@ export const unshareCalendar = async (calendarId, editors, token) => {
   return parseWithStatus(res);
 };
 
+/**
+ * Leave a shared calendar
+ * DELETE /api/calendar/:calendar_id/leave
+ * @param {string} calendarId
+ * @param {string} token - Access token for authentication
+ * @returns {Promise<Object>} { status: number, success: boolean, message?: string }
+ */
+export const leaveCalendar = async (calendarId, token) => {
+  const headers = {};
+  if (token) {
+    headers["Authorization"] = `Bearer ${token}`;
+  }
+  const res = await fetch(`/api/calendar/${calendarId}/leave`, {
+    method: "DELETE",
+    headers,
+    credentials: "include",
+  });
+  return parseWithStatus(res);
+};
+
 
