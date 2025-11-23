@@ -16,7 +16,14 @@ export default function GoogleCalendarTopBar({
         'July', 'August', 'September', 'October', 'November', 'December'
     ];
 
-    const currentMonthYear = `${monthNames[currentDate.getMonth()]} ${currentDate.getFullYear()}`;
+    const getDateDisplay = () => {
+        if (view === 'Year') {
+            return currentDate.getFullYear().toString();
+        }
+        return `${monthNames[currentDate.getMonth()]} ${currentDate.getFullYear()}`;
+    };
+
+    const currentMonthYear = getDateDisplay();
 
     const views = ['Day', 'Week', 'Month', 'Year', 'Schedule', '4 days'];
 

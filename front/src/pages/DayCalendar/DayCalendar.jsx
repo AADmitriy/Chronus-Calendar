@@ -20,7 +20,7 @@ export default function DayCalendarPage() {
     }
 
     // Get initial view from URL parameter, default to 'Day'
-    const initialView = viewParam && ['Day', 'Week', 'Month'].includes(viewParam) ? viewParam : 'Day';
+    const initialView = viewParam && ['Day', 'Week', 'Month', 'Year'].includes(viewParam) ? viewParam : 'Day';
 
     return (
         <GoogleCalendarLayout initialView={initialView} />
