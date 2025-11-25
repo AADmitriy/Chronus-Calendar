@@ -71,3 +71,11 @@ export function calculate_header_height(startMinutes, endMinutes) {
 
     return max_header_height
 }
+
+export function calculate_height_and_y(startMinutes, endMinutes) {
+    const pixelsPerHour = slotHeight;
+    const y = (startMinutes / 60) * pixelsPerHour;
+    const height = ((endMinutes - startMinutes) / 60) * pixelsPerHour;
+
+    return {y, height}
+}

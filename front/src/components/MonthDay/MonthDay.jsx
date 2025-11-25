@@ -1,59 +1,11 @@
 import styles from "./MonthDay.module.css"
 import { useRef, useState } from "react";
+import { useDispatch } from "react-redux";
 import EventCreationPopup from "../EventCreationPopup/EventCreationPopup";
 import MonthDayEvent from "../MonthDayEvent/MonthDayEvent"
 
-function setup_eventCreationPopupFunctions(setEvents, setEventInCreation, eventInCreation) {
-    return {
-        onClose: (eventInCreation) => {
-            setEvents(events => events.filter(event => event.id !== eventInCreation.id));
-            setEventInCreation(null);
-        },
+import handleEventCreationPopup from "../../utils/EventCreationPopupHandlers";
 
-        onHeaderChange: (e) => {
-            setEvents(events =>
-                events.map(ev =>
-                ev.id === eventInCreation.id
-                  ? {
-                      ...ev,
-                      header: e.target.value
-                    }
-                  : ev
-              )
-            );
-        },
-
-        onSave: () => {
-            setEventInCreation(null);
-        },
-
-        onStartTimeSet: (minutes) => {
-            setEvents(events =>
-                events.map(ev =>
-                ev.id === eventInCreation.id
-                  ? {
-                      ...ev,
-                      startMinutes: minutes
-                    }
-                  : ev
-              )
-            );
-        },
-
-        onEndTimeSet: (minutes) => {
-            setEvents(events =>
-                events.map(ev =>
-                ev.id === eventInCreation.id
-                  ? {
-                      ...ev,
-                      endMinutes: minutes
-                    }
-                  : ev
-              )
-            );
-        }
-    }
-}
 
 function setup_eventFunctions(setEvents, setEventInCreation, date, currentCalendarId) {
     return {
@@ -137,6 +89,8 @@ export default function MonthDay({
     const date = day.date
     const current_day = day.isToday
     const [eventInCreation, setEventInCreation] = useState(null)
+
+    const dispatch = useDispatch()
     
     const gridRef = useRef(null)
 
@@ -148,11 +102,6 @@ export default function MonthDay({
         .map(event => calendarColorMap[event.calendarId] || '#1a73e8');
     const hasMoreEvents = backendEvents.length > 3;
 
-    const eventCreationPopupFunctions = setup_eventCreationPopupFunctions(
-        setEvents,
-        setEventInCreation,
-        eventInCreation
-    )
 
     const eventFunctions = setup_eventFunctions(
         setEvents,
@@ -206,12 +155,25 @@ export default function MonthDay({
             {eventInCreation ?
                 <EventCreationPopup
                     event={eventInCreation}
-                    onClose={() => eventCreationPopupFunctions.onClose(eventInCreation)}
-                    onHeaderChange={eventCreationPopupFunctions.onHeaderChange}
-                    onSave={eventCreationPopupFunctions.onSave}
-                    onStartTimeSet={eventCreationPopupFunctions.onStartTimeSet}
-                    onEndTimeSet={eventCreationPopupFunctions.onEndTimeSet}
-                /> 
+                    onClose={() => handleEventCreationPopup.onClose(
+                                                    eventInCreation, setEvents,
+                                                    setEventInCreation)}
+                    onHeaderChange={(e) => handleEventCreationPopup.onHeaderChange(
+                                                    e, eventInCreation, setEvents, 
+                                                    setEventInCreation)
+                    }
+                    onStartTimeSet={(minutes) => handleEventCreationPopup.onStartTimeSet(
+                                                    minutes, setEvents, eventInCreation,
+                                                    setEventInCreation)
+                    }
+                    onEndTimeSet={(minutes) => handleEventCreationPopup.onEndTimeSet(
+                                                    minutes, setEvents, eventInCreation,
+                                                    setEventInCreation)
+                    }
+                    onSave={async () => handleEventCreationPopup.onSave(
+                                            dispatch, currentCalendarId,  eventInCreation, 
+                                        setEvents, setEventInCreation)}
+                />
             : ""}
         </div>
     )

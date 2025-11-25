@@ -50,7 +50,11 @@ export default function EventCreationPopup({
         setChosedStartTime(minutes)
 
         setEndTimeChoices(get_end_time_choices(minutes))
-        setChosedEndTime(Math.min(minutes + start_end_diff, 24 * 60 - 30))
+        
+        const newEndTime = Math.min(minutes + start_end_diff, 24 * 60 - 30)
+        setChosedEndTime(newEndTime)
+        onEndTimeSet(newEndTime)
+        
         setStartTimeOpen(false);
 
         onStartTimeSet(minutes)

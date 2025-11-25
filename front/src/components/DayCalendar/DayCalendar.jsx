@@ -11,12 +11,12 @@ import { calculate_slot_parameters, slotHeight } from "../../utils/slot_position
 import { 
     fetchUserCalendars, 
     fetchCalendarEvents, 
-    createNewEvent, 
-    removeEvent,
-    updateExistingEvent
 } from "../../store/calendarSlice";
 
-  
+
+import handleEventCreationPopup from "../../utils/EventCreationPopupHandlers";
+import handleEventEditPopup from "../../utils/EventEditPopupHandlers"
+import handleEventPopup from "../../utils/EventPopupHandlers"
 
 export default function DayCalendar({
     first_row = false,
@@ -286,259 +286,63 @@ export default function DayCalendar({
                     ))}
                 </div>
                 {popupEvent ? 
-                <EventPopup 
-                  event={popupEvent}
-                  onClose={() => {
-                    setEvents(events =>
-                        events.map(ev =>
-                        ev.id === popupEvent.id
-                          ? {
-                              ...ev,
-                              isPopupOpen: false
-                            }
-                          : ev
-                      )
-                    );
-                    setPopupEvent(null);
-                  }}
-                  onEdit={() => {
-                    setEventInEdit(popupEvent);
-                    setPopupEvent(null);
-                  }}
-                  onDelete={async () => {
-                    // Delete from backend if it has a backendId
-                    if (popupEvent.backendId && currentCalendarId) {
-                        try {
-                            await dispatch(removeEvent({ 
-                                calendarId: currentCalendarId, 
-                                eventId: popupEvent.backendId 
-                            })).unwrap();
-                        } catch (error) {
-                            console.error('[DayCalendar] Failed to delete event:', error);
-                            alert("Failed to delete event. Please try again.");
-                            return;
+                    <EventPopup 
+                        event={popupEvent}
+                        onClose={() => handleEventPopup.onClose(
+                                                    popupEvent, setEvents,
+                                                    setPopupEvent)
                         }
-                    }
-                    // Remove from local state immediately
-                    setEvents(prevEvents => prevEvents.filter(event => event.id !== popupEvent.id));
-                    setPopupEvent(null);
-                }}/> 
+                        onEdit={() => handleEventPopup.onEdit(
+                                                    popupEvent, setEventInEdit, 
+                                                    setPopupEvent)
+                        }
+                        onDelete={async () => handleEventPopup.onDelete(
+                                                    dispatch, currentCalendarId, popupEvent,
+                                                    setEvents, setPopupEvent)
+                        }
+                    />
                 : ""}
+
                 {eventInEdit ?
-                <EventEditPopup
-                  event={eventInEdit}
-                  onClose={() => {
-                    setEventInEdit(null);
-                  }}
-                  onSave={async ({ title, description, startMinutes, endMinutes, date }) => {
-                    if (eventInEdit.backendId && currentCalendarId) {
-                        try {
-                            console.log('[DayCalendar] Updating event:', eventInEdit.backendId);
-                            
-                            // Use the new date if provided, otherwise use the original event date
-                            const eventDate = date || eventInEdit.date;
-                            
-                            // Convert minutes to ISO date strings for backend
-                            const startDate = new Date(eventDate);
-                            const endDate = new Date(eventDate);
-                            
-                            const startHours = Math.floor((startMinutes !== undefined ? startMinutes : eventInEdit.startMinutes) / 60);
-                            const startMins = (startMinutes !== undefined ? startMinutes : eventInEdit.startMinutes) % 60;
-                            startDate.setHours(startHours, startMins, 0, 0);
-                            
-                            const endHours = Math.floor((endMinutes !== undefined ? endMinutes : eventInEdit.endMinutes) / 60);
-                            const endMins = (endMinutes !== undefined ? endMinutes : eventInEdit.endMinutes) % 60;
-                            endDate.setHours(endHours, endMins, 0, 0);
-                            
-                            const updates = {
-                                title: title || "Untitled Event",
-                                description: description || "",
-                                start_time: startDate.toISOString(),
-                                end_time: endDate.toISOString(),
-                            };
-                            
-                            await dispatch(updateExistingEvent({
-                                calendarId: currentCalendarId,
-                                eventId: eventInEdit.backendId,
-                                updates
-                            })).unwrap();
-                            
-                            // Update local event
-                            const updatedStartMinutes = startMinutes !== undefined ? startMinutes : eventInEdit.startMinutes;
-                            const updatedEndMinutes = endMinutes !== undefined ? endMinutes : eventInEdit.endMinutes;
-                            const updatedDate = date || eventInEdit.date;
-                            
-                            // Check if the date changed - if so, remove the event from current view
-                            const dateChanged = date && (
-                                date.getFullYear() !== eventInEdit.date.getFullYear() ||
-                                date.getMonth() !== eventInEdit.date.getMonth() ||
-                                date.getDate() !== eventInEdit.date.getDate()
-                            );
-                            
-                            if (dateChanged) {
-                                // Remove event from current day's view since it moved to a different date
-                                setEvents(events => events.filter(ev => ev.id !== eventInEdit.id));
-                            } else {
-                                // Recalculate y position and height based on new times
-                                const pixelsPerHour = slotHeight;
-                                const y = (updatedStartMinutes / 60) * pixelsPerHour;
-                                const height = ((updatedEndMinutes - updatedStartMinutes) / 60) * pixelsPerHour;
-                                
-                                setEvents(events =>
-                                    events.map(ev =>
-                                    ev.id === eventInEdit.id
-                                      ? {
-                                          ...ev,
-                                          header: title,
-                                          description: description,
-                                          startMinutes: updatedStartMinutes,
-                                          endMinutes: updatedEndMinutes,
-                                          date: updatedDate,
-                                          y: y,
-                                          height: height
-                                        }
-                                      : ev
-                                  )
-                                );
-                            }
-                            
-                            setEventInEdit(null);
-                            
-                            // Refetch to ensure sync
-                            dispatch(fetchCalendarEvents(currentCalendarId));
-                        } catch (error) {
-                            console.error('[DayCalendar] Failed to update event:', error);
-                            alert("Failed to update event. Please try again.");
+                    <EventEditPopup
+                        event={eventInEdit}
+                        onClose={() => handleEventEditPopup.onClose(setEventInEdit)}
+                        onSave={async ({ title, description, startMinutes, endMinutes, date }) => {
+                                handleEventEditPopup.onSave(
+                                    dispatch, currentCalendarId, eventInEdit,
+                                    setEvents, setEventInEdit,
+                                    { title, description, startMinutes, endMinutes, date }
+                                )}
                         }
-                    } else {
-                        setEventInEdit(null);
-                    }
-                  }}
-                  onDelete={async () => {
-                    // Delete from backend if it has a backendId
-                    if (eventInEdit.backendId && currentCalendarId) {
-                        try {
-                            await dispatch(removeEvent({ 
-                                calendarId: currentCalendarId, 
-                                eventId: eventInEdit.backendId 
-                            })).unwrap();
-                        } catch (error) {
-                            console.error('[DayCalendar] Failed to delete event:', error);
-                            alert("Failed to delete event. Please try again.");
-                            return;
+                        onDelete={async () => handleEventEditPopup.onDelete(
+                                                    dispatch, currentCalendarId, eventInEdit,
+                                                    setEvents, setEventInEdit)
                         }
-                    }
-                    // Remove from local state immediately
-                    setEvents(prevEvents => prevEvents.filter(event => event.id !== eventInEdit.id));
-                    setEventInEdit(null);
-                  }}/>
+                    />
                 : ""}
+
                 {eventInCreation ?
-                <EventCreationPopup
-                  event={eventInCreation}
-                  onClose={() => {
-                    setEvents(events.filter(event => event.id !== eventInCreation.id));
-                    setEventInCreation(null);
-                  }}
-                  onHeaderChange={(e) => {
-                    const newHeader = e.target.value;
-                    setEvents(events =>
-                        events.map(ev =>
-                        ev.id === eventInCreation.id
-                          ? {
-                              ...ev,
-                              header: newHeader
-                            }
-                          : ev
-                      )
-                    );
-                    // Also update eventInCreation so it has the latest header when saving
-                    setEventInCreation(prev => ({
-                      ...prev,
-                      header: newHeader
-                    }));
-                  }}
-                  onStartTimeSet={(minutes) => {
-                    setEvents(events =>
-                        events.map(ev =>
-                        ev.id === eventInCreation.id
-                        ? {
-                            ...ev,
-                            startMinutes: minutes
-                            }
-                        : ev
-                      )
-                    );
-                  }}
-                  onEndTimeSet={(minutes) => {
-                    setEvents(events =>
-                        events.map(ev =>
-                        ev.id === eventInCreation.id
-                        ? {
-                            ...ev,
-                            endMinutes: minutes
-                            }
-                        : ev
-                      )
-                    );
-                  }}
-                  onSave={async () => {
-                    console.log('[DayCalendar] onSave called! currentCalendarId:', currentCalendarId, 'eventInCreation:', eventInCreation);
-                    
-                    // Save to backend
-                    if (currentCalendarId && eventInCreation) {
-                        try {
-                            console.log('[DayCalendar] Saving event to calendar:', currentCalendarId);
-                            
-                            // Convert frontend event to backend format
-                            const startDate = new Date(eventInCreation.date);
-                            const endDate = new Date(eventInCreation.date);
-                            
-                            const startHours = Math.floor(eventInCreation.startMinutes / 60);
-                            const startMins = eventInCreation.startMinutes % 60;
-                            startDate.setHours(startHours, startMins, 0, 0);
-                            
-                            const endHours = Math.floor(eventInCreation.endMinutes / 60);
-                            const endMins = eventInCreation.endMinutes % 60;
-                            endDate.setHours(endHours, endMins, 0, 0);
-                            
-                            // Backend examples use arbitrary fields like `begin` / `end`.
-                            // We'll follow that convention and also send title/description.
-                            const eventData = {
-                                begin: startDate.toISOString(),
-                                end: endDate.toISOString(),
-                                title: eventInCreation.header || "Untitled Event",
-                                description: eventInCreation.description || "",
-                                location: eventInCreation.location || ""
-                            };
-                            
-                            console.log('[DayCalendar] Event data to save:', eventData);
-                            
-                            // Wait for backend save to complete
-                            const result = await dispatch(createNewEvent({ 
-                                calendarId: currentCalendarId, 
-                                eventData 
-                            })).unwrap();
-                            
-                            console.log('[DayCalendar] Event saved successfully:', result);
-                            
-                            // Remove the temporary local event after successful save
-                            setEvents(events => events.filter(e => e.id !== eventInCreation.id));
-                            setEventInCreation(null);
-                            
-                            // Refetch events to ensure we have the latest data from backend
-                            console.log('[DayCalendar] Refetching events after save...');
-                            dispatch(fetchCalendarEvents(currentCalendarId));
-                        } catch (error) {
-                            // eslint-disable-next-line no-console
-                            console.error("[DayCalendar] Failed to save event:", error);
-                            alert("Failed to save event. Please try again.");
+                    <EventCreationPopup
+                        event={eventInCreation}
+                        onClose={() => handleEventCreationPopup.onClose(
+                                                        eventInCreation, setEvents,
+                                                        setEventInCreation)}
+                        onHeaderChange={(e) => handleEventCreationPopup.onHeaderChange(
+                                                        e, eventInCreation, setEvents, 
+                                                        setEventInCreation)
                         }
-                    } else {
-                        console.log('[DayCalendar] Cannot save: no calendar selected or no event in creation');
-                        setEventInCreation(null);
-                    }
-                  }}/>
+                        onStartTimeSet={(minutes) => handleEventCreationPopup.onStartTimeSet(
+                                                        minutes, setEvents, eventInCreation,
+                                                        setEventInCreation)
+                        }
+                        onEndTimeSet={(minutes) => handleEventCreationPopup.onEndTimeSet(
+                                                        minutes, setEvents, eventInCreation,
+                                                        setEventInCreation)
+                        }
+                        onSave={async () => handleEventCreationPopup.onSave(
+                                                dispatch, currentCalendarId,  eventInCreation, 
+                                            setEvents, setEventInCreation)}
+                    />
                 : ""}
             </div>
         </div>

@@ -1,0 +1,118 @@
+import { calculate_height_and_y } from './slot_position_functions'
+
+import {
+    fetchCalendarEvents,
+    updateExistingEvent
+} from "../store/calendarSlice";
+
+
+export function convert_event_to_backend_format(event) {
+    // Convert frontend event to backend format
+    const startDate = new Date(event.date);
+    const endDate = new Date(event.date);
+    
+    const startHours = Math.floor(event.startMinutes / 60);
+    const startMins = event.startMinutes % 60;
+    startDate.setHours(startHours, startMins, 0, 0);
+    
+    const endHours = Math.floor(event.endMinutes / 60);
+    const endMins = event.endMinutes % 60;
+    endDate.setHours(endHours, endMins, 0, 0);
+    
+    // Backend examples use arbitrary fields like `begin` / `end`.
+    // We'll follow that convention and also send title/description.
+    const eventData = {
+        begin: startDate.toISOString(),
+        end: endDate.toISOString(),
+        title: event.header || "Untitled Event",
+        description: event.description || "",
+        location: event.location || ""
+    };
+
+    return eventData
+}
+
+
+export function convert_event_to_frontend_format(event, {calculate_pos=true, log=true}) {
+    const rawStart = event.start_time || event.begin;
+    const rawEnd = event.end_time || event.end;
+
+    const startTime = new Date(rawStart);
+    const endTime = new Date(rawEnd);
+    
+    const startMinutes = startTime.getHours() * 60 + startTime.getMinutes();
+    const endMinutes = endTime.getHours() * 60 + endTime.getMinutes();
+    
+    if (log) {
+        console.log('[DayCalendar] Converted event:', event.title, 'time:', startMinutes, '-', endMinutes);
+    }
+
+    const eventMainFields = {
+        // Mongo documents use _id; normalize to id for frontend
+        id: event._id || event.id,
+        backendId: event.originalId || event.id ,
+        originalId: event.originalId || event.id,
+        date: startTime,
+        startMinutes,
+        endMinutes,
+        isPopupOpen: false,
+        header: event.title || "",
+        description: event.description || "",
+        location: event.location || "",
+        calendarId: event.calendarId
+    }
+    
+    if (calculate_pos) {
+        const { y, height } = calculate_height_and_y(startMinutes, endMinutes)
+        
+        return {
+            ...eventMainFields,
+            y,
+            height,
+        };
+    }
+
+    return eventMainFields
+}
+
+export async function update_event(event, dispatch, currentCalendarId) {
+    try {
+        console.log('[DayCalendar] Updating event:', event.backendId);
+        
+        // Use the new date if provided, otherwise use the original event date
+        const eventDate = event.date;
+        
+        // Convert minutes to ISO date strings for backend
+        const startDate = new Date(eventDate);
+        const endDate = new Date(eventDate);
+        
+        const startHours = Math.floor(event.startMinutes / 60);
+        const startMins = event.startMinutes % 60;
+        startDate.setHours(startHours, startMins, 0, 0);
+        
+        const endHours = Math.floor(event.endMinutes / 60);
+        const endMins = event.endMinutes % 60;
+        endDate.setHours(endHours, endMins, 0, 0);
+        
+        const updates = {
+            title: event.header,
+            description: event.description,
+            start_time: startDate.toISOString(),
+            end_time: endDate.toISOString(),
+        };
+        
+        await dispatch(updateExistingEvent({
+            calendarId: currentCalendarId,
+            eventId: event.backendId,
+            updates
+        })).unwrap();
+
+        
+        // Refetch to ensure sync
+        dispatch(fetchCalendarEvents(currentCalendarId));
+    } 
+    catch (error) {
+        console.error('[DayCalendar] Failed to update event:', error);
+        alert("Failed to update event. Please try again.");
+    }
+}

@@ -7,6 +7,13 @@ import { useRef, useState, useEffect, useMemo } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchUserCalendars, fetchCalendarEvents } from "../../store/calendarSlice";
 
+import { convert_event_to_frontend_format } from "../../utils/backend_connect_functions";
+
+import handleEventEditPopup from "../../utils/EventEditPopupHandlers"
+import handleEventPopup from "../../utils/EventPopupHandlers"
+
+import { update_event } from "../../utils/backend_connect_functions"
+
 function isSameDate(date1, date2) {
     return (
       date1.getFullYear() === date2.getFullYear() &&
@@ -38,101 +45,6 @@ function getMonthMatrix(currentDate) {
     }
   
     return days;
-}
-
-
-function setup_popupEventFunctions(
-    setEvents, setPopupEvent, setEventInEdit, setListPopupEvents, popupEvent) {
-    return {
-        onClose: () => {
-            setEvents(events =>
-                events.map(ev =>
-                ev.id === popupEvent.id
-                  ? {
-                      ...ev,
-                      isPopupOpen: false
-                    }
-                  : ev
-              )
-            );
-            setPopupEvent(null);
-        },
-        
-        onEdit: (popupEvent) => {
-            setEventInEdit(popupEvent);
-            setPopupEvent(null);
-        },
-          
-        onDelete: (popupEvent, listPopupEvents) => {
-            setEvents(events => events.filter(event => event.id !== popupEvent.id));
-            if (listPopupEvents && listPopupEvents.length) {
-                setListPopupEvents(events => events.filter(event => event.id !== popupEvent.id))
-            }
-            setPopupEvent(null);
-        }
-    }
-}
-
-
-function setup_eventEditPopupFunctions(setEventInEdit,) {
-    return {
-        onClose: () => {
-            setEventInEdit(null);
-        },
-        onSave: async ({ title, description }) => {
-            setEventInEdit(null);
-            // if (eventInEdit.backendId && currentCalendarId) {
-            //     try {
-            //         console.log('[DayCalendar] Updating event:', eventInEdit.backendId);
-                    
-            //         const updates = {
-            //             title: title || "Untitled Event",
-            //             description: description || "",
-            //         };
-                    
-            //         await dispatch(updateExistingEvent({
-            //             calendarId: currentCalendarId,
-            //             eventId: eventInEdit.backendId,
-            //             updates
-            //         })).unwrap();
-                    
-            //         // Update local event
-            //         setEvents(events =>
-            //             events.map(ev =>
-            //             ev.id === eventInEdit.id
-            //                 ? {
-            //                     ...ev,
-            //                     header: title,
-            //                     description: description
-            //                 }
-            //                 : ev
-            //             )
-            //         );
-                    
-            //         setEventInEdit(null);
-                    
-            //         // Refetch to ensure sync
-            //         dispatch(fetchCalendarEvents(currentCalendarId));
-            //     } catch (error) {
-            //         console.error('[DayCalendar] Failed to update event:', error);
-            //         alert("Failed to update event. Please try again.");
-            //     }
-            // } else {
-            //     setEventInEdit(null);
-            // }
-        },
-        onDelete: (eventInEdit) => {
-            // // Delete from backend if it has a backendId
-            // if (eventInEdit.backendId && currentCalendarId) {
-            //     dispatch(removeEvent({ 
-            //         calendarId: currentCalendarId, 
-            //         eventId: eventInEdit.backendId 
-            //     }));
-            // }
-            setEvents(events.filter(event => event.id !== eventInEdit.id));
-            setEventInEdit(null);
-        }
-    }
 }
 
 
@@ -225,6 +137,8 @@ export default function MonthCalendar({currentDate = new Date()}) {
                     currentDay.setHours(0, 0, 0, 0);
                     const lastDay = new Date(eventEnd);
                     lastDay.setHours(0, 0, 0, 0);
+
+                    // console.log(event)
                     
                     while (currentDay <= lastDay) {
                         events.push({
@@ -232,7 +146,9 @@ export default function MonthCalendar({currentDate = new Date()}) {
                             originalId: event._id || event.id,
                             date: new Date(currentDay),
                             title: event.title || "",
-                            calendarId: calId
+                            calendarId: calId,
+                            begin: rawStart,
+                            end: rawEnd
                         });
                         currentDay.setDate(currentDay.getDate() + 1);
                     }
@@ -286,6 +202,11 @@ export default function MonthCalendar({currentDate = new Date()}) {
             && !isSameDate(listPopupEvents[0].date, newDate)) {
             setListPopupEvents(prev => prev.filter(e => e.id !== event.id))
         }
+
+        if (!isSameDate(event.date, newDate)) {
+            event.date = newDate
+            update_event(event, dispatch, currentCalendarId)
+        }
     }
 
     const onDragEnd = () => {
@@ -312,19 +233,6 @@ export default function MonthCalendar({currentDate = new Date()}) {
         onDrag, onDragEnd, onDragStart
     }
 
-    const popupEventFunctions = setup_popupEventFunctions(
-        setEvents,
-        setPopupEvent,
-        setEventInEdit,
-        setListPopupEvents,
-        popupEvent
-    )
-
-    const eventEditPopupFunctions = setup_eventEditPopupFunctions(
-        setEventInEdit,
-        eventInEdit
-    )
-
     
     return (
         <div className={styles.month_calendar_wrapper}>
@@ -350,14 +258,27 @@ export default function MonthCalendar({currentDate = new Date()}) {
                             const eOriginalId = e.originalId || e.backendId || e.id;
                             return eOriginalId === originalId || e.id === bev.id || e.backendId === originalId;
                         })) {
+                            // const frontend_format_event = convert_event_to_frontend_format(
+                            //     bev,
+                            //     {calculate_pos:false, log:true}
+                            // )
+                            // console.log(bev)
+                            const startTime = new Date(bev.begin);
+                            const endTime = new Date(bev.end);
+                            
+                            const startMinutes = startTime.getHours() * 60 + startTime.getMinutes();
+                            const endMinutes = endTime.getHours() * 60 + endTime.getMinutes();
+
+                            // console.log(startMinutes)
+
                             allDayEvents.push({
                                 id: bev.id,
                                 backendId: originalId,
                                 originalId: originalId,
                                 date: bev.date,
                                 header: bev.title,
-                                startMinutes: 0,
-                                endMinutes: 24 * 60,
+                                startMinutes: startMinutes,
+                                endMinutes: endMinutes,
                                 calendarId: bev.calendarId
                             });
                         }
@@ -384,12 +305,22 @@ export default function MonthCalendar({currentDate = new Date()}) {
                 })}
             </div>
             {popupEvent ? 
-                <EventPopup
+                <EventPopup 
                     event={popupEvent}
-                    onClose={popupEventFunctions.onClose}
-                    onEdit={() => popupEventFunctions.onEdit(popupEvent)}
-                    onDelete={() => popupEventFunctions.onDelete(popupEvent, listPopupEvents)} 
-                /> 
+                    onClose={() => handleEventPopup.onClose(
+                                            popupEvent, setEvents,
+                                            setPopupEvent)
+                    }
+                    onEdit={() => handleEventPopup.onEdit(
+                                            popupEvent, setEventInEdit, 
+                                            setPopupEvent)
+                    }
+                    onDelete={async () => handleEventPopup.onDelete(
+                                            dispatch, currentCalendarId, popupEvent,
+                                            setEvents, setPopupEvent, 
+                                            listPopupEvents, setListPopupEvents)
+                    }
+                />
             : ""}
             {listPopupEvents && listPopupEvents.length ?
                 <EventsListPopup
@@ -405,10 +336,20 @@ export default function MonthCalendar({currentDate = new Date()}) {
             : ""}
             {eventInEdit ?
                 <EventEditPopup
-                  event={eventInEdit}
-                  onClose={eventEditPopupFunctions.onClose}
-                  onSave={eventEditPopupFunctions.onSave}
-                  onDelete={() => eventEditPopupFunctions.onDelete(eventInEdit)}/>
+                    event={eventInEdit}
+                    onClose={() => handleEventEditPopup.onClose(setEventInEdit)}
+                    onSave={async ({ title, description, startMinutes, endMinutes, date }) => {
+                        handleEventEditPopup.onSave(
+                            dispatch, currentCalendarId, eventInEdit,
+                            setEvents, setEventInEdit,
+                            { title, description, startMinutes, endMinutes, date }
+                        )}
+                    }
+                    onDelete={async () => handleEventEditPopup.onDelete(
+                                            dispatch, currentCalendarId, eventInEdit,
+                                            setEvents, setEventInEdit)
+                    }
+                />
             : ""}
         </div>
     )
