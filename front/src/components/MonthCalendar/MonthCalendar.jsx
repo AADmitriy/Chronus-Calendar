@@ -13,6 +13,10 @@ import handleEventEditPopup from "../../utils/EventEditPopupHandlers"
 import handleEventPopup from "../../utils/EventPopupHandlers"
 
 import { update_event } from "../../utils/backend_connect_functions"
+import { getMinutesDiff } from "../../utils/time_functions"
+
+import Toast from "../Toast/Toast";
+
 
 function isSameDate(date1, date2) {
     return (
@@ -64,12 +68,17 @@ export default function MonthCalendar({currentDate = new Date()}) {
     const [dragEvent, setDragEvent] = useState(null);
     const [popupEvent, setPopupEvent] = useState(null)
     const [eventInEdit, setEventInEdit] = useState(null)
+    const [showToast, setShowToast] = useState(false);
+
 
     const dragTargetDayRef = useRef(null);
     const dragEventRef = useRef(null);
 
     useEffect(() => { dragTargetDayRef.current = dragTargetDay }, [dragTargetDay]);
     useEffect(() => { dragEventRef.current = dragEvent }, [dragEvent]);
+
+    const monthDaysMatrix = getMonthMatrix(currentDate)
+
 
     // Fetch user's calendars on mount
     useEffect(() => {
@@ -105,10 +114,9 @@ export default function MonthCalendar({currentDate = new Date()}) {
     // Get events from all visible calendars for the month
     // Expand multi-day events to show on all days they span
     const monthEvents = useMemo(() => {
-        const year = currentDate.getFullYear();
-        const month = currentDate.getMonth();
-        const monthStart = new Date(year, month, 1);
-        const monthEnd = new Date(year, month + 1, 0, 23, 59, 59);
+        const monthMatrixStart = new Date(monthDaysMatrix[0].date)
+        const monthMatrixEnd = new Date(monthDaysMatrix[monthDaysMatrix.length - 1].date)
+        monthMatrixEnd.setDate(monthMatrixEnd.getDate() + 1)
 
         const events = [];
         
@@ -119,6 +127,7 @@ export default function MonthCalendar({currentDate = new Date()}) {
                 calendarEvents.forEach(event => {
                     const rawStart = event.start_time || event.begin;
                     const rawEnd = event.end_time || event.end;
+
                     
                     if (!rawStart || !rawEnd) return;
                     
@@ -126,11 +135,14 @@ export default function MonthCalendar({currentDate = new Date()}) {
                     const endDate = new Date(rawEnd);
                     
                     // Check if event overlaps with this month
-                    if (endDate < monthStart || startDate > monthEnd) return;
+                    if (endDate > monthMatrixEnd || startDate < monthMatrixStart) return;
                     
                     // Clamp dates to month boundaries
-                    const eventStart = startDate < monthStart ? monthStart : startDate;
-                    const eventEnd = endDate > monthEnd ? monthEnd : endDate;
+                    // const eventStart = startDate < monthStart ? monthStart : startDate;
+                    // const eventEnd = endDate > monthEnd ? monthEnd : endDate;
+
+                    const eventStart = startDate;
+                    const eventEnd = endDate;
                     
                     // Create an event entry for each day the event spans
                     const currentDay = new Date(eventStart);
@@ -138,13 +150,13 @@ export default function MonthCalendar({currentDate = new Date()}) {
                     const lastDay = new Date(eventEnd);
                     lastDay.setHours(0, 0, 0, 0);
 
-                    // console.log(event)
                     
                     while (currentDay <= lastDay) {
                         events.push({
                             id: `${event._id || event.id}-${currentDay.getTime()}`,
                             originalId: event._id || event.id,
-                            date: new Date(currentDay),
+                            // date: new Date(currentDay),
+                            date: startDate,
                             title: event.title || "",
                             calendarId: calId,
                             begin: rawStart,
@@ -181,7 +193,6 @@ export default function MonthCalendar({currentDate = new Date()}) {
         return grouped;
     }, [monthEvents]);
 
-    const monthDays = getMonthMatrix(currentDate);
 
     const onDrag = () => {}
 
@@ -191,11 +202,13 @@ export default function MonthCalendar({currentDate = new Date()}) {
     }
 
     const moveEventToDay = (event, newDate) => {
-        setEvents((prev) => {
-            const withoutOld = prev.filter(e => e.id !== event.id);
-            const moved = { ...event, date: newDate };
-            return [...withoutOld, moved];
+        const hasNoRightToEdit = Object.values(externalCalendars).some(obj => {
+            return obj._id === event.calendarId;
         });
+        if (hasNoRightToEdit) {
+            setShowToast(true);
+            return
+        }
         if (listPopupEvents !== null 
             && listPopupEvents.length > 0 
             && isSameDate(listPopupEvents[0].date, event.date)
@@ -206,6 +219,12 @@ export default function MonthCalendar({currentDate = new Date()}) {
         if (!isSameDate(event.date, newDate)) {
             event.date = newDate
             update_event(event, dispatch, currentCalendarId)
+
+            setEvents((prev) => {
+                const withoutOld = prev.filter(e => e.id !== event.id);
+                // const moved = { ...event, date: newDate };
+                return [...withoutOld];
+            });
         }
     }
 
@@ -246,7 +265,7 @@ export default function MonthCalendar({currentDate = new Date()}) {
                 <div>Sat</div>
             </div>
             <div className={styles.month_calendar}>
-                {monthDays.slice(1).map((day, index) => {
+                {monthDaysMatrix.slice(1).map((day, index) => {
                     const dayEvents = events.filter(val => isSameDate(val.date, day.date));
                     const dateKey = `${day.date.getFullYear()}-${day.date.getMonth()}-${day.date.getDate()}`;
                     const backendDayEvents = eventsByDate[dateKey] || [];
@@ -258,18 +277,14 @@ export default function MonthCalendar({currentDate = new Date()}) {
                             const eOriginalId = e.originalId || e.backendId || e.id;
                             return eOriginalId === originalId || e.id === bev.id || e.backendId === originalId;
                         })) {
-                            // const frontend_format_event = convert_event_to_frontend_format(
-                            //     bev,
-                            //     {calculate_pos:false, log:true}
-                            // )
-                            // console.log(bev)
                             const startTime = new Date(bev.begin);
                             const endTime = new Date(bev.end);
                             
                             const startMinutes = startTime.getHours() * 60 + startTime.getMinutes();
-                            const endMinutes = endTime.getHours() * 60 + endTime.getMinutes();
-
-                            // console.log(startMinutes)
+                            const endMinutes = Math.min(
+                                startMinutes + getMinutesDiff(startTime, endTime),
+                                24 * 60
+                            )
 
                             allDayEvents.push({
                                 id: bev.id,
@@ -342,7 +357,8 @@ export default function MonthCalendar({currentDate = new Date()}) {
                         handleEventEditPopup.onSave(
                             dispatch, currentCalendarId, eventInEdit,
                             setEvents, setEventInEdit,
-                            { title, description, startMinutes, endMinutes, date }
+                            { title, description, startMinutes, endMinutes, date },
+                            listPopupEvents, setListPopupEvents
                         )}
                     }
                     onDelete={async () => handleEventEditPopup.onDelete(
@@ -351,6 +367,11 @@ export default function MonthCalendar({currentDate = new Date()}) {
                     }
                 />
             : ""}
+            <Toast
+                message="You cannot modify this event"
+                show={showToast}
+                onClose={() => setShowToast(false)}
+            />
         </div>
     )
 }

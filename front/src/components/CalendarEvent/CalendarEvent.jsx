@@ -3,9 +3,8 @@ import { useRef } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { formatTimeFromMinutes, formatTimeRangeMinutes } from "../../utils/time_functions"
 import { calculate_resize, calculate_drag, calculate_header_height } from "../../utils/slot_position_functions";
-import { updateExistingEvent } from "../../store/calendarSlice";
-
-
+import { fetchCalendarEvents, updateExistingEvent } from "../../store/calendarSlice";
+// import { update_event } from "../../utils/backend_connect_functions"
 
 export default function CalendarEvent({event, setEvents, setPopupEvent, calendarColor = '#1a73e8'}) {
     const dispatch = useDispatch();
@@ -151,11 +150,12 @@ export default function CalendarEvent({event, setEvents, setPopupEvent, calendar
         // Update backend if this is a persisted event
         if (event.backendId && currentCalendarId) {
             updateEventInBackend(event);
+            // update_event(event, dispatch, currentCalendarId)
         }
     }
     
     // Helper function to update event in backend after drag/resize
-    const updateEventInBackend = (eventToUpdate) => {
+    const updateEventInBackend = async (eventToUpdate) => {
         try {
             // Convert frontend event back to backend format
             const startDate = new Date(eventToUpdate.date);
@@ -172,15 +172,26 @@ export default function CalendarEvent({event, setEvents, setPopupEvent, calendar
             const updates = {
                 start_time: startDate.toISOString(),
                 end_time: endDate.toISOString(),
+                begin: startDate.toISOString(),
+                end: endDate.toISOString()
             };
             
             console.log('[CalendarEvent] Updating event in backend:', eventToUpdate.backendId, updates);
             
-            dispatch(updateExistingEvent({
+            await dispatch(updateExistingEvent({
                 calendarId: currentCalendarId,
                 eventId: eventToUpdate.backendId,
                 updates
-            }));
+            })).unwrap();
+
+            setEvents((prev) => {
+                const withoutOld = prev.filter(e => e.id !== event.id);
+                // const moved = { ...event, date: newDate };
+                return [...withoutOld];
+            });
+
+            // Refetch to ensure sync
+            dispatch(fetchCalendarEvents(eventToUpdate.calendarId || currentCalendarId));
         } catch (error) {
             console.error('[CalendarEvent] Failed to update event:', error);
         }

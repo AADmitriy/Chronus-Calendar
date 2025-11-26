@@ -12,7 +12,8 @@ export function onClose(setEventInEdit) {
 
 export async function onSave(
     dispatch, currentCalendarId, eventInEdit, setEvents, setEventInEdit,
-    { title, description, startMinutes, endMinutes, date }) {
+    { title, description, startMinutes, endMinutes, date },
+    listPopupEvents=null, setListPopupEvents=null) {
     if (eventInEdit.backendId && currentCalendarId) {
         try {
             console.log('[DayCalendar] Updating event:', eventInEdit.backendId);
@@ -37,10 +38,12 @@ export async function onSave(
                 description: description || "",
                 start_time: startDate.toISOString(),
                 end_time: endDate.toISOString(),
+                begin: startDate.toISOString(),
+                end: endDate.toISOString()
             };
             
             await dispatch(updateExistingEvent({
-                calendarId: currentCalendarId,
+                calendarId: eventInEdit.calendarId || currentCalendarId,
                 eventId: eventInEdit.backendId,
                 updates
             })).unwrap();
@@ -61,11 +64,6 @@ export async function onSave(
                 // Remove event from current day's view since it moved to a different date
                 setEvents(events => events.filter(ev => ev.id !== eventInEdit.id));
             } else {
-                // Recalculate y position and height based on new times
-                // const pixelsPerHour = slotHeight;
-                // const y = (updatedStartMinutes / 60) * pixelsPerHour;
-                // const height = ((updatedEndMinutes - updatedStartMinutes) / 60) * pixelsPerHour;
-
                 const {y, height} = calculate_height_and_y(updatedStartMinutes, updatedEndMinutes)
                 
                 setEvents(events =>
@@ -89,7 +87,7 @@ export async function onSave(
             setEventInEdit(null);
             
             // Refetch to ensure sync
-            dispatch(fetchCalendarEvents(currentCalendarId));
+            dispatch(fetchCalendarEvents(eventInEdit.calendarId || currentCalendarId));
         } catch (error) {
             console.error('[DayCalendar] Failed to update event:', error);
             alert("Failed to update event. Please try again.");

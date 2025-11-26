@@ -68,3 +68,11 @@ export function beautify_date(date) {
 
     return `${day_of_week}, ${day_of_month} ${monthName}`
 }
+
+export function getMinutesDiff(date1, date2) {
+    const ms1 = date1.getTime();
+    const ms2 = date2.getTime();
+    const diffMs = Math.abs(ms2 - ms1);
+    const diffMinutes = diffMs / 60000;
+    return diffMinutes;
+}

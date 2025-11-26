@@ -61,7 +61,7 @@ export default function MonthDayEvent({
         }
     };
 
-
+    // console.log(event, event.startMinutes, event.endMinutes)
 
     const isAllDayEvent = event.startMinutes === 0 && event.endMinutes === 24 * 60
     const event_header = (event.header === "" ? "(No header)" : event.header)

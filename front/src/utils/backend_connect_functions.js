@@ -76,8 +76,9 @@ export function convert_event_to_frontend_format(event, {calculate_pos=true, log
 }
 
 export async function update_event(event, dispatch, currentCalendarId) {
+    console.log(event, currentCalendarId)
     try {
-        console.log('[DayCalendar] Updating event:', event.backendId);
+        console.log('Updating event:', event.backendId);
         
         // Use the new date if provided, otherwise use the original event date
         const eventDate = event.date;
@@ -99,20 +100,22 @@ export async function update_event(event, dispatch, currentCalendarId) {
             description: event.description,
             start_time: startDate.toISOString(),
             end_time: endDate.toISOString(),
+            begin: startDate.toISOString(),
+            end: endDate.toISOString()
         };
         
         await dispatch(updateExistingEvent({
-            calendarId: currentCalendarId,
+            calendarId: event.calendarId || currentCalendarId,
             eventId: event.backendId,
             updates
         })).unwrap();
 
         
         // Refetch to ensure sync
-        dispatch(fetchCalendarEvents(currentCalendarId));
+        dispatch(fetchCalendarEvents(event.calendarId || currentCalendarId));
     } 
     catch (error) {
-        console.error('[DayCalendar] Failed to update event:', error);
+        console.error('Failed to update event:', error);
         alert("Failed to update event. Please try again.");
     }
 }
