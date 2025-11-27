@@ -16,15 +16,16 @@
 .menuButton {
     font-size: 1rem;
     cursor: pointer;
-    background: linear-gradient(145deg, #102a43, #0d2137);
-    color: #e3f2fd;
+    background: linear-gradient(145deg, #3d5a7f, #2d4a6f);
+    color: #e8f0f7;
     padding: 0.6rem 1.2rem;
-    border-radius: 6px;
-    border: 1px solid #1a3a52;
-    box-shadow: 1px 2px 5px rgba(0, 30, 63, 0.6);
-    transition: all 0.3s;
+    border-radius: 8px;
+    border: 1px solid #3d5a7f;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
     z-index: 1;
     width: 100%;
+    font-weight: 600;
 }
 
 @media (min-width: 769px) {
@@ -34,9 +35,10 @@
 }
 
 .menuButton:hover {
-    background: linear-gradient(145deg, #1a3a52, #102a43);
-    border-color: #1e90ff;
-    box-shadow: 1px 3px 8px rgba(30, 144, 255, 0.4);
+    background: linear-gradient(145deg, #4a9eff, #3d7ecf);
+    border-color: #4a9eff;
+    box-shadow: 0 4px 12px rgba(74, 158, 255, 0.4);
+    transform: translateY(-2px);
 }
 
 .slidePanel {
