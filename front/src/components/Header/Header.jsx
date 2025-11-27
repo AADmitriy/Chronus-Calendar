@@ -8,7 +8,6 @@ import {logout, showLoginModal} from "../../store/authSlice.js";
 import AuthorizationPopup from "../AuthorizationPopup/AuthorizationPopup.jsx";
 import {logoutUser} from "../../apiSevises/authorization.js";
 import {getProfile} from "../../apiSevises/users.js";
-import {SearchForm} from "../../pages/Search/SearcPage.jsx";
 import SlideMenu from "../SlideMenu/SlideMenu.jsx";
 import styles from "./Header.module.css";
 
@@ -18,7 +17,6 @@ export default function Header() {
     const loginModal = useSelector(state => state.auth.loginModal);
     const user = useSelector(state => state.auth.user);
     const [avatar, setAvatar] = useState("https://avatarfiles.alphacoders.com/377/thumb-1920-377617.png");
-    const [value, setValue] = useState("");
 
     async function logOut() {
         try {
@@ -72,16 +70,6 @@ export default function Header() {
 
             </div>
 <div className={styles.right}>
-            <div className={styles.center}>
-                <SearchForm
-                    value={value}
-                    setValue={setValue}
-                    onSubmit={() => navigate(`/search/?query=${encodeURIComponent(value)}`)}
-                    inputClass={styles.searchInput}
-                    buttonClass={styles.searchButton}
-                />
-            </div>
-
             <div className={styles.userSection}>
                 <div className={styles.buttons}>
                     {!user && <Button className={styles.headerButton} onChange={() => dispatch(showLoginModal(true))}>Sign IN</Button>}
