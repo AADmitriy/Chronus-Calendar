@@ -1,0 +1,209 @@
+.page_wrapper {
+    background: white;
+    color: #3c4043;
+    min-height: 100vh;
+    padding-bottom: 3rem;
+}
+
+.event_types_topbar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 3rem;
+    padding-block: 1rem;
+    margin-bottom: 3rem;
+    background: transparent;
+    border-bottom: solid 2px black;
+}
+
+.event_type {
+    width: 100px;
+    height: 70px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: .5rem;
+    background-color: transparent;
+    border-radius: 5px;
+    
+}
+
+.event_type:hover {
+    cursor: pointer;
+    background-color: rgba(220, 220, 220, 0.337);
+}
+
+.event_type_icon svg {
+    fill: black;
+}
+
+.active_event_type {
+    color: #0b57d0;
+}
+
+.active_event_type .event_type_icon svg {
+    fill: #0b57d0;
+}
+
+.event_type_name {
+    text-transform: capitalize;
+}
+
+.event_form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: start;
+    margin-inline: 10%;
+}
+
+.title_input_wrapper {
+    width: 100%;
+    display: flex;
+    justify-content: start;
+}
+
+.title_input_wrapper input {
+    width: 100%;
+    font-size: 1.8rem;
+    margin: 0;
+    border: none;
+    border-bottom: solid 1px gainsboro;
+    background: transparent;
+    color: black;
+    outline: none;
+    margin-bottom: .4rem;
+}
+
+.title_input_wrapper input:focus {
+    border-bottom: solid 2.5px #0b57d0;
+}
+
+/* For most modern browsers (Chrome, Firefox, Opera, Edge) */
+.title_input_wrapper input::placeholder {
+    color: #c1c6cb;
+    opacity: 1;
+}
+  
+/* For older Internet Explorer (IE 10-11) */
+.title_input_wrapper input:-ms-input-placeholder {
+    color: #c1c6cb;
+}
+  
+/* For older Microsoft Edge (Edge 12-18) */
+.title_input_wrapper input::-ms-input-placeholder {
+    color: #c1c6cb;
+}
+
+.deadlilne_label,
+.guests_input_label,
+.description_label {
+    display: flex;
+    width: fit-content;
+    border-radius: 100px;
+    padding: .3rem .6rem;
+    margin-bottom: .5rem;
+    gap: 1rem;
+    font-size: 1.2em;
+    font-weight: bold;
+    align-items: center;
+    justify-content: start;
+    transition: cubic-bezier(0.075, 0.82, 0.165, 1);
+}
+
+.deadlilne_label:hover,
+.guests_input_label:hover,
+.description_label:hover {
+    background-color: #dadce0;
+}
+
+.active_deadline_label svg,
+.active_guests_input_label svg,
+.active_description_label svg {
+    transform: rotate(180deg);
+}
+
+
+.description_input_wrapper {
+    width: 100%;
+}
+
+.description_input_wrapper textarea {
+    width: 100%;
+    font-size: 14px;
+    font-family: inherit;
+    border: 1px solid #dadce0;
+    border-radius: 4px;
+    padding: 8px 12px;
+    outline: none;
+    resize: vertical;
+    color: #3c4043;
+}
+
+.description_input_wrapper textarea:focus {
+    border-color: #1a73e8;
+}
+
+
+.deadline_input_wrapper,
+.date_time_input_wrapper {
+    width: 100%;
+    /* padding-left: 3rem; */
+    margin-block: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.time_selectors_container {
+    display: flex;
+    gap: .5rem;
+    align-items: center;
+}
+
+.time_selector_wrapper {
+    /* margin-block: .5rem; */
+}
+
+.deadline_input,
+.datetime_input {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    justify-content: start;
+    min-height: 50px;
+}
+
+.guests_input_wrapper {
+    width: 100%;
+    margin-top: 1rem;
+}
+
+.guests_search {
+    width: 220px;
+    font-size: 1em;
+    outline: none;
+    border: none;
+    border-radius: 5px;
+    padding: 8px;
+    background: #dde3ea;
+    color: black;
+}
+
+.guests_search:hover {
+    background: #c6ccd3;
+}
+
+.guests_search:focus {
+    background: #c6ccd3;
+    border-bottom: solid 3px #0b57d0;
+}
+
+.save_button_wrapper {
+    width: 100%;
+    margin-top: 2.5rem;
+}
+
+.save_button_wrapper button {
+    background-color: #dde3ea;
+}

@@ -1,0 +1,21 @@
+.daylong_option {
+    display: flex;
+    flex-direction: row;
+    justify-content: start;
+    align-items: center;
+    gap: 15px;
+    width: fit-content;
+}
+
+.daylong_checkbox {
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.daylong_checkbox input {
+    width: 20px;
+    height: 20px;
+}

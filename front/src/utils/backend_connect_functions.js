@@ -2,9 +2,19 @@ import { calculate_height_and_y } from './slot_position_functions'
 
 import {
     fetchCalendarEvents,
+    createNewEvent,
     updateExistingEvent
 } from "../store/calendarSlice";
 
+
+export function convert_time_to_backend_format(date, time) {
+    const formatedDate = new Date(date);
+    const hours = Math.floor(time / 60);
+    const mins = time % 60;
+    formatedDate.setHours(hours, mins, 0, 0);
+
+    return formatedDate.toISOString()
+}
 
 export function convert_event_to_backend_format(event) {
     // Convert frontend event to backend format
@@ -117,5 +127,39 @@ export async function update_event(event, dispatch, currentCalendarId) {
     catch (error) {
         console.error('Failed to update event:', error);
         alert("Failed to update event. Please try again.");
+    }
+}
+
+
+export async function create_event(event, dispatch, currentCalendarId) {
+
+    console.log('[create_event] called! currentCalendarId:', currentCalendarId, 
+                'event to create:', event);
+    
+    // Save to backend
+    if (currentCalendarId && event) {
+        try {
+            console.log('[create_event] Saving event to calendar:', currentCalendarId);
+            console.log('[create_event] Event data to save:', event);
+            
+            // Wait for backend save to complete
+            const result = await dispatch(createNewEvent({ 
+                calendarId: currentCalendarId, 
+                event 
+            })).unwrap();
+            
+            console.log('[create_event] Event saved successfully:', result);
+            
+            // Refetch events to ensure we have the latest data from backend
+            console.log('[create_event] Refetching events after save...');
+            dispatch(fetchCalendarEvents(currentCalendarId));
+        } catch (error) {
+            // eslint-disable-next-line no-console
+            console.error("[create_event] Failed to save event:", error);
+            alert("Failed to save event. Please try again.");
+        }
+    } 
+    else {
+        console.log('[create_event] Cannot save: no calendar selected or no event in creation');
     }
 }

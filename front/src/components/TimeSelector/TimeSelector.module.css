@@ -1,0 +1,77 @@
+.time_selector {
+    position: relative;
+    min-width: 80px;
+}
+
+.time_selector button {
+    width: 100%;
+    background-color: #dde3ea;
+    border: none;
+    outline: none;
+    border-radius: 4px;
+    padding: 8px;
+    font-weight: normal;
+}
+
+.time_selector button:hover {
+    background-color: #c6ccd3;
+}
+  
+.time_selector_focus button {
+    background-color: #c6ccd3;
+    border-bottom: solid 4px #2564cb;
+}
+
+.time_options {
+    color: #444746;
+    position: absolute;
+    top: 45px;
+    max-height: 200px;
+    width: 180px;
+    overflow-y: scroll;
+    scrollbar-color: white;
+    z-index: 10;
+    box-shadow: 0 4px 5px 0 rgba(0, 0, 0, .14), 0 1px 10px 0 rgba(0, 0, 0, .12), 0 2px 4px -1px rgba(0, 0, 0, .2);
+}
+
+.time_options > * {
+    background-color: white;
+    border: none;
+    outline: none;
+    height: 40px;
+    min-width: 150px;
+    padding: 0 15px;
+    line-height: 40px;
+}
+
+.time_options > *:hover {
+    background-color: #dde3ea;
+}
+
+.time_selector {
+    scrollbar-color: #dde3ea white;
+}
+
+/* For Chrome, Edge, Safari */
+.time_selector::-webkit-scrollbar {
+    background-color: white;
+}
+  
+.time_selector::-webkit-scrollbar-thumb {
+    background-color: white;
+}
+  
+.time_selector::-webkit-scrollbar-track {
+    background-color: white;
+}
+
+.time_options::-webkit-scrollbar-button {
+    display: none;
+    width: 0;
+    height: 0;
+}
+
+.time_options::-moz-scrollbar-button {
+    width: 0;
+    height: 0;
+}

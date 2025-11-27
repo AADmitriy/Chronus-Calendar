@@ -14,6 +14,7 @@ import Footer from "./components/Futer/Footer.jsx";
 import DayCalendarPage from './pages/DayCalendar/DayCalendar';
 import WeekCalendarPage from './pages/WeekCalendar/WeekCalendarPage';
 import PasswordRecoveryPage from './pages/PasswordRecoveryPage/PasswordRecoveryPage.jsx';
+import EventCreatePage from './pages/EventCreatePage/EventCreatePage';
 
 
 
@@ -34,6 +35,7 @@ function App(){
                         <Route path="/search" element={<SearchPage />} />
                         <Route path="/question/:id" element={<QuestionPage />} />
                         <Route path="/calendar" element={<DayCalendarPage />} />
+                        <Route path="/event_create" element={<EventCreatePage/>} />
                         <Route path="/week_calendar" element={<WeekCalendarPage />} />
                     </Routes>
                 </main>
