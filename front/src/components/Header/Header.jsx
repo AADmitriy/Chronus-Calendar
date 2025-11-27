@@ -57,28 +57,20 @@ export default function Header() {
     return (
         <header className={styles.header}>
             <div className={styles.left}>
-                <h2 className={styles.title}>Innovation Campus Q&A</h2>
-
-
                 <div className={styles.menu}>
-                    <span className={styles.home} onClick={() => navigate("/")}>
-                        🏠
-                    </span>
                     <SlideMenu navigate={navigate}></SlideMenu>
                 </div>
-
-
             </div>
 <div className={styles.right}>
             <div className={styles.userSection}>
+                <div className={styles.user} onClick={goToProfile}>
+                    <img src={avatar} alt="User avatar" className={styles.avatar}/>
+                    <h5 className={styles.username}>{user ? (user.full_name || user.login || "User") : "Not Authorized"}</h5>
+                </div>
                 <div className={styles.buttons}>
                     {!user && <Button className={styles.headerButton} onChange={() => dispatch(showLoginModal(true))}>Sign IN</Button>}
                     {!user && <Button className={styles.headerButton} onChange={goToRegistration}>Sign UP</Button>}
                     {user && <Button className={styles.headerButton} onChange={logOut}>Sign OUT</Button>}
-                </div>
-                <div className={styles.user} onClick={goToProfile}>
-                    <img src={avatar} alt="User avatar" className={styles.avatar}/>
-                    <h5 className={styles.username}>{user ? (user.full_name || user.login || "User") : "Not Authorized"}</h5>
                 </div>
             </div>
 </div>
