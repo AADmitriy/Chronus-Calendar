@@ -1,7 +1,8 @@
 .overlay {
     position: fixed;
     inset: 0;
-    background: rgba(0,0,0,0.0);
+    background: rgba(0, 13, 26, 0.85);
+    backdrop-filter: blur(4px);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -9,14 +10,16 @@
 }
   
 .popup {
-    background: #f0f4f9;
-    color: #1f1f1f;
+    background: #0d2137;
+    border: 1px solid #1a3a52;
+    color: #e8f0f7;
     padding: 0;
     border-radius: 10px;
     /* width: 260px; */
     width: 448px;
     display: flex;
     flex-direction: column;
+    box-shadow: 0 8px 24px rgba(0, 30, 63, 0.8);
 }
 
 .popup_buttons {
@@ -39,7 +42,7 @@
 }
 
 .popup_buttons button:hover {
-    background-color: #dde0e3;
+    background-color: #1a3a52;
 }
 
 .popup_buttons button svg {
@@ -60,21 +63,21 @@
     font-size: 1.375rem;
     margin: 0;
     border: none;
-    border-bottom: solid 1px gainsboro;
-    background: #f0f4f9;
-    color: #1f1f1f;
+    border-bottom: solid 1px #1a3a52;
+    background: transparent;
+    color: #e8f0f7;
     outline: none;
     margin-bottom: .4rem;
 }
 
 .popup_header_input:focus {
-    border-bottom: solid 2.5px #0b57d0;
+    border-bottom: solid 2.5px #1e90ff;
 }
 
 .popup_header_input::-ms-input-placeholder,
 .popup_header_input::-ms-input-placeholder,
 .popup_header_input::placeholder {
-    color: #707070;
+    color: #5a6f84;
 }
   
 .date_of_event {
@@ -90,21 +93,23 @@
 }
 
 .time_selector button {
-    background-color: #dde3ea;
-    border: none;
+    background-color: #243447;
+    border: 1px solid #1a3a52;
     outline: none;
     border-radius: 4px;
     padding: 8px;
     font-weight: normal;
+    color: #e8f0f7;
 }
 
 .time_selector button:hover {
-    background-color: #c6ccd3;
+    background-color: #1a3a52;
+    border-color: #3d5a7f;
 }
   
 .time_selector_focus button {
-    background-color: #c6ccd3;
-    border-bottom: solid 4px #2564cb;
+    background-color: #1a3a52;
+    border-bottom: solid 4px #1e90ff;
 }
 
 .time_options {
@@ -113,40 +118,44 @@
     max-height: 200px;
     width: 180px;
     overflow-y: scroll;
-    scrollbar-color: white;
+    scrollbar-color: #3d5a7f #0d2137;
     z-index: 10;
-    box-shadow: 0 4px 5px 0 rgba(0, 0, 0, .14), 0 1px 10px 0 rgba(0, 0, 0, .12), 0 2px 4px -1px rgba(0, 0, 0, .2);
+    box-shadow: 0 8px 24px rgba(0, 30, 63, 0.8);
+    background-color: #0d2137;
+    border: 1px solid #1a3a52;
+    border-radius: 4px;
 }
 
 .time_options > * {
-    background-color: white;
+    background-color: #0d2137;
     border: none;
     outline: none;
     height: 40px;
     min-width: 150px;
     padding: 0 15px;
     line-height: 40px;
+    color: #e8f0f7;
 }
 
 .time_options > *:hover {
-    background-color: #dde3ea;
+    background-color: #1a3a52;
 }
 
 .time_selector {
-    scrollbar-color: #dde3ea white;
+    scrollbar-color: #3d5a7f #0d2137;
 }
 
 /* For Chrome, Edge, Safari */
 .time_selector::-webkit-scrollbar {
-    background-color: white;
+    background-color: #0d2137;
 }
   
 .time_selector::-webkit-scrollbar-thumb {
-    background-color: white;
+    background-color: #3d5a7f;
 }
   
 .time_selector::-webkit-scrollbar-track {
-    background-color: white;
+    background-color: #0d2137;
 }
 
 .time_options::-webkit-scrollbar-button {
@@ -209,20 +218,20 @@
 }
 
 .popup_bottom_buttons .options_button {
-    color: #0b57d0;
+    color: #6bb3ff;
     margin-right: .8rem;
 }
 
 .popup_bottom_buttons .options_button:hover {
-    background-color: #dde0e3;
+    background-color: #1a3a52;
 }
 
 .popup_bottom_buttons .save_button {
-    background-color: #0b57d0;
+    background-color: #1e90ff;
     color: white;
 }
 
 .popup_bottom_buttons .save_button:hover {
-    background-color: #2564cb;
+    background-color: #4a9eff;
     transform: scale(1.005);
 }

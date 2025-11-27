@@ -1,7 +1,7 @@
 .month_day {
-    color: #444746;
-    border-right: solid 1px #dde3ea;
-    border-bottom: solid 1px #dde3ea;
+    color: #e8f0f7;
+    border-right: solid 1px #1a3a52;
+    border-bottom: solid 1px #1a3a52;
     display: flex;
     flex-direction: column;
     justify-content: start;
@@ -53,14 +53,14 @@
 
 .more_events_count {
     font-size: 9px;
-    color: #5f6368;
+    color: #b8d0e8;
     font-weight: 500;
     line-height: 1;
     margin-left: 2px;
 }
 
 .current_day {
-    background-color: #2e6cd0;
+    background-color: #1e90ff;
     border-radius: 100px;
     color: white;
 }
@@ -99,7 +99,7 @@
     z-index: 200;
     width: 98%;
     height: 24px;
-    color: black;
+    color: #e8f0f7;
     font-weight: bold;
     background-color: transparent;
     border-radius: 6px;
@@ -113,7 +113,7 @@
 }
 
 .more_events_btn:hover {
-    background-color:#dde3ea;
+    background-color:#1a3a52;
 }
 
 .more_events_btn:focus {

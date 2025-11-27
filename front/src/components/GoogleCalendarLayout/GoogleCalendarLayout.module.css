@@ -2,9 +2,9 @@
     display: flex;
     flex-direction: column;
     min-height: calc(100vh - 120px);
-    background-color: #ffffff;
+    background-color: #0d2137;
     font-family: 'Google Sans', 'Roboto', Arial, sans-serif;
-    color: #3c4043;
+    color: #e8f0f7;
 }
 
 .mainContainer {
@@ -16,6 +16,6 @@
 .calendarContent {
     flex: 1;
     overflow: auto;
-    background-color: #ffffff;
+    background-color: #0d2137;
 }
 

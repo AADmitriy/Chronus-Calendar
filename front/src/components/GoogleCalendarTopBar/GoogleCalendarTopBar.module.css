@@ -3,8 +3,8 @@
     align-items: center;
     justify-content: space-between;
     padding: 8px 16px;
-    border-bottom: 1px solid #dadce0;
-    background-color: #ffffff;
+    border-bottom: 1px solid #1a3a52;
+    background-color: #0d2137;
     min-height: 64px;
     position: relative;
     z-index: 300;
@@ -32,13 +32,13 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #5f6368;
+    color: #e8f0f7;
     transition: background-color 0.2s;
     padding: 8px;
 }
 
 .iconButton:hover {
-    background-color: #f1f3f4;
+    background-color: #1a3a52;
 }
 
 .icon {
@@ -64,26 +64,27 @@
 
 .logoText {
     font-size: 22px;
-    color: #5f6368;
+    color: #e8f0f7;
     font-weight: 400;
 }
 
 .todayButton {
     padding: 0 16px;
     height: 36px;
-    border: 1px solid #dadce0;
-    background-color: #ffffff;
+    border: 1px solid #1a3a52;
+    background-color: #243447;
     border-radius: 4px;
     font-size: 14px;
     font-weight: 500;
-    color: #3c4043;
+    color: #e8f0f7;
     cursor: pointer;
     transition: background-color 0.2s, box-shadow 0.2s;
 }
 
 .todayButton:hover {
-    background-color: #f8f9fa;
-    box-shadow: 0 1px 2px 0 rgba(60, 64, 67, 0.3), 0 1px 3px 1px rgba(60, 64, 67, 0.15);
+    background-color: #1a3a52;
+    border-color: #3d5a7f;
+    box-shadow: 0 2px 4px rgba(30, 144, 255, 0.2);
 }
 
 .navigation {
@@ -101,19 +102,19 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #5f6368;
+    color: #e8f0f7;
     transition: background-color 0.2s;
     padding: 6px;
 }
 
 .navButton:hover {
-    background-color: #f1f3f4;
+    background-color: #1a3a52;
 }
 
 .dateDisplay {
     font-size: 22px;
     font-weight: 400;
-    color: #3c4043;
+    color: #e8f0f7;
     margin: 0;
 }
 
@@ -125,12 +126,12 @@
 .viewButton {
     padding: 0 12px 0 16px;
     height: 36px;
-    border: 1px solid #dadce0;
-    background-color: #ffffff;
+    border: 1px solid #1a3a52;
+    background-color: #243447;
     border-radius: 4px;
     font-size: 14px;
     font-weight: 500;
-    color: #3c4043;
+    color: #e8f0f7;
     cursor: pointer;
     display: flex;
     align-items: center;
@@ -139,8 +140,9 @@
 }
 
 .viewButton:hover {
-    background-color: #f8f9fa;
-    box-shadow: 0 1px 2px 0 rgba(60, 64, 67, 0.3), 0 1px 3px 1px rgba(60, 64, 67, 0.15);
+    background-color: #1a3a52;
+    border-color: #3d5a7f;
+    box-shadow: 0 2px 4px rgba(30, 144, 255, 0.2);
 }
 
 .dropdownIcon {
@@ -152,9 +154,10 @@
     position: absolute;
     top: calc(100% + 4px);
     right: 0;
-    background-color: #ffffff;
+    background-color: #0d2137;
+    border: 1px solid #1a3a52;
     border-radius: 8px;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 8px 24px rgba(0, 30, 63, 0.8);
     min-width: 120px;
     overflow: hidden;
     z-index: 1000;
@@ -164,17 +167,17 @@
     padding: 12px 16px;
     cursor: pointer;
     font-size: 14px;
-    color: #3c4043;
+    color: #e8f0f7;
     transition: background-color 0.2s;
 }
 
 .viewOption:hover {
-    background-color: #f1f3f4;
+    background-color: #1a3a52;
 }
 
 .viewOptionActive {
-    background-color: #e8f0fe;
-    color: #1967d2;
+    background-color: #243447;
+    color: #1e90ff;
 }
 
 .profileButton {
@@ -190,7 +193,7 @@
     width: 40px;
     height: 40px;
     border-radius: 50%;
-    background-color: #1a73e8;
+    background-color: #1e90ff;
     color: white;
     display: flex;
     align-items: center;

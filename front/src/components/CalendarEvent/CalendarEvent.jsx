@@ -31,6 +31,11 @@ export default function CalendarEvent({event, setEvents, setPopupEvent, calendar
         change_event(event, {"isPopupOpen": true})
     
         event.isPopupOpen = true;
+        // Store click position for popup positioning
+        event.popupPosition = {
+            x: e.clientX,
+            y: e.clientY
+        };
         setPopupEvent(event);
     }
 

@@ -59,7 +59,7 @@
 
 .day_label::after {
     content: "";
-    border-bottom: #dde3ea 1px solid;
+    border-bottom: #1a3a52 1px solid;
     position: absolute;
     bottom: 0;
     width: 100%;
@@ -77,7 +77,7 @@
 }
 
 .day_of_week {
-    color: #dde3ea;
+    color: #b8d0e8;
     font-size: 11px;
     font-weight: 500;
     letter-spacing: .8px;
@@ -113,7 +113,7 @@
 
 .holiday_more {
     font-size: 0.7rem;
-    color: #5f6368;
+    color: #b8d0e8;
 }
 
 .day_grid_row {
@@ -124,7 +124,7 @@
 
 .day_grid_row::after {
     content: "";
-    border-bottom: #dde3ea 1px solid;
+    border-bottom: #1a3a52 1px solid;
     position: absolute;
     width: 100%;
     height: var(--time-slot_height);

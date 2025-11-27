@@ -7,7 +7,7 @@
 .week_calendar > *::after {
     content: "";
     height: 96%;
-    border-right: solid 1px #dde3ea;
+    border-right: solid 1px #1a3a52;
     position: absolute;
     bottom: 0;
     right:0;

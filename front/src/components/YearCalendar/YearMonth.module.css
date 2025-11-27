@@ -1,25 +1,26 @@
 .year_month_container {
     display: flex;
     flex-direction: column;
-    border: 1px solid #e8eaed;
+    border: 1px solid #1a3a52;
     border-radius: 8px;
     overflow: hidden;
-    background-color: white;
+    background-color: #0d2137;
     min-height: 0;
     transition: box-shadow 0.2s ease;
 }
 
 .year_month_container:hover {
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 2px 8px rgba(30, 144, 255, 0.2);
+    border-color: #3d5a7f;
 }
 
 .month_header {
-    background-color: #f8f9fa;
+    background-color: #102a43;
     padding: 10px 12px;
     font-weight: 500;
     font-size: 13px;
-    color: #3c4043;
-    border-bottom: 1px solid #e8eaed;
+    color: #e8f0f7;
+    border-bottom: 1px solid #1a3a52;
     text-align: center;
     flex-shrink: 0;
     letter-spacing: 0.3px;
@@ -45,7 +46,7 @@
     text-align: center;
     font-size: 11px;
     font-weight: 500;
-    color: #5f6368;
+    color: #b8d0e8;
     padding: 4px 0;
     -webkit-user-select: none;
     -moz-user-select: none;
@@ -80,7 +81,7 @@
 }
 
 .year_day:hover {
-    background-color: #f1f3f4;
+    background-color: #1a3a52;
 }
 
 .year_day.other_month {
@@ -88,7 +89,7 @@
 }
 
 .year_day.today .day_number {
-    background-color: #1a73e8;
+    background-color: #1e90ff;
     color: white;
     border-radius: 50%;
     width: 24px;
@@ -97,13 +98,13 @@
     align-items: center;
     justify-content: center;
     font-weight: 600;
-    box-shadow: 0 0 0 1px rgba(26, 115, 232, 0.2);
+    box-shadow: 0 0 0 1px rgba(30, 144, 255, 0.3);
 }
 
 .day_number {
     font-size: 12px;
     font-weight: 400;
-    color: #3c4043;
+    color: #e8f0f7;
     line-height: 1.2;
     padding: 2px;
     min-width: 20px;
@@ -111,7 +112,7 @@
 }
 
 .year_day.other_month .day_number {
-    color: #9aa0a6;
+    color: #5a6f84;
 }
 
 .event_indicators {
@@ -134,7 +135,7 @@
 
 .more_events {
     font-size: 9px;
-    color: #5f6368;
+    color: #b8d0e8;
     font-weight: 500;
     line-height: 1;
     margin-left: 2px;

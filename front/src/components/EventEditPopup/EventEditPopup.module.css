@@ -5,7 +5,8 @@
     left: 0;
     right: 0;
     bottom: 0;
-    background-color: rgba(0, 0, 0, 0.5);
+    background-color: rgba(0, 13, 26, 0.85);
+    backdrop-filter: blur(4px);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -13,12 +14,13 @@
 }
 
 .popup {
-    background-color: white;
+    background-color: #0d2137;
+    border: 1px solid #1a3a52;
     border-radius: 8px;
     padding: 24px;
     width: 540px;
     max-width: 90%;
-    box-shadow: 0 24px 38px rgba(0, 0, 0, 0.14), 0 9px 46px rgba(0, 0, 0, 0.12), 0 11px 15px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 8px 24px rgba(0, 30, 63, 0.8);
 }
 
 .popup_buttons {
@@ -41,13 +43,13 @@
 }
 
 .popup_buttons button:hover {
-    background-color: #f1f3f4;
+    background-color: #1a3a52;
 }
 
 .popup_buttons button svg {
     width: 24px;
     height: 24px;
-    fill: #5f6368;
+    fill: #e8f0f7;
 }
 
 .popup_text_info {
@@ -63,20 +65,21 @@
     font-size: 22px;
     font-weight: 400;
     border: none;
-    border-bottom: 1px solid #dadce0;
+    border-bottom: 1px solid #1a3a52;
     padding: 8px 0;
     margin-bottom: 8px;
     outline: none;
-    color: #3c4043;
+    color: #e8f0f7;
+    background-color: transparent;
 }
 
 .popup_header_input:focus {
-    border-bottom-color: #1a73e8;
+    border-bottom-color: #1e90ff;
 }
 
 .date_of_event {
     font-size: 14px;
-    color: #5f6368;
+    color: #b8d0e8;
     display: flex;
     gap: 5px;
     align-items: center;
@@ -93,23 +96,23 @@
 
 .date_input {
     padding: 6px 8px;
-    border: 1px solid #dadce0;
+    border: 1px solid #1a3a52;
     border-radius: 4px;
     font-size: 14px;
-    color: #3c4043;
-    background-color: white;
+    color: #e8f0f7;
+    background-color: #243447;
     cursor: pointer;
     outline: none;
 }
 
 .date_input:focus {
-    border-color: #1a73e8;
+    border-color: #1e90ff;
     border-width: 2px;
 }
 
 .date_display {
     font-size: 14px;
-    color: #5f6368;
+    color: #b8d0e8;
 }
 
 .time_selector {
@@ -117,24 +120,25 @@
 }
 
 .time_selector button {
-    background-color: #dde3ea;
-    border: none;
+    background-color: #243447;
+    border: 1px solid #1a3a52;
     outline: none;
     border-radius: 4px;
     padding: 8px;
     font-weight: normal;
     cursor: pointer;
     font-size: 14px;
-    color: #3c4043;
+    color: #e8f0f7;
 }
 
 .time_selector button:hover {
-    background-color: #c6ccd3;
+    background-color: #1a3a52;
+    border-color: #3d5a7f;
 }
 
 .time_selector_focus button {
-    background-color: #c6ccd3;
-    border-bottom: solid 4px #2564cb;
+    background-color: #1a3a52;
+    border-bottom: solid 4px #1e90ff;
 }
 
 .time_options {
@@ -143,14 +147,16 @@
     max-height: 200px;
     width: 180px;
     overflow-y: scroll;
-    scrollbar-color: white;
+    scrollbar-color: #3d5a7f #0d2137;
     z-index: 10;
-    box-shadow: 0 4px 5px 0 rgba(0, 0, 0, .14), 0 1px 10px 0 rgba(0, 0, 0, .12), 0 2px 4px -1px rgba(0, 0, 0, .2);
-    background-color: white;
+    box-shadow: 0 8px 24px rgba(0, 30, 63, 0.8);
+    background-color: #0d2137;
+    border: 1px solid #1a3a52;
+    border-radius: 4px;
 }
 
 .time_options > * {
-    background-color: white;
+    background-color: #0d2137;
     border: none;
     outline: none;
     height: 40px;
@@ -158,10 +164,11 @@
     padding: 0 15px;
     line-height: 40px;
     cursor: pointer;
+    color: #e8f0f7;
 }
 
 .time_options > *:hover {
-    background-color: #dde3ea;
+    background-color: #1a3a52;
 }
 
 .time_range_separator {
@@ -170,7 +177,7 @@
 }
 
 .time_range_separator span {
-    color: #5f6368;
+    color: #b8d0e8;
 }
 
 .description_section {
@@ -181,16 +188,17 @@
     width: 100%;
     font-size: 14px;
     font-family: inherit;
-    border: 1px solid #dadce0;
+    border: 1px solid #1a3a52;
     border-radius: 4px;
     padding: 8px 12px;
     outline: none;
     resize: vertical;
-    color: #3c4043;
+    color: #e8f0f7;
+    background-color: #243447;
 }
 
 .description_input:focus {
-    border-color: #1a73e8;
+    border-color: #1e90ff;
 }
 
 .event_participants {
@@ -198,14 +206,14 @@
     align-items: center;
     gap: 12px;
     padding: 12px 0;
-    color: #5f6368;
+    color: #b8d0e8;
     font-size: 14px;
 }
 
 .event_participants svg {
     width: 20px;
     height: 20px;
-    fill: #5f6368;
+    fill: #b8d0e8;
 }
 
 .popup_bottom_buttons {
@@ -216,25 +224,25 @@
 
 .delete_button {
     padding: 10px 24px;
-    border: none;
-    background-color: #fff;
-    color: #d32f2f;
-    border: 1px solid #dadce0;
+    border: 1px solid #1a3a52;
+    background-color: transparent;
+    color: #ff6b6b;
     border-radius: 4px;
     cursor: pointer;
     font-size: 14px;
     font-weight: 500;
-    transition: background-color 0.2s;
+    transition: all 0.2s;
 }
 
 .delete_button:hover {
-    background-color: #fce8e6;
+    background-color: rgba(255, 107, 107, 0.2);
+    border-color: #ff6b6b;
 }
 
 .save_button {
     padding: 10px 24px;
     border: none;
-    background-color: #1a73e8;
+    background-color: #1e90ff;
     color: white;
     border-radius: 4px;
     cursor: pointer;
@@ -244,6 +252,6 @@
 }
 
 .save_button:hover {
-    background-color: #1765cc;
+    background-color: #4a9eff;
 }
 

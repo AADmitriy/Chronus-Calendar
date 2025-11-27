@@ -4,7 +4,8 @@
     left: 0;
     right: 0;
     bottom: 0;
-    background-color: rgba(0, 0, 0, 0.5);
+    background-color: rgba(0, 13, 26, 0.85);
+    backdrop-filter: blur(4px);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -12,11 +13,12 @@
 }
 
 .popup {
-    background-color: white;
+    background-color: #0d2137;
+    border: 1px solid #1a3a52;
     border-radius: 8px;
     width: 500px;
     max-width: 90%;
-    box-shadow: 0 24px 38px rgba(0, 0, 0, 0.14), 0 9px 46px rgba(0, 0, 0, 0.12), 0 11px 15px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 8px 24px rgba(0, 30, 63, 0.8);
     overflow: hidden;
 }
 
@@ -25,13 +27,13 @@
     justify-content: space-between;
     align-items: center;
     padding: 24px 24px 16px;
-    border-bottom: 1px solid #dadce0;
+    border-bottom: 1px solid #1a3a52;
 }
 
 .title {
     font-size: 22px;
     font-weight: 400;
-    color: #3c4043;
+    color: #e8f0f7;
     margin: 0;
 }
 
@@ -48,13 +50,13 @@
 }
 
 .closeButton:hover {
-    background-color: #f1f3f4;
+    background-color: #1a3a52;
 }
 
 .closeButton svg {
     width: 24px;
     height: 24px;
-    fill: #5f6368;
+    fill: #e8f0f7;
 }
 
 .content {
@@ -73,41 +75,43 @@
     display: block;
     font-size: 14px;
     font-weight: 500;
-    color: #3c4043;
+    color: #e8f0f7;
     margin-bottom: 8px;
 }
 
 .input {
     width: 100%;
     font-size: 16px;
-    border: 1px solid #dadce0;
+    border: 1px solid #1a3a52;
     border-radius: 4px;
     padding: 12px;
     outline: none;
-    color: #3c4043;
+    color: #e8f0f7;
+    background-color: #243447;
     font-family: inherit;
     transition: border-color 0.2s;
 }
 
 .input:focus {
-    border-color: #1a73e8;
+    border-color: #1e90ff;
 }
 
 .textarea {
     width: 100%;
     font-size: 14px;
     font-family: inherit;
-    border: 1px solid #dadce0;
+    border: 1px solid #1a3a52;
     border-radius: 4px;
     padding: 12px;
     outline: none;
     resize: vertical;
-    color: #3c4043;
+    color: #e8f0f7;
+    background-color: #243447;
     transition: border-color 0.2s;
 }
 
 .textarea:focus {
-    border-color: #1a73e8;
+    border-color: #1e90ff;
 }
 
 .colorPicker {
@@ -131,8 +135,9 @@
 }
 
 .colorOptionActive {
-    border-color: #202124;
+    border-color: #1e90ff;
     transform: scale(1.15);
+    box-shadow: 0 0 0 2px rgba(30, 144, 255, 0.3);
 }
 
 .footer {
@@ -140,30 +145,31 @@
     justify-content: flex-end;
     gap: 12px;
     padding: 16px 24px;
-    border-top: 1px solid #dadce0;
-    background-color: #f8f9fa;
+    border-top: 1px solid #1a3a52;
+    background-color: #102a43;
 }
 
 .cancelButton {
     padding: 10px 24px;
-    border: none;
+    border: 1px solid #1a3a52;
     background-color: transparent;
-    color: #1a73e8;
+    color: #6bb3ff;
     border-radius: 4px;
     cursor: pointer;
     font-size: 14px;
     font-weight: 500;
-    transition: background-color 0.2s;
+    transition: all 0.2s;
 }
 
 .cancelButton:hover {
-    background-color: #e8f0fe;
+    background-color: #1a3a52;
+    border-color: #3d5a7f;
 }
 
 .createButton {
     padding: 10px 24px;
     border: none;
-    background-color: #1a73e8;
+    background-color: #1e90ff;
     color: white;
     border-radius: 4px;
     cursor: pointer;
@@ -173,6 +179,6 @@
 }
 
 .createButton:hover {
-    background-color: #1765cc;
+    background-color: #4a9eff;
 }
 
