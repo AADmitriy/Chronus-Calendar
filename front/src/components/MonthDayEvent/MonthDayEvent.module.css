@@ -4,17 +4,16 @@
     z-index: 200;
     width: 98%;
     height: 24px;
-    /* width: calc(98% - var(--event-padding) * 2); */
     background: rgba(51, 140, 255, 0.6);
     color: white;
     font-weight: bold;
     border-radius: 6px;
     padding: var(--event-padding);
     font-size: 12px;
-    -webkit-user-select: none; /* Safari */
-    -moz-user-select: none;    /* Firefox */
-    -ms-user-select: none;     /* IE 10+ */
-    user-select: none;         /* Standard syntax */
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
     display:flex;
     gap: 5px;
     overflow: hidden;

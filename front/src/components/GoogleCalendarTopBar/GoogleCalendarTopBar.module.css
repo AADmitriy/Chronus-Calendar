@@ -3,11 +3,12 @@
     align-items: center;
     justify-content: space-between;
     padding: 8px 16px;
-    border-bottom: 1px solid #1a3a52;
-    background-color: #0d2137;
+    border-bottom: 1px solid var(--border-color);
+    background-color: var(--bg-primary);
     min-height: 64px;
     position: relative;
     z-index: 300;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 
 .leftSection {
@@ -32,13 +33,13 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #e8f0f7;
+    color: var(--text-primary);
     transition: background-color 0.2s;
     padding: 8px;
 }
 
 .iconButton:hover {
-    background-color: #1a3a52;
+    background-color: var(--bg-tertiary);
 }
 
 .icon {
@@ -64,27 +65,27 @@
 
 .logoText {
     font-size: 22px;
-    color: #e8f0f7;
+    color: var(--text-primary);
     font-weight: 400;
 }
 
 .todayButton {
     padding: 0 16px;
     height: 36px;
-    border: 1px solid #1a3a52;
-    background-color: #243447;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-secondary);
     border-radius: 4px;
     font-size: 14px;
     font-weight: 500;
-    color: #e8f0f7;
+    color: var(--text-primary);
     cursor: pointer;
-    transition: background-color 0.2s, box-shadow 0.2s;
+    transition: background-color 0.2s, box-shadow 0.2s, border-color 0.2s;
 }
 
 .todayButton:hover {
-    background-color: #1a3a52;
-    border-color: #3d5a7f;
-    box-shadow: 0 2px 4px rgba(30, 144, 255, 0.2);
+    background-color: var(--bg-tertiary);
+    border-color: var(--accent-color);
+    box-shadow: 0 2px 4px rgba(59, 130, 246, 0.2);
 }
 
 .navigation {
@@ -102,19 +103,19 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #e8f0f7;
+    color: var(--text-primary);
     transition: background-color 0.2s;
     padding: 6px;
 }
 
 .navButton:hover {
-    background-color: #1a3a52;
+    background-color: var(--bg-tertiary);
 }
 
 .dateDisplay {
     font-size: 22px;
     font-weight: 400;
-    color: #e8f0f7;
+    color: var(--text-primary);
     margin: 0;
 }
 
@@ -126,23 +127,23 @@
 .viewButton {
     padding: 0 12px 0 16px;
     height: 36px;
-    border: 1px solid #1a3a52;
-    background-color: #243447;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-secondary);
     border-radius: 4px;
     font-size: 14px;
     font-weight: 500;
-    color: #e8f0f7;
+    color: var(--text-primary);
     cursor: pointer;
     display: flex;
     align-items: center;
     gap: 8px;
-    transition: background-color 0.2s, box-shadow 0.2s;
+    transition: background-color 0.2s, box-shadow 0.2s, border-color 0.2s;
 }
 
 .viewButton:hover {
-    background-color: #1a3a52;
-    border-color: #3d5a7f;
-    box-shadow: 0 2px 4px rgba(30, 144, 255, 0.2);
+    background-color: var(--bg-tertiary);
+    border-color: var(--accent-color);
+    box-shadow: 0 2px 4px rgba(59, 130, 246, 0.2);
 }
 
 .dropdownIcon {
@@ -154,30 +155,31 @@
     position: absolute;
     top: calc(100% + 4px);
     right: 0;
-    background-color: #0d2137;
-    border: 1px solid #1a3a52;
+    background-color: var(--bg-primary);
+    border: 1px solid var(--border-color);
     border-radius: 8px;
-    box-shadow: 0 8px 24px rgba(0, 30, 63, 0.8);
+    box-shadow: 0 8px 24px var(--shadow-color);
     min-width: 120px;
     overflow: hidden;
     z-index: 1000;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 
 .viewOption {
     padding: 12px 16px;
     cursor: pointer;
     font-size: 14px;
-    color: #e8f0f7;
+    color: var(--text-primary);
     transition: background-color 0.2s;
 }
 
 .viewOption:hover {
-    background-color: #1a3a52;
+    background-color: var(--bg-tertiary);
 }
 
 .viewOptionActive {
-    background-color: #243447;
-    color: #1e90ff;
+    background-color: var(--bg-secondary);
+    color: var(--accent-color);
 }
 
 .profileButton {
@@ -193,7 +195,7 @@
     width: 40px;
     height: 40px;
     border-radius: 50%;
-    background-color: #1e90ff;
+    background-color: var(--accent-color);
     color: white;
     display: flex;
     align-items: center;
@@ -201,5 +203,3 @@
     font-size: 16px;
     font-weight: 500;
 }
-
-

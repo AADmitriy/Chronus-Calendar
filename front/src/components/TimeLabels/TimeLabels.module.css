@@ -5,11 +5,10 @@
 
 .timezone {
     height: 48px;
-    color: #5a6f84;
+    color: var(--text-tertiary);
     font-size: .8rem;
     padding-right: 8px;
     text-align: right;
-    /* margin-top: 3.4rem; */
     margin-top: 72px;
     position: relative;
 }
@@ -27,7 +26,7 @@
 }
 
 .time_label {
-    color: #b8d0e8;
+    color: var(--text-secondary);
     font-size: .9rem;
     position: relative;
     height: var(--time-slot_height);
@@ -49,8 +48,9 @@
 .separator::after {
     content: "";
     height: 96%;
-    border-right: solid 1px #1a3a52;
+    border-right: solid 1px var(--border-color);
     position: absolute;
     bottom: 0;
     right: -8px;
+    transition: border-color 0.3s ease;
 }

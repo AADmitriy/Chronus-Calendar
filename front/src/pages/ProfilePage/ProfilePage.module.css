@@ -5,8 +5,9 @@
     padding: clamp(1.5rem, 4vw, 3rem);
     padding-bottom: clamp(4rem, 8vw, 6rem);
     font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
-    color: #e8f0f7;
-    background: linear-gradient(180deg, #1a2332 0%, #0f1620 100%);
+    color: var(--text-primary);
+    background: linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+    transition: background 0.3s ease, color 0.3s ease;
 }
 
 .profileContainer {
@@ -21,36 +22,32 @@
 .pageTitle {
     font-size: clamp(1.75rem, 4vw, 2.5rem);
     font-weight: 600;
-    color: #e8f0f7;
+    color: var(--accent-color);
     margin: 0;
     text-align: center;
-    background: linear-gradient(135deg, #4a9eff, #6bb3ff);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
 }
 
 .profileCard {
-    background: linear-gradient(145deg, #2d4a6f, #243447);
+    background: linear-gradient(145deg, var(--bg-tertiary), var(--bg-secondary));
     border-radius: 1rem;
-    border: 1px solid #3d5a7f;
+    border: 1px solid var(--border-color);
     padding: 2rem;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 8px 24px var(--shadow-color);
     transition: all 0.3s ease;
 }
 
 .profileCard:hover {
-    border-color: #4a9eff;
-    box-shadow: 0 12px 32px rgba(74, 158, 255, 0.15);
+    border-color: var(--accent-color);
+    box-shadow: 0 12px 32px rgba(59, 130, 246, 0.15);
 }
 
 .sectionTitle {
     font-size: 1.25rem;
     font-weight: 600;
-    color: #e8f0f7;
+    color: var(--text-primary);
     margin: 0 0 1.5rem 0;
     padding-bottom: 0.75rem;
-    border-bottom: 2px solid #3d5a7f;
+    border-bottom: 2px solid var(--border-color);
 }
 
 /* Avatar Section */
@@ -67,14 +64,14 @@
     height: 160px;
     border-radius: 50%;
     overflow: hidden;
-    border: 4px solid #4a9eff;
-    box-shadow: 0 8px 24px rgba(74, 158, 255, 0.4);
+    border: 4px solid var(--accent-color);
+    box-shadow: 0 8px 24px rgba(59, 130, 246, 0.4);
     transition: all 0.3s ease;
 }
 
 .avatarWrapper:hover {
     transform: scale(1.05);
-    box-shadow: 0 12px 32px rgba(74, 158, 255, 0.5);
+    box-shadow: 0 12px 32px rgba(59, 130, 246, 0.5);
 }
 
 .avatarImage {
@@ -113,8 +110,8 @@
     justify-content: space-between;
     padding: 1.25rem;
     border-radius: 0.75rem;
-    background: rgba(26, 58, 82, 0.3);
-    border: 1px solid #3d5a7f;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
     margin-bottom: 1rem;
     transition: all 0.3s ease;
 }
@@ -124,8 +121,8 @@
 }
 
 .profileField:hover {
-    background: rgba(26, 58, 82, 0.5);
-    border-color: #4a9eff;
+    background: var(--bg-tertiary);
+    border-color: var(--accent-color);
     transform: translateX(4px);
 }
 
@@ -138,7 +135,7 @@
 
 .fieldLabel {
     font-size: 0.85rem;
-    color: #9ab8d3;
+    color: var(--text-secondary);
     font-weight: 500;
     text-transform: uppercase;
     letter-spacing: 0.5px;
@@ -146,14 +143,14 @@
 
 .fieldValue {
     font-size: 1.1rem;
-    color: #e8f0f7;
+    color: var(--text-primary);
     font-weight: 500;
 }
 
 .readOnlyBadge {
     padding: 0.4rem 0.8rem;
-    background: rgba(90, 111, 132, 0.3);
-    color: #9ab8d3;
+    background: var(--bg-tertiary);
+    color: var(--text-secondary);
     border-radius: 0.5rem;
     font-size: 0.75rem;
     font-weight: 500;
@@ -165,9 +162,9 @@
 .editSection {
     margin-top: 1rem;
     padding: 1.5rem;
-    background: rgba(13, 33, 55, 0.4);
+    background: var(--bg-secondary);
     border-radius: 0.75rem;
-    border: 1px solid #1a3a52;
+    border: 1px solid var(--border-color);
     animation: slideDown 0.3s ease;
 }
 
@@ -187,7 +184,7 @@
     padding: 0.6rem 1.2rem;
     font-size: 0.9rem;
     border-radius: 8px;
-    background: linear-gradient(145deg, #4a9eff, #3d7ecf);
+    background: linear-gradient(145deg, var(--accent-color), var(--accent-hover));
     color: #fff;
     border: none;
     font-weight: 600;
@@ -197,9 +194,9 @@
 }
 
 .editBtn:hover:not(:disabled) {
-    background: linear-gradient(145deg, #6bb3ff, #4a9eff);
+    background: linear-gradient(145deg, var(--accent-hover), var(--accent-color));
     transform: translateY(-2px);
-    box-shadow: 0 6px 16px rgba(74, 158, 255, 0.4);
+    box-shadow: 0 6px 16px rgba(59, 130, 246, 0.4);
 }
 
 .editBtn:disabled {
@@ -211,7 +208,7 @@
     padding: 0.75rem 1.5rem;
     font-size: 1rem;
     border-radius: 8px;
-    background: linear-gradient(145deg, #4a9eff, #3d7ecf);
+    background: linear-gradient(145deg, var(--accent-color), var(--accent-hover));
     color: #fff;
     border: none;
     font-weight: 600;
@@ -224,9 +221,9 @@
 }
 
 .changePasswordBtn:hover {
-    background: linear-gradient(145deg, #6bb3ff, #4a9eff);
+    background: linear-gradient(145deg, var(--accent-hover), var(--accent-color));
     transform: translateY(-2px);
-    box-shadow: 0 6px 16px rgba(74, 158, 255, 0.4);
+    box-shadow: 0 6px 16px rgba(59, 130, 246, 0.4);
 }
 
 .actions {
@@ -239,7 +236,7 @@
 .saveBtn {
     padding: 0.75rem 1.5rem;
     border-radius: 8px;
-    background: linear-gradient(145deg, #4a9eff, #3d7ecf);
+    background: linear-gradient(145deg, var(--accent-color), var(--accent-hover));
     color: #fff;
     font-size: 0.95rem;
     border: none;
@@ -251,9 +248,9 @@
 }
 
 .saveBtn:hover:not(:disabled) {
-    background: linear-gradient(145deg, #6bb3ff, #4a9eff);
+    background: linear-gradient(145deg, var(--accent-hover), var(--accent-color));
     transform: translateY(-2px);
-    box-shadow: 0 6px 16px rgba(74, 158, 255, 0.5);
+    box-shadow: 0 6px 16px rgba(59, 130, 246, 0.5);
 }
 
 .saveBtn:disabled {
@@ -264,10 +261,10 @@
 .cancelBtn {
     padding: 0.75rem 1.5rem;
     border-radius: 8px;
-    background: linear-gradient(145deg, #5a6f84, #4a5f74);
-    color: #fff;
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
     font-size: 0.95rem;
-    border: none;
+    border: 1px solid var(--border-color);
     font-weight: 600;
     cursor: pointer;
     transition: all 0.3s ease;
@@ -276,7 +273,7 @@
 }
 
 .cancelBtn:hover {
-    background: linear-gradient(145deg, #6a7f94, #5a6f84);
+    background: var(--bg-secondary);
     transform: translateY(-2px);
 }
 

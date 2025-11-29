@@ -1,7 +1,7 @@
 .sidebar {
     width: 256px;
-    background-color: #0d2137;
-    border-right: 1px solid #1a3a52;
+    background-color: var(--bg-primary);
+    border-right: 1px solid var(--border-color);
     overflow-y: auto;
     padding: 8px 0;
     flex-shrink: 0;
@@ -9,6 +9,7 @@
     flex-direction: column;
     height: 100%;
     position: relative;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 
 .createButtonContainer {
@@ -21,22 +22,22 @@
     gap: 8px;
     padding: 0 24px;
     height: 56px;
-    border: 1px solid #1a3a52;
-    background: linear-gradient(145deg, #102a43, #0d2137);
+    border: 1px solid var(--border-color);
+    background: linear-gradient(145deg, var(--bg-tertiary), var(--bg-primary));
     border-radius: 28px;
-    box-shadow: 2px 2px 4px rgba(0, 13, 26, 0.6), -2px -2px 4px rgba(26, 58, 82, 0.3);
+    box-shadow: 2px 2px 4px var(--shadow-color), -2px -2px 4px var(--shadow-color);
     cursor: pointer;
     font-size: 14px;
     font-weight: 500;
-    color: #e8f0f7;
+    color: var(--text-primary);
     transition: all 0.3s ease-in-out;
     width: 100%;
 }
 
 .createButton:hover {
-    background: linear-gradient(145deg, #1a3a52, #102a43);
-    border-color: #1e90ff;
-    box-shadow: 0 4px 8px rgba(30, 144, 255, 0.3);
+    background: linear-gradient(145deg, var(--bg-tertiary), var(--bg-secondary));
+    border-color: var(--accent-color);
+    box-shadow: 0 4px 8px rgba(59, 130, 246, 0.3);
 }
 
 .plusIcon {
@@ -56,16 +57,17 @@
     display: flex;
     align-items: center;
     padding: 8px 12px;
-    background-color: #243447;
-    border: 1px solid #1a3a52;
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
     border-radius: 8px;
     gap: 8px;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 
 .searchIcon {
     width: 28px;
     height: 28px;
-    color: #b8d0e8;
+    color: var(--text-secondary);
     flex-shrink: 0;
 }
 
@@ -74,18 +76,19 @@
     background: none;
     outline: none;
     font-size: 14px;
-    color: #e8f0f7;
+    color: var(--text-primary);
     flex: 1;
 }
 
 .searchInput::placeholder {
-    color: #5a6f84;
+    color: var(--text-tertiary);
 }
 
 .section {
-    border-top: 1px solid #1a3a52;
+    border-top: 1px solid var(--border-color);
     padding: 8px 0;
     flex-shrink: 0;
+    transition: border-color 0.3s ease;
 }
 
 .sectionHeader {
@@ -105,13 +108,13 @@
 .sectionTitle {
     font-size: 14px;
     font-weight: 500;
-    color: #e8f0f7;
+    color: var(--text-primary);
 }
 
 .expandArrow {
     width: 28px;
     height: 28px;
-    color: #b8d0e8;
+    color: var(--text-secondary);
     transition: transform 0.2s;
     flex-shrink: 0;
 }
@@ -131,12 +134,12 @@
     justify-content: center;
     border-radius: 50%;
     transition: background-color 0.2s;
-    color: #b8d0e8;
+    color: var(--text-secondary);
     padding: 4px;
 }
 
 .addButton:hover {
-    background-color: #1a3a52;
+    background-color: var(--bg-tertiary);
 }
 
 .addIcon {
@@ -162,16 +165,16 @@
 }
 
 .calendarItem:hover {
-    background-color: #1a3a52;
+    background-color: var(--bg-tertiary);
 }
 
 .calendarItemActive {
-    background-color: #243447;
-    border-left: 3px solid #1e90ff;
+    background-color: var(--bg-secondary);
+    border-left: 3px solid var(--accent-color);
 }
 
 .calendarItemActive:hover {
-    background-color: #1a3a52;
+    background-color: var(--bg-tertiary);
 }
 
 .calendarCheckbox {
@@ -183,7 +186,7 @@
 
 .calendarName {
     font-size: 14px;
-    color: #e8f0f7;
+    color: var(--text-primary);
     flex: 1;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -193,7 +196,7 @@
 .emptyMessage {
     padding: 8px 24px;
     font-size: 13px;
-    color: #b8d0e8;
+    color: var(--text-secondary);
     font-style: italic;
 }
 
@@ -213,13 +216,13 @@
     justify-content: center;
     border-radius: 50%;
     transition: background-color 0.2s;
-    color: #b8d0e8;
+    color: var(--text-secondary);
     padding: 4px;
     flex-shrink: 0;
 }
 
 .menuButton:hover {
-    background-color: #1a3a52;
+    background-color: var(--bg-tertiary);
 }
 
 .menuIcon {
@@ -229,13 +232,14 @@
 
 .menuDropdown {
     position: fixed;
-    background-color: #0d2137;
-    border: 1px solid #1a3a52;
+    background-color: var(--bg-primary);
+    border: 1px solid var(--border-color);
     border-radius: 4px;
-    box-shadow: 0 8px 24px rgba(0, 30, 63, 0.8);
+    box-shadow: 0 8px 24px var(--shadow-color);
     z-index: 10000;
     min-width: 150px;
     overflow: hidden;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 
 .menuItem {
@@ -245,13 +249,11 @@
     background: none;
     text-align: left;
     font-size: 14px;
-    color: #e8f0f7;
+    color: var(--text-primary);
     cursor: pointer;
     transition: background-color 0.2s;
 }
 
 .menuItem:hover {
-    background-color: #1a3a52;
+    background-color: var(--bg-tertiary);
 }
-
-

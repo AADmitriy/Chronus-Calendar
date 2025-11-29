@@ -6,6 +6,7 @@ import usersReducer, {avatarListenerMiddleware} from "./userSlice";
 import likesReducer from './likeSlice';
 import commentReducer from "./commentSlice";
 import calendarReducer from "./calendarSlice";
+import themeReducer from "./themeSlice";
 import {authMiddleware} from "./middleware/authCheck.js";
 
 
@@ -18,7 +19,8 @@ export const store = configureStore({
         users: usersReducer,
         likes: likesReducer,
         comments: commentReducer,
-        calendar: calendarReducer
+        calendar: calendarReducer,
+        theme: themeReducer
     },
     middleware: (getDefaultMiddleware) =>
         getDefaultMiddleware({

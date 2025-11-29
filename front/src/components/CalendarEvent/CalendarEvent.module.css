@@ -3,7 +3,6 @@
     opacity: 1;
     z-index: 200;
     width: 98%;
-    /* width: calc(98% - var(--event-padding) * 2); */
     background: rgba(51, 140, 255, 0.6);
     color: white;
     font-weight: bold;
@@ -11,8 +10,8 @@
     padding: var(--event-padding);
     font-size: 12px;
     user-select: none;
-    -webkit-user-select: none; /* For Safari */
-    -ms-user-select: none;    /* For IE 10 and 11 */
+    -webkit-user-select: none;
+    -ms-user-select: none;
     display:flex;
     flex-direction: column;
 }

@@ -7,18 +7,19 @@
 }
   
 .popup {
-    background: #0d2137;
-    border: 1px solid #1a3a52;
-    color: #e8f0f7;
+    background: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
     padding: 0;
     border-radius: 10px;
     width: fit-content;
     min-width: 260px;
     display: flex;
     flex-direction: column;
-    box-shadow: 0 8px 24px rgba(0, 30, 63, 0.8);
+    box-shadow: 0 8px 24px var(--shadow-color);
     z-index: 2001;
     pointer-events: auto;
+    transition: background 0.3s ease, border-color 0.3s ease;
 }
 
 .popup_buttons {
@@ -38,11 +39,12 @@
     width: 40px;
     height: 40px;
     border-radius: 100px;
-    color: #e8f0f7;
+    color: var(--text-primary);
+    transition: background-color 0.2s;
 }
 
 .popup_buttons button:hover {
-    background-color: #1a3a52;
+    background-color: var(--bg-tertiary);
 }
 
 .popup_buttons button svg {
@@ -61,10 +63,12 @@
 .popup_header {
     font-size: 1.375rem;
     margin: 0;
+    color: var(--text-primary);
 }
 
 .date_of_event {
     font-size: .875rem;
+    color: var(--text-secondary);
 }
 
 .event_participants {

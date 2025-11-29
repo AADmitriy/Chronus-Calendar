@@ -1,16 +1,17 @@
 .month_day {
-    color: #e8f0f7;
-    border-right: solid 1px #1a3a52;
-    border-bottom: solid 1px #1a3a52;
+    color: var(--text-primary);
+    border-right: solid 1px var(--border-color);
+    border-bottom: solid 1px var(--border-color);
     display: flex;
     flex-direction: column;
     justify-content: start;
     align-items: center;
     position: relative;
-    -webkit-user-select: none; /* Safari */
-    -moz-user-select: none;    /* Firefox */
-    -ms-user-select: none;     /* IE 10+ */
-    user-select: none;         /* Standard syntax */
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    transition: border-color 0.3s ease, color 0.3s ease;
 }
 
 .day_header {
@@ -31,6 +32,7 @@
     box-sizing: border-box;
     font-size: 12px;
     font-weight: bold;
+    color: var(--text-primary);
 }
 
 .event_indicators {
@@ -53,14 +55,14 @@
 
 .more_events_count {
     font-size: 9px;
-    color: #b8d0e8;
+    color: var(--text-secondary);
     font-weight: 500;
     line-height: 1;
     margin-left: 2px;
 }
 
 .current_day {
-    background-color: #1e90ff;
+    background-color: var(--accent-color);
     border-radius: 100px;
     color: white;
 }
@@ -99,21 +101,22 @@
     z-index: 200;
     width: 98%;
     height: 24px;
-    color: #e8f0f7;
+    color: var(--text-primary);
     font-weight: bold;
     background-color: transparent;
     border-radius: 6px;
     padding: var(--event-padding);
     font-size: 12px;
-    -webkit-user-select: none; /* Safari */
-    -moz-user-select: none;    /* Firefox */
-    -ms-user-select: none;     /* IE 10+ */
-    user-select: none;         /* Standard syntax */
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
     display:flex;
+    transition: background-color 0.2s;
 }
 
 .more_events_btn:hover {
-    background-color:#1a3a52;
+    background-color: var(--bg-tertiary);
 }
 
 .more_events_btn:focus {

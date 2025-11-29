@@ -1,0 +1,126 @@
+.themeToggle {
+    background: transparent;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.themeToggle:hover {
+    transform: scale(1.05);
+}
+
+.themeToggle:focus {
+    outline: 2px solid #4a9eff;
+    outline-offset: 2px;
+    border-radius: 24px;
+}
+
+.toggleTrack {
+    position: relative;
+    width: 60px;
+    height: 32px;
+    border-radius: 16px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    padding: 4px;
+}
+
+.toggleTrack.dark {
+    background: linear-gradient(145deg, #2d4a6f, #243447);
+    border: 1px solid rgba(74, 158, 255, 0.3);
+}
+
+.toggleTrack.light {
+    background: linear-gradient(145deg, #e0e7ff, #cbd5f5);
+    border: 1px solid rgba(100, 116, 139, 0.3);
+}
+
+.toggleThumb {
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.dark .toggleThumb {
+    left: 4px;
+    background: linear-gradient(145deg, #1e3a5f, #243447);
+    color: #4a9eff;
+}
+
+.light .toggleThumb {
+    left: 32px;
+    background: linear-gradient(145deg, #fbbf24, #f59e0b);
+    color: #ffffff;
+}
+
+.icon {
+    width: 16px;
+    height: 16px;
+    transition: all 0.3s ease;
+}
+
+.themeToggle:hover .toggleThumb {
+    box-shadow: 0 4px 12px rgba(74, 158, 255, 0.4);
+}
+
+.themeToggle:active .toggleThumb {
+    transform: scale(0.95);
+}
+
+/* Responsive styles */
+@media (max-width: 768px) {
+    .toggleTrack {
+        width: 54px;
+        height: 28px;
+        border-radius: 14px;
+    }
+    
+    .toggleThumb {
+        width: 20px;
+        height: 20px;
+    }
+    
+    .light .toggleThumb {
+        left: 30px;
+    }
+    
+    .icon {
+        width: 14px;
+        height: 14px;
+    }
+}
+
+@media (max-width: 480px) {
+    .toggleTrack {
+        width: 50px;
+        height: 26px;
+        border-radius: 13px;
+    }
+    
+    .toggleThumb {
+        width: 18px;
+        height: 18px;
+    }
+    
+    .light .toggleThumb {
+        left: 28px;
+    }
+    
+    .icon {
+        width: 12px;
+        height: 12px;
+    }
+}
+

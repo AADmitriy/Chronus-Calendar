@@ -5,39 +5,46 @@
     left: 0;
     width: 100vw;
     height: 100vh;
-    background: rgba(0, 0, 0, 0.2);
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(4px);
     display: flex;
     justify-content: center;
     align-items: center;
     z-index: 1000;
 }
 
-
 .description-content {
     position: relative;
-    background: #222;
-    color: #fff;
+    background: var(--bg-secondary);
+    color: var(--text-primary);
     padding: 4rem;
     border-radius: 12px;
-    max-width: 40vw ;
+    max-width: 40vw;
     min-width: 25vw;
     max-height: 60vh;
     min-height: 2vh;
     overflow-y: auto;
-
-    white-space: pre-wrap;  /* сохраняет переносы и переносит длинные строки */
-    word-break: break-word;  /* разрывает слишком длинные слова */
-    overflow-wrap: break-word; /* дополнительная страховка для переноса */
+    white-space: pre-wrap;
+    word-break: break-word;
+    overflow-wrap: break-word;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 8px 24px var(--shadow-color);
+    transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
 }
 
 .close-button {
-    position: absolute;  /* привязка к description-content */
+    position: absolute;
     top: 8px;
     right: 8px;
     background: transparent;
     border: none;
-    color: #fff;
+    color: var(--text-primary);
     font-size: 1.5rem;
     cursor: pointer;
     line-height: 1;
+    transition: color 0.2s;
+}
+
+.close-button:hover {
+    color: var(--accent-color);
 }

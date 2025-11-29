@@ -1,18 +1,19 @@
 .question-page {
-    background-color: #0a1929;
-    color: #e3f2fd;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
     min-height: calc(100vh - 200px);
     padding: clamp(1rem, 3vw, 2rem);
     padding-bottom: clamp(4rem, 8vw, 6rem);
     font-family: Arial, sans-serif;
     flex: 1;
+    transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 .question-page__header {
     font-size: clamp(1.5rem, 4vw, 2rem);
     margin-bottom: 1.5rem;
     text-align: center;
-    color: #e3f2fd;
+    color: var(--text-primary);
 }
 
 .question-page__form {
@@ -25,9 +26,9 @@
 
 .question-page__title,
 .question-page__content {
-    background-color: #071320;
-    color: #e3f2fd;
-    border: 1px solid #1a3a52;
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
     border-radius: 6px;
     padding: 0.75rem;
     font-size: 1rem;
@@ -37,8 +38,8 @@
 .question-page__title:focus,
 .question-page__content:focus {
     outline: none;
-    border-color: #1e90ff;
-    box-shadow: 0 0 8px rgba(30, 144, 255, 0.5);
+    border-color: var(--accent-color);
+    box-shadow: 0 0 8px rgba(59, 130, 246, 0.5);
 }
 
 .question-page__title {
@@ -52,8 +53,8 @@
 
 /* категории с прокруткой */
 .question-page__categories {
-    background-color: #071320;
-    border: 1px solid #1a3a52;
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
     border-radius: 6px;
     padding: 0.5rem;
     height: 160px;
@@ -75,7 +76,7 @@
 }
 
 .category-option:hover {
-    background-color: #102a43;
+    background-color: var(--bg-tertiary);
 }
 
 .category-option input[type="checkbox"] {
@@ -83,30 +84,30 @@
     height: 18px;
     margin: 0;
     cursor: pointer;
-    accent-color: #1e90ff;
+    accent-color: var(--accent-color);
 }
 
 .category-option span {
-    color: #e3f2fd;
+    color: var(--text-primary);
     font-size: 1rem;
 }
 
 .question-page__submit {
-    background: linear-gradient(145deg, #1e90ff, #1a3a52);
+    background: linear-gradient(145deg, var(--accent-color), var(--accent-hover));
     color: #fff;
-    border: 1px solid #1a3a52;
+    border: 1px solid var(--border-color);
     padding: 0.9rem;
     font-size: 1rem;
     font-weight: 600;
     border-radius: 6px;
     cursor: pointer;
     transition: all 0.3s;
-    box-shadow: 2px 3px 8px rgba(0, 30, 63, 0.6);
+    box-shadow: 2px 3px 8px var(--shadow-color);
 }
 
 .question-page__submit:hover {
-    background: linear-gradient(145deg, #64b5f6, #1e90ff);
-    box-shadow: 2px 4px 12px rgba(30, 144, 255, 0.5);
+    background: linear-gradient(145deg, var(--accent-hover), var(--accent-color));
+    box-shadow: 2px 4px 12px rgba(59, 130, 246, 0.5);
     transform: translateY(-2px);
 }
 
@@ -121,23 +122,23 @@
 
 .question-page_buttons label {
     font-weight: 500;
-    color: #e3f2fd;
+    color: var(--text-primary);
     display: flex;
     align-items: center;
     gap: 6px;
 }
 
 .question-page_buttons input[type="checkbox"] {
-    accent-color: #1e90ff;
+    accent-color: var(--accent-color);
     width: 22px;
     height: 22px;
     cursor: pointer;
 }
 
 .question-page_buttons .clean-all {
-    background: linear-gradient(145deg, #102a43, #0d2137);
-    color: #e3f2fd;
-    border: 1px solid #1a3a52;
+    background: linear-gradient(145deg, var(--bg-tertiary), var(--bg-primary));
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
     padding: 8px 14px;
     border-radius: 6px;
     font-weight: 500;
@@ -146,7 +147,6 @@
 }
 
 .question-page_buttons .clean-all:hover {
-    background: linear-gradient(145deg, #1a3a52, #102a43);
-    border-color: #1e90ff;
+    background: linear-gradient(145deg, var(--bg-tertiary), var(--bg-secondary));
+    border-color: var(--accent-color);
 }
-

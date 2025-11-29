@@ -1,13 +1,13 @@
-
-
 .registration-page {
     display: flex;
     justify-content: center;
-    align-items: flex-start; /* форма прижата к верху */
-    padding-top: 4rem;      /* отступ от хедера */
+    align-items: flex-start;
+    padding-top: 4rem;
     padding-bottom: clamp(4rem, 8vw, 6rem);
     min-height: calc(100vh - 200px);
     font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-    color: #eee;
+    color: var(--text-primary);
     flex: 1;
+    background: var(--bg-primary);
+    transition: background 0.3s ease, color 0.3s ease;
 }

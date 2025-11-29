@@ -4,7 +4,7 @@
     left: 0;
     right: 0;
     bottom: 0;
-    background-color: rgba(0, 13, 26, 0.85);
+    background-color: rgba(0, 0, 0, 0.75);
     backdrop-filter: blur(4px);
     display: flex;
     justify-content: center;
@@ -13,16 +13,17 @@
 }
 
 .popup {
-    background-color: #0d2137;
-    border: 1px solid #1a3a52;
+    background-color: var(--bg-primary);
+    border: 1px solid var(--border-color);
     border-radius: 8px;
     width: 500px;
     max-width: 90%;
     max-height: 80vh;
-    box-shadow: 0 8px 24px rgba(0, 30, 63, 0.8);
+    box-shadow: 0 8px 24px var(--shadow-color);
     overflow: hidden;
     display: flex;
     flex-direction: column;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 
 .header {
@@ -30,13 +31,13 @@
     justify-content: space-between;
     align-items: center;
     padding: 24px 24px 16px;
-    border-bottom: 1px solid #1a3a52;
+    border-bottom: 1px solid var(--border-color);
 }
 
 .title {
     font-size: 22px;
     font-weight: 400;
-    color: #e8f0f7;
+    color: var(--text-primary);
     margin: 0;
 }
 
@@ -53,13 +54,13 @@
 }
 
 .closeButton:hover {
-    background-color: #1a3a52;
+    background-color: var(--bg-tertiary);
 }
 
 .closeButton svg {
     width: 24px;
     height: 24px;
-    fill: #e8f0f7;
+    fill: var(--text-primary);
 }
 
 .content {
@@ -76,7 +77,7 @@
     display: block;
     font-size: 14px;
     font-weight: 500;
-    color: #e8f0f7;
+    color: var(--text-primary);
     margin-bottom: 8px;
 }
 
@@ -91,25 +92,25 @@
     left: 12px;
     width: 20px;
     height: 20px;
-    fill: #b8d0e8;
+    fill: var(--text-secondary);
     pointer-events: none;
 }
 
 .input {
     width: 100%;
     font-size: 16px;
-    border: 1px solid #1a3a52;
+    border: 1px solid var(--border-color);
     border-radius: 4px;
     padding: 12px 12px 12px 44px;
     outline: none;
-    color: #e8f0f7;
-    background-color: #243447;
+    color: var(--text-primary);
+    background-color: var(--bg-secondary);
     font-family: inherit;
     transition: border-color 0.2s;
 }
 
 .input:focus {
-    border-color: #1e90ff;
+    border-color: var(--accent-color);
 }
 
 .loadingSpinner {
@@ -117,8 +118,8 @@
     right: 12px;
     width: 20px;
     height: 20px;
-    border: 2px solid #1a3a52;
-    border-top-color: #1e90ff;
+    border: 2px solid var(--border-color);
+    border-top-color: var(--accent-color);
     border-radius: 50%;
     animation: spin 0.6s linear infinite;
 }
@@ -142,7 +143,7 @@
 .emptyMessage {
     padding: 24px;
     text-align: center;
-    color: #b8d0e8;
+    color: var(--text-secondary);
     font-size: 14px;
 }
 
@@ -165,7 +166,7 @@
 }
 
 .userItem:hover {
-    background-color: #1a3a52;
+    background-color: var(--bg-tertiary);
 }
 
 .userAvatar {
@@ -174,7 +175,7 @@
     border-radius: 50%;
     overflow: hidden;
     flex-shrink: 0;
-    background-color: #243447;
+    background-color: var(--bg-secondary);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -194,7 +195,7 @@
     justify-content: center;
     font-size: 18px;
     font-weight: 500;
-    color: #6bb3ff;
+    color: var(--accent-color);
 }
 
 .userInfo {
@@ -205,7 +206,7 @@
 .userName {
     font-size: 14px;
     font-weight: 500;
-    color: #e8f0f7;
+    color: var(--text-primary);
     margin-bottom: 2px;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -214,7 +215,7 @@
 
 .userEmail {
     font-size: 12px;
-    color: #b8d0e8;
+    color: var(--text-secondary);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -225,15 +226,15 @@
     justify-content: flex-end;
     gap: 12px;
     padding: 16px 24px;
-    border-top: 1px solid #1a3a52;
-    background-color: #102a43;
+    border-top: 1px solid var(--border-color);
+    background-color: var(--bg-secondary);
 }
 
 .cancelButton {
     padding: 10px 24px;
-    border: 1px solid #1a3a52;
+    border: 1px solid var(--border-color);
     background-color: transparent;
-    color: #6bb3ff;
+    color: var(--accent-color);
     border-radius: 4px;
     cursor: pointer;
     font-size: 14px;
@@ -242,8 +243,8 @@
 }
 
 .cancelButton:hover {
-    background-color: #1a3a52;
-    border-color: #3d5a7f;
+    background-color: var(--bg-tertiary);
+    border-color: var(--accent-color);
 }
 
 .successMessage {
@@ -257,8 +258,8 @@
 }
 
 .userItemSelected {
-    background-color: #243447;
-    border: 1px solid #1e90ff;
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--accent-color);
 }
 
 .permissionSelector {
@@ -270,9 +271,9 @@
 
 .permissionButton {
     padding: 6px 12px;
-    border: 1px solid #1a3a52;
-    background-color: #243447;
-    color: #e8f0f7;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
     border-radius: 4px;
     cursor: pointer;
     font-size: 12px;
@@ -281,8 +282,8 @@
 }
 
 .permissionButton:hover:not(:disabled) {
-    background-color: #1a3a52;
-    border-color: #1e90ff;
+    background-color: var(--bg-tertiary);
+    border-color: var(--accent-color);
 }
 
 .permissionButton:disabled {
@@ -291,20 +292,20 @@
 }
 
 .permissionButtonActive {
-    background-color: #1e90ff;
+    background-color: var(--accent-color);
     color: white;
-    border-color: #1e90ff;
+    border-color: var(--accent-color);
 }
 
 .permissionButtonActive:hover:not(:disabled) {
-    background-color: #4a9eff;
+    background-color: var(--accent-hover);
 }
 
 .cancelButtonSmall {
     padding: 6px 12px;
     border: none;
     background-color: transparent;
-    color: #b8d0e8;
+    color: var(--text-secondary);
     border-radius: 4px;
     cursor: pointer;
     font-size: 12px;
@@ -313,11 +314,10 @@
 }
 
 .cancelButtonSmall:hover:not(:disabled) {
-    background-color: #1a3a52;
+    background-color: var(--bg-tertiary);
 }
 
 .cancelButtonSmall:disabled {
     opacity: 0.6;
     cursor: not-allowed;
 }
-

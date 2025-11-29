@@ -5,7 +5,7 @@
     left: 0;
     right: 0;
     bottom: 0;
-    background-color: rgba(0, 13, 26, 0.85);
+    background-color: rgba(0, 0, 0, 0.75);
     backdrop-filter: blur(4px);
     display: flex;
     justify-content: center;
@@ -14,13 +14,14 @@
 }
 
 .popup {
-    background-color: #0d2137;
-    border: 1px solid #1a3a52;
+    background-color: var(--bg-primary);
+    border: 1px solid var(--border-color);
     border-radius: 8px;
     padding: 24px;
     width: 540px;
     max-width: 90%;
-    box-shadow: 0 8px 24px rgba(0, 30, 63, 0.8);
+    box-shadow: 0 8px 24px var(--shadow-color);
+    transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 
 .popup_buttons {
@@ -40,16 +41,17 @@
     align-items: center;
     justify-content: center;
     transition: background-color 0.2s;
+    color: var(--text-primary);
 }
 
 .popup_buttons button:hover {
-    background-color: #1a3a52;
+    background-color: var(--bg-tertiary);
 }
 
 .popup_buttons button svg {
     width: 24px;
     height: 24px;
-    fill: #e8f0f7;
+    fill: var(--text-primary);
 }
 
 .popup_text_info {
@@ -65,21 +67,22 @@
     font-size: 22px;
     font-weight: 400;
     border: none;
-    border-bottom: 1px solid #1a3a52;
+    border-bottom: 1px solid var(--border-color);
     padding: 8px 0;
     margin-bottom: 8px;
     outline: none;
-    color: #e8f0f7;
+    color: var(--text-primary);
     background-color: transparent;
+    transition: border-color 0.2s;
 }
 
 .popup_header_input:focus {
-    border-bottom-color: #1e90ff;
+    border-bottom-color: var(--accent-color);
 }
 
 .date_of_event {
     font-size: 14px;
-    color: #b8d0e8;
+    color: var(--text-secondary);
     display: flex;
     gap: 5px;
     align-items: center;
@@ -96,23 +99,24 @@
 
 .date_input {
     padding: 6px 8px;
-    border: 1px solid #1a3a52;
+    border: 1px solid var(--border-color);
     border-radius: 4px;
     font-size: 14px;
-    color: #e8f0f7;
-    background-color: #243447;
+    color: var(--text-primary);
+    background-color: var(--bg-secondary);
     cursor: pointer;
     outline: none;
+    transition: border-color 0.2s;
 }
 
 .date_input:focus {
-    border-color: #1e90ff;
+    border-color: var(--accent-color);
     border-width: 2px;
 }
 
 .date_display {
     font-size: 14px;
-    color: #b8d0e8;
+    color: var(--text-secondary);
 }
 
 .time_selector {
@@ -120,25 +124,26 @@
 }
 
 .time_selector button {
-    background-color: #243447;
-    border: 1px solid #1a3a52;
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
     outline: none;
     border-radius: 4px;
     padding: 8px;
     font-weight: normal;
     cursor: pointer;
     font-size: 14px;
-    color: #e8f0f7;
+    color: var(--text-primary);
+    transition: background-color 0.2s, border-color 0.2s;
 }
 
 .time_selector button:hover {
-    background-color: #1a3a52;
-    border-color: #3d5a7f;
+    background-color: var(--bg-tertiary);
+    border-color: var(--accent-color);
 }
 
 .time_selector_focus button {
-    background-color: #1a3a52;
-    border-bottom: solid 4px #1e90ff;
+    background-color: var(--bg-tertiary);
+    border-bottom: solid 4px var(--accent-color);
 }
 
 .time_options {
@@ -147,16 +152,16 @@
     max-height: 200px;
     width: 180px;
     overflow-y: scroll;
-    scrollbar-color: #3d5a7f #0d2137;
+    scrollbar-color: var(--border-color) var(--bg-primary);
     z-index: 10;
-    box-shadow: 0 8px 24px rgba(0, 30, 63, 0.8);
-    background-color: #0d2137;
-    border: 1px solid #1a3a52;
+    box-shadow: 0 8px 24px var(--shadow-color);
+    background-color: var(--bg-primary);
+    border: 1px solid var(--border-color);
     border-radius: 4px;
 }
 
 .time_options > * {
-    background-color: #0d2137;
+    background-color: var(--bg-primary);
     border: none;
     outline: none;
     height: 40px;
@@ -164,11 +169,12 @@
     padding: 0 15px;
     line-height: 40px;
     cursor: pointer;
-    color: #e8f0f7;
+    color: var(--text-primary);
+    transition: background-color 0.2s;
 }
 
 .time_options > *:hover {
-    background-color: #1a3a52;
+    background-color: var(--bg-tertiary);
 }
 
 .time_range_separator {
@@ -177,7 +183,7 @@
 }
 
 .time_range_separator span {
-    color: #b8d0e8;
+    color: var(--text-secondary);
 }
 
 .description_section {
@@ -188,17 +194,18 @@
     width: 100%;
     font-size: 14px;
     font-family: inherit;
-    border: 1px solid #1a3a52;
+    border: 1px solid var(--border-color);
     border-radius: 4px;
     padding: 8px 12px;
     outline: none;
     resize: vertical;
-    color: #e8f0f7;
-    background-color: #243447;
+    color: var(--text-primary);
+    background-color: var(--bg-secondary);
+    transition: border-color 0.2s;
 }
 
 .description_input:focus {
-    border-color: #1e90ff;
+    border-color: var(--accent-color);
 }
 
 .event_participants {
@@ -206,14 +213,14 @@
     align-items: center;
     gap: 12px;
     padding: 12px 0;
-    color: #b8d0e8;
+    color: var(--text-secondary);
     font-size: 14px;
 }
 
 .event_participants svg {
     width: 20px;
     height: 20px;
-    fill: #b8d0e8;
+    fill: var(--text-secondary);
 }
 
 .popup_bottom_buttons {
@@ -224,7 +231,7 @@
 
 .delete_button {
     padding: 10px 24px;
-    border: 1px solid #1a3a52;
+    border: 1px solid var(--border-color);
     background-color: transparent;
     color: #ff6b6b;
     border-radius: 4px;
@@ -242,7 +249,7 @@
 .save_button {
     padding: 10px 24px;
     border: none;
-    background-color: #1e90ff;
+    background-color: var(--accent-color);
     color: white;
     border-radius: 4px;
     cursor: pointer;
@@ -252,6 +259,5 @@
 }
 
 .save_button:hover {
-    background-color: #4a9eff;
+    background-color: var(--accent-hover);
 }
-

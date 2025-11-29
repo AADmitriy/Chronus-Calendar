@@ -9,9 +9,22 @@
     font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
     line-height: 1.5;
     font-weight: 400;
-    color-scheme: light dark;
-    color: #e8f0f7;
-    background-color: #1a2332;
+    
+    /* Dark theme colors (default) */
+    --bg-primary: #1a2332;
+    --bg-secondary: #243447;
+    --bg-tertiary: #2d4a6f;
+    --text-primary: #e8f0f7;
+    --text-secondary: #b8d0e8;
+    --text-tertiary: #8a9eb3;
+    --border-color: #3d5a7f;
+    --accent-color: #4a9eff;
+    --accent-hover: #6bb3ff;
+    --shadow-color: rgba(0, 0, 0, 0.3);
+    
+    color-scheme: dark;
+    color: var(--text-primary);
+    background-color: var(--bg-primary);
 
     font-synthesis: none;
     text-rendering: optimizeLegibility;
@@ -21,6 +34,24 @@
 
     /* DayCalendar, CalendarEvent */
     --event-padding: 4px;
+}
+
+/* Light theme colors */
+:root:not(.dark) {
+    --bg-primary: #f8fafc;
+    --bg-secondary: #ffffff;
+    --bg-tertiary: #e0e7ff;
+    --text-primary: #1e293b;
+    --text-secondary: #475569;
+    --text-tertiary: #64748b;
+    --border-color: #cbd5e1;
+    --accent-color: #3b82f6;
+    --accent-hover: #2563eb;
+    --shadow-color: rgba(0, 0, 0, 0.1);
+    
+    color-scheme: light;
+    color: var(--text-primary);
+    background-color: var(--bg-primary);
 }
 
 * {
@@ -33,12 +64,12 @@
 
 a {
     font-weight: 500;
-    color: #6bb3ff;
+    color: var(--accent-color);
     text-decoration: inherit;
 }
 
 a:hover {
-    color: #8ac5ff;
+    color: var(--accent-hover);
 }
 
 body {
@@ -60,48 +91,41 @@ button {
     font-size: 1em;
     font-weight: 500;
     font-family: inherit;
-    background-color: #2d4a6f;
+    background-color: var(--bg-tertiary);
+    color: var(--text-primary);
     cursor: pointer;
     transition: all 0.25s ease;
 }
 
 button:hover {
-    border-color: #4a9eff;
-    background-color: #3d5a7f;
+    border-color: var(--accent-color);
+    background-color: var(--accent-color);
+    color: #ffffff;
 }
 
 button:focus,
 button:focus-visible {
-    outline: 2px solid #4a9eff;
+    outline: 2px solid var(--accent-color);
     outline-offset: 2px;
 }
 
 html, body {
-    background-color: #1a2332 !important;
-    color: #e8f0f7;
-    scrollbar-color: #3d5a7f #1a2332;
+    background-color: var(--bg-primary) !important;
+    color: var(--text-primary);
+    scrollbar-color: var(--border-color) var(--bg-primary);
     scrollbar-width: thin;
 }
 
-@media (prefers-color-scheme: dark) {
-    :root {
-        color-scheme: only dark;
-        color: #e8f0f7;
-        background-color: #1a2332;
-        align-content: start;
-    }
+/* Input styles for both themes */
+input, textarea, select {
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    transition: all 0.25s ease;
+}
 
-    a:hover {
-        color: #6bb3ff;
-    }
-
-    button {
-        background-color: #2d4a6f;
-    }
-
-    input, textarea, select {
-        background-color: #243447;
-        color: #e8f0f7;
-        border: 1px solid #3d5a7f;
-    }
+input:focus, textarea:focus, select:focus {
+    border-color: var(--accent-color);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
 }

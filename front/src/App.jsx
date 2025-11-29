@@ -14,9 +14,23 @@ import Footer from "./components/Futer/Footer.jsx";
 import DayCalendarPage from './pages/DayCalendar/DayCalendar';
 import WeekCalendarPage from './pages/WeekCalendar/WeekCalendarPage';
 import PasswordRecoveryPage from './pages/PasswordRecoveryPage/PasswordRecoveryPage.jsx';
+import { useSelector } from "react-redux";
+import { useEffect } from "react";
 
 function AppContent(){
     useCheck();
+    const theme = useSelector((state) => state.theme.theme);
+
+    // Apply theme class to document root
+    useEffect(() => {
+        const root = document.documentElement;
+        if (theme === 'dark') {
+            root.classList.add('dark');
+        } else {
+            root.classList.remove('dark');
+        }
+    }, [theme]);
+
     return (
         <div className="app-container">
             <Header />

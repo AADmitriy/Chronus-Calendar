@@ -3,12 +3,12 @@
     display:flex;
 }
 
-
 .week_calendar > *::after {
     content: "";
     height: 96%;
-    border-right: solid 1px #1a3a52;
+    border-right: solid 1px var(--border-color);
     position: absolute;
     bottom: 0;
     right:0;
+    transition: border-color 0.3s ease;
 }
