@@ -53,7 +53,9 @@ export default function ProfilePhoto({currentPhoto, onUpload, onClose}) {
     return createPortal(
         <div className={styles.popupOverlay} onClick={onClose}>
             <div className={styles.popupContent} onClick={(e) => e.stopPropagation()}>
-                <button onClick={onClose} className={styles.closeButton}>×</button>
+                <button onClick={onClose} className={styles.closeButton} aria-label="Close">
+                    <span className={styles.closeIcon}></span>
+                </button>
                 
                 <h3 className={styles.popupTitle}>Change Profile Picture</h3>
                 
