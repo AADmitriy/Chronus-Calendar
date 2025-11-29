@@ -1,150 +1,316 @@
-
-
 .profilePage {
     display: flex;
-    flex-wrap: wrap;
-    gap: 2.5rem;
-    padding: clamp(1rem, 3vw, 2rem);
+    flex-direction: column;
+    min-height: 100vh;
+    padding: clamp(1.5rem, 4vw, 3rem);
     padding-bottom: clamp(4rem, 8vw, 6rem);
     font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
     color: #e8f0f7;
-    max-width: 1400px;
+    background: linear-gradient(180deg, #1a2332 0%, #0f1620 100%);
+}
+
+.profileContainer {
+    max-width: 800px;
     margin: 0 auto;
     width: 100%;
-    flex: 1;
-}
-
-.profileLeft {
-    flex: 1 1 600px;
-    min-width: 300px;
     display: flex;
     flex-direction: column;
-    gap: 1rem;
+    gap: 2rem;
 }
 
-.profileRight {
-    flex: 0 1 280px;
-    min-width: 250px;
+.pageTitle {
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    font-weight: 600;
+    color: #e8f0f7;
+    margin: 0;
+    text-align: center;
+    background: linear-gradient(135deg, #4a9eff, #6bb3ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.profileCard {
+    background: linear-gradient(145deg, #2d4a6f, #243447);
+    border-radius: 1rem;
+    border: 1px solid #3d5a7f;
+    padding: 2rem;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+}
+
+.profileCard:hover {
+    border-color: #4a9eff;
+    box-shadow: 0 12px 32px rgba(74, 158, 255, 0.15);
+}
+
+.sectionTitle {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #e8f0f7;
+    margin: 0 0 1.5rem 0;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid #3d5a7f;
+}
+
+/* Avatar Section */
+.avatarSection {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 1rem;
-    background: linear-gradient(145deg, #2d4a6f, #243447);
-    padding: 2rem;
-    border-radius: 1rem;
-    border: 1px solid #3d5a7f;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    gap: 1.5rem;
 }
 
-.profile-picture {
-    width: 100%;
-    max-width: 200px;
-    height: auto;
-    aspect-ratio: 1;
+.avatarWrapper {
+    position: relative;
+    width: 160px;
+    height: 160px;
     border-radius: 50%;
-    object-fit: cover;
-    border: 3px solid #4a9eff;
-    box-shadow: 0 4px 16px rgba(74, 158, 255, 0.3);
+    overflow: hidden;
+    border: 4px solid #4a9eff;
+    box-shadow: 0 8px 24px rgba(74, 158, 255, 0.4);
+    transition: all 0.3s ease;
 }
 
-.profileRight img {
+.avatarWrapper:hover {
+    transform: scale(1.05);
+    box-shadow: 0 12px 32px rgba(74, 158, 255, 0.5);
+}
+
+.avatarImage {
     width: 100%;
-    max-width: 200px;
-    height: auto;
-    aspect-ratio: 1;
+    height: 100%;
     object-fit: cover;
-    border-radius: 50%;
-    border: 3px solid #4a9eff;
-    box-shadow: 0 4px 16px rgba(74, 158, 255, 0.3);
+    display: block;
 }
 
-@media (max-width: 768px) {
-    .profilePage {
-        flex-direction: column;
-    }
-    
-    .profileLeft, .profileRight {
-        flex: 1 1 100%;
-        max-width: 100%;
-    }
+.avatarOverlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+    padding: 0.5rem;
+    opacity: 0;
+    transition: opacity 0.3s ease;
 }
 
+.avatarWrapper:hover .avatarOverlay {
+    opacity: 1;
+}
 
+.avatarLabel {
+    color: #fff;
+    font-size: 0.85rem;
+    text-align: center;
+    display: block;
+}
+
+/* Profile Fields */
 .profileField {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    background: linear-gradient(145deg, #2d4a6f, #243447);
-    padding: 1rem 1.25rem;
+    padding: 1.25rem;
     border-radius: 0.75rem;
+    background: rgba(26, 58, 82, 0.3);
     border: 1px solid #3d5a7f;
-    font-size: 1rem;
-    transition: all 0.3s;
+    margin-bottom: 1rem;
+    transition: all 0.3s ease;
+}
+
+.profileField:last-child {
+    margin-bottom: 0;
 }
 
 .profileField:hover {
+    background: rgba(26, 58, 82, 0.5);
     border-color: #4a9eff;
-    box-shadow: 0 4px 12px rgba(74, 158, 255, 0.2);
     transform: translateX(4px);
 }
 
-.fieldLabel {
+.fieldInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
     flex: 1;
-    font-weight: 500;
-    color: #e8f0f7;
 }
 
-.editBtn {
-    padding: 0.4rem 0.9rem;
+.fieldLabel {
     font-size: 0.85rem;
-    border-radius: 6px;
+    color: #9ab8d3;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.fieldValue {
+    font-size: 1.1rem;
+    color: #e8f0f7;
+    font-weight: 500;
+}
+
+.readOnlyBadge {
+    padding: 0.4rem 0.8rem;
+    background: rgba(90, 111, 132, 0.3);
+    color: #9ab8d3;
+    border-radius: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Edit Section */
+.editSection {
+    margin-top: 1rem;
+    padding: 1.5rem;
+    background: rgba(13, 33, 55, 0.4);
+    border-radius: 0.75rem;
+    border: 1px solid #1a3a52;
+    animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Buttons */
+.editBtn {
+    padding: 0.6rem 1.2rem;
+    font-size: 0.9rem;
+    border-radius: 8px;
     background: linear-gradient(145deg, #4a9eff, #3d7ecf);
     color: #fff;
     border: none;
-    font-weight: 500;
-    transition: all 0.3s;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: nowrap;
 }
 
-.editBtn:hover {
+.editBtn:hover:not(:disabled) {
     background: linear-gradient(145deg, #6bb3ff, #4a9eff);
     transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(74, 158, 255, 0.4);
+    box-shadow: 0 6px 16px rgba(74, 158, 255, 0.4);
+}
+
+.editBtn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.changePasswordBtn {
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+    border-radius: 8px;
+    background: linear-gradient(145deg, #4a9eff, #3d7ecf);
+    color: #fff;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 100%;
+    max-width: 300px;
+    margin: 0 auto;
+    display: block;
+}
+
+.changePasswordBtn:hover {
+    background: linear-gradient(145deg, #6bb3ff, #4a9eff);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(74, 158, 255, 0.4);
 }
 
 .actions {
     display: flex;
-    gap: 0.75rem;
-    margin-top: 0.5rem;
+    gap: 1rem;
+    margin-top: 1.5rem;
+    flex-wrap: wrap;
 }
 
 .saveBtn {
-    padding: 0.6rem 1.2rem;
+    padding: 0.75rem 1.5rem;
     border-radius: 8px;
     background: linear-gradient(145deg, #4a9eff, #3d7ecf);
     color: #fff;
     font-size: 0.95rem;
     border: none;
     font-weight: 600;
-    transition: all 0.3s;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    flex: 1;
+    min-width: 120px;
 }
 
-.saveBtn:hover {
+.saveBtn:hover:not(:disabled) {
     background: linear-gradient(145deg, #6bb3ff, #4a9eff);
     transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(74, 158, 255, 0.5);
+    box-shadow: 0 6px 16px rgba(74, 158, 255, 0.5);
+}
+
+.saveBtn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
 }
 
 .cancelBtn {
-    padding: 0.6rem 1.2rem;
+    padding: 0.75rem 1.5rem;
     border-radius: 8px;
     background: linear-gradient(145deg, #5a6f84, #4a5f74);
     color: #fff;
     font-size: 0.95rem;
     border: none;
     font-weight: 600;
-    transition: all 0.3s;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    flex: 1;
+    min-width: 120px;
 }
 
 .cancelBtn:hover {
     background: linear-gradient(145deg, #6a7f94, #5a6f84);
+    transform: translateY(-2px);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .profilePage {
+        padding: 1rem;
+    }
+
+    .profileCard {
+        padding: 1.5rem;
+    }
+
+    .avatarWrapper {
+        width: 120px;
+        height: 120px;
+    }
+
+    .profileField {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+
+    .editBtn {
+        width: 100%;
+    }
+
+    .actions {
+        flex-direction: column;
+    }
+
+    .saveBtn,
+    .cancelBtn {
+        width: 100%;
+    }
 }

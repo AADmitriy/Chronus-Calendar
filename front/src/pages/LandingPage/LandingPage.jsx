@@ -254,15 +254,6 @@ export default function LandingPage() {
                     </div>
                 </div>
             </section>
-
-            {/* Footer */}
-            <footer className="footer-section py-12 px-4 sm:px-6 lg:px-8 border-t border-slate-800">
-                <div className="container mx-auto max-w-6xl text-center">
-                    <p className="text-slate-400 text-sm">
-                        Powered by React, Node.js, MongoDB & Docker.
-                    </p>
-                </div>
-            </footer>
         </div>
     );
 }

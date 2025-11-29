@@ -5,6 +5,7 @@ import ProfilePhoto from "../../components/FilePicker/FilePicker.jsx";
 import {updateShowAvaPopup} from "../../store/userSlice.js";
 import React, {useEffect, useRef, useState} from "react";
 import {getProfile, updateUser} from "../../apiSevises/users.js";
+import "../../components/RegistrationForm/RegistrationForm.css";
 
 
 export default function ProfilePage() {
@@ -54,49 +55,26 @@ export default function ProfilePage() {
 
     return (
         <div className={styles.profilePage}>
-            <div className={styles.profileLeft}>
-                <div className={styles.profileField}>
-                    <span className={styles.fieldLabel}>Login: {login}</span>
-                    <AuthorizedButton className={styles.editBtn} onChange={() => setLoginEdit(true)}>Edit</AuthorizedButton>
-                </div>
-                {loginEdit && (
-                    <>
-                        <LoginEditField val={login} setValidLogin={setValidLogin} setNewLogin={setNewLogin} />
-                        <div className={styles.actions}>
-                            <AuthorizedButton className={styles.saveBtn} onChange={() => dispatch(updateUser(id, {login: newLogin}, "login/updateSuccess"))} disabled={!validLogin}>Save</AuthorizedButton>
-                            <AuthorizedButton className={styles.cancelBtn} onChange={() => setLoginEdit(false)}>Cancel</AuthorizedButton>
+            <div className={styles.profileContainer}>
+                <h1 className={styles.pageTitle}>Profile Settings</h1>
+                
+                {/* Avatar Section */}
+                <div className={styles.profileCard}>
+                    <div className={styles.avatarSection}>
+                        <div className={styles.avatarWrapper}>
+                            <img className={styles.avatarImage}
+                                 src={avatar ? `/api/upload/${avatar}` : "https://avatarfiles.alphacoders.com/377/thumb-1920-377617.png"}
+                                 alt="Profile"/>
+                            <div className={styles.avatarOverlay}>
+                                <span className={styles.avatarLabel}>Change Photo</span>
+                            </div>
                         </div>
-                    </>
-                )}
-
-                <div className={styles.profileField}>
-                    <span className={styles.fieldLabel}>Full Name: {full_name}</span>
-                    <AuthorizedButton className={styles.editBtn} onChange={() => setFullNameEdit(true)}>Edit</AuthorizedButton>
+                        <AuthorizedButton className={styles.editBtn} onChange={() => {
+                            console.log(("clicked"));
+                            dispatch(updateShowAvaPopup(true))
+                        }}>Edit Avatar</AuthorizedButton>
+                    </div>
                 </div>
-                {fullNameEdit && (
-                    <>
-                        <FullNameEditField cur_name={full_name} newFullName={newFullName} setNewFullName={setNewFullName} />
-                        <div className={styles.actions}>
-                            <AuthorizedButton className={styles.saveBtn} onChange={() => dispatch(updateUser(id, {full_name: newFullName}, "login/updateSuccess"))} disabled={!newFullName}>Save</AuthorizedButton>
-                            <AuthorizedButton className={styles.cancelBtn} onChange={() => setFullNameEdit(false)}>Cancel</AuthorizedButton>
-                        </div>
-                    </>
-                )}
-
-                <p className={styles.profileField}>E-mail: {email}</p>
-
-                <AuthorizedButton className={styles.editBtn} onChange={() => setPassEdit(true)}>Change Password</AuthorizedButton>
-                {passEdit && <PasswordEditFields id={id} onClose={setPassEdit} />}
-            </div>
-
-            <div className={styles.profileRight}>
-                <img className="profile-picture"
-                     src={avatar ? `/api/upload/${avatar}` : "https://avatarfiles.alphacoders.com/377/thumb-1920-377617.png"}
-                     alt="Profile"/>
-                <AuthorizedButton className={styles.editBtn} onChange={() => {
-                    console.log(("clicked"));
-                    dispatch(updateShowAvaPopup(true))
-                }}>Edit</AuthorizedButton>
 
                 {pickAva && (
                     <ProfilePhoto
@@ -106,6 +84,69 @@ export default function ProfilePage() {
                     />
                 )}
 
+                {/* Personal Information Section */}
+                <div className={styles.profileCard}>
+                    <h2 className={styles.sectionTitle}>Personal Information</h2>
+                    
+                    <div className={styles.profileField}>
+                        <div className={styles.fieldInfo}>
+                            <span className={styles.fieldLabel}>Login</span>
+                            <span className={styles.fieldValue}>{login}</span>
+                        </div>
+                        {!loginEdit && (
+                            <AuthorizedButton className={styles.editBtn} onChange={() => setLoginEdit(true)}>Edit</AuthorizedButton>
+                        )}
+                    </div>
+                    {loginEdit && (
+                        <div className={styles.editSection}>
+                            <LoginEditField cur_login={login} setValidLogin={setValidLogin} setNewLogin={setNewLogin} />
+                            <div className={styles.actions}>
+                                <AuthorizedButton className={styles.saveBtn} onChange={() => dispatch(updateUser(id, {login: newLogin}, "login/updateSuccess"))} disabled={!validLogin}>Save</AuthorizedButton>
+                                <AuthorizedButton className={styles.cancelBtn} onChange={() => setLoginEdit(false)}>Cancel</AuthorizedButton>
+                            </div>
+                        </div>
+                    )}
+
+                    <div className={styles.profileField}>
+                        <div className={styles.fieldInfo}>
+                            <span className={styles.fieldLabel}>Full Name</span>
+                            <span className={styles.fieldValue}>{full_name}</span>
+                        </div>
+                        {!fullNameEdit && (
+                            <AuthorizedButton className={styles.editBtn} onChange={() => setFullNameEdit(true)}>Edit</AuthorizedButton>
+                        )}
+                    </div>
+                    {fullNameEdit && (
+                        <div className={styles.editSection}>
+                            <FullNameEditField cur_name={full_name} newFullName={newFullName} setNewFullName={setNewFullName} />
+                            <div className={styles.actions}>
+                                <AuthorizedButton className={styles.saveBtn} onChange={() => dispatch(updateUser(id, {full_name: newFullName}, "login/updateSuccess"))} disabled={!newFullName}>Save</AuthorizedButton>
+                                <AuthorizedButton className={styles.cancelBtn} onChange={() => setFullNameEdit(false)}>Cancel</AuthorizedButton>
+                            </div>
+                        </div>
+                    )}
+
+                    <div className={styles.profileField}>
+                        <div className={styles.fieldInfo}>
+                            <span className={styles.fieldLabel}>E-mail</span>
+                            <span className={styles.fieldValue}>{email}</span>
+                        </div>
+                        <span className={styles.readOnlyBadge}>Read-only</span>
+                    </div>
+                </div>
+
+                {/* Security Section */}
+                <div className={styles.profileCard}>
+                    <h2 className={styles.sectionTitle}>Security</h2>
+                    {!passEdit && (
+                        <AuthorizedButton className={styles.changePasswordBtn} onChange={() => setPassEdit(true)}>Change Password</AuthorizedButton>
+                    )}
+                    {passEdit && (
+                        <div className={styles.editSection}>
+                            <PasswordEditFields id={id} onClose={setPassEdit} />
+                        </div>
+                    )}
+                </div>
             </div>
         </div>
     );
@@ -304,16 +345,20 @@ function PasswordEditFields({id, onClose}
                     </div>
 
                 </label>
-                <AuthorizedButton
-                    type="submit"
-                    disabled={!passwordError}
-                >Save new Password</AuthorizedButton>
-                <AuthorizedButton
-                    type="button"
-                    onChange={() => {
-                        onClose(false)
-                    }}
-                >Cancel</AuthorizedButton>
+                <div className={styles.actions}>
+                    <AuthorizedButton
+                        type="submit"
+                        className={styles.saveBtn}
+                        disabled={!passwordError}
+                    >Save</AuthorizedButton>
+                    <AuthorizedButton
+                        type="button"
+                        className={styles.cancelBtn}
+                        onChange={() => {
+                            onClose(false)
+                        }}
+                    >Cancel</AuthorizedButton>
+                </div>
             </form>
         </>
 
