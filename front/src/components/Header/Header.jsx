@@ -61,8 +61,8 @@ export default function Header() {
                     <SlideMenu navigate={navigate}></SlideMenu>
                 </div>
             </div>
-<div className={styles.right}>
-            <div className={styles.userSection}>
+            <div className={styles.right}>
+                <div className={styles.userSection}>
                 <div className={styles.user} onClick={goToProfile}>
                     <img src={avatar} alt="User avatar" className={styles.avatar}/>
                     <h5 className={styles.username}>{user ? (user.full_name || user.login || "User") : "Not Authorized"}</h5>
@@ -72,8 +72,8 @@ export default function Header() {
                     {!user && <Button className={styles.headerButton} onChange={goToRegistration}>Sign UP</Button>}
                     {user && <Button className={styles.headerButton} onChange={logOut}>Sign OUT</Button>}
                 </div>
+                </div>
             </div>
-</div>
             {loginModal && <AuthorizationPopup onClose={() => dispatch(showLoginModal(false))}/>}
         </header>
     )
