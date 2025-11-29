@@ -43,7 +43,9 @@ export default function AuthorizationPopup({onClose}) {
     return createPortal(
         <div className={styles.overlay}>
             <div className={styles.popupContainer} onClick={e => e.stopPropagation()}>
-                <button onClick={onClose} className={styles.closeButton}>x</button>
+                <button onClick={onClose} className={styles.closeButton} aria-label="Close">
+                    <span className={styles.closeIcon}></span>
+                </button>
                 <h2>Authorization</h2>
                 <form onSubmit={handleLogin} className={styles.form}>
                     <label>
@@ -64,16 +66,11 @@ export default function AuthorizationPopup({onClose}) {
                             onChange={e => setPassword(e.target.value)}
                         />
                     </label>
-                    <div style={{ display: 'flex', gap: '0.5rem', marginTop: '0.5rem' }}>
-                        <button type="submit" className={styles.submitButton}>
-                            Welcome on the dark side)
-                        </button>
-                        <button type="button" className={styles.runAwayButton} disabled>
-                            Run away
-                        </button>
-                    </div>
+                    <button type="submit" className={styles.submitButton}>
+                        Login in
+                    </button>
                     {error && <p className={styles.error}>{error}</p>}
-                    <div style={{ marginTop: '0.5rem', textAlign: 'center' }}>
+                    <div className={styles.forgotPasswordLink}>
                         <a 
                             href="/password-recovery" 
                             onClick={(e) => {
@@ -81,14 +78,6 @@ export default function AuthorizationPopup({onClose}) {
                                 onClose();
                                 navigate("/password-recovery");
                             }}
-                            style={{ 
-                                color: '#4a9eff', 
-                                textDecoration: 'none',
-                                fontSize: '0.9rem',
-                                cursor: 'pointer'
-                            }}
-                            onMouseEnter={(e) => e.target.style.textDecoration = 'underline'}
-                            onMouseLeave={(e) => e.target.style.textDecoration = 'none'}
                         >
                             Forgot Password?
                         </a>
