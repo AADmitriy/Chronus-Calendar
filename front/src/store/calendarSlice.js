@@ -367,9 +367,12 @@ export const removeCalendar = createAsyncThunk(
 export const leaveSharedCalendar = createAsyncThunk(
   "calendar/leaveSharedCalendar",
   async (calendarId, { rejectWithValue, getState, dispatch }) => {
+    console.log("[calendarSlice] leaveSharedCalendar called with calendarId:", calendarId);
     const token = getState().auth.token;
     let response = await calendarAPI.leaveCalendar(calendarId, token);
+    console.log("[calendarSlice] leaveSharedCalendar initial response:", response);
 
+    // If access token is missing/expired, backend returns 403 -> try refresh flow
     if (response.status === 403) {
       console.log(
         "[calendarSlice] leaveSharedCalendar got 403, trying to refresh token..."
@@ -381,6 +384,7 @@ export const leaveSharedCalendar = createAsyncThunk(
           calendarId,
           refreshRes.token
         );
+        console.log("[calendarSlice] leaveSharedCalendar retry response:", response);
       } catch (error) {
         console.error(
           "[calendarSlice] Failed to refresh token while leaving calendar:",
@@ -392,10 +396,16 @@ export const leaveSharedCalendar = createAsyncThunk(
       }
     }
 
-    if (response.success) {
+    // Check for success - backend returns { success: true, message: ... } on success
+    if (response.success === true) {
+      console.log("[calendarSlice] leaveSharedCalendar succeeded");
       return calendarId;
     }
-    return rejectWithValue(response.message || "Failed to leave calendar");
+    
+    // Handle error cases
+    const errorMessage = response.message || "Failed to leave calendar";
+    console.error("[calendarSlice] leaveSharedCalendar failed:", errorMessage);
+    return rejectWithValue(errorMessage);
   }
 );
 
@@ -689,6 +699,7 @@ const calendarSlice = createSlice({
       .addCase(leaveSharedCalendar.fulfilled, (state, action) => {
         state.loading = false;
         const calendarId = action.payload;
+        // Remove from external calendars
         state.externalCalendars = state.externalCalendars.filter(c => c.id !== calendarId);
         delete state.events[calendarId];
         delete state.visibleCalendars[calendarId];

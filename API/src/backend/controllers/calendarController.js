@@ -126,8 +126,19 @@ export class CalendarController {
             return res.status(401).json(err_resp("Calendar owner cannot leave their own calendar"));
         }
         try {
-            const result = await User.removeExternal(req.user, req.params.calendar_id);
-            return res.status(200).json(success_resp(result));
+            // Remove calendar from user's external array
+            const userResult = await User.removeExternal(req.user, req.params.calendar_id);
+            
+            // Also remove user from calendar's editors object so it doesn't reappear as pending
+            const calendarResult = await Calendar.unshare_calendar(
+                req.params.calendar_id, 
+                { [req.user]: true }
+            );
+            
+            return res.status(200).json(success_resp({ 
+                userRemoved: userResult, 
+                calendarUpdated: calendarResult 
+            }));
         } catch (error) {
             return res.status(400).json(err_resp(error));
         }

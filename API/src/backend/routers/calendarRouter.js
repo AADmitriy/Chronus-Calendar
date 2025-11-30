@@ -28,6 +28,13 @@ router.get("/:calendar_id/event",
     validateToken,
     validateCalendarPermissions,
     CalendarController.get_events);
+    
+// Leave route must come BEFORE /:event_id route to avoid route matching conflict
+router.delete("/:calendar_id/leave",
+    validateToken,
+    validateCalendarPermissions,
+    CalendarController.leave)
+
 router.patch("/:calendar_id/:event_id",
     validateToken,
     validateCalendarPermissions,
@@ -54,11 +61,6 @@ router.put("/unshare",
     validateToken,
     validateCalendarPermissions,
     CalendarController.unshare_calendar)
-
-router.delete("/:calendar_id/leave",
-    validateToken,
-    validateCalendarPermissions,
-    CalendarController.leave)
 
 
 

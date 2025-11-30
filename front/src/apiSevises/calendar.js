@@ -301,16 +301,24 @@ export const unshareCalendar = async (calendarId, editors, token) => {
  * @returns {Promise<Object>} { status: number, success: boolean, message?: string }
  */
 export const leaveCalendar = async (calendarId, token) => {
-  const headers = {};
+  console.log("[calendar API] leaveCalendar called with calendarId:", calendarId);
+  const headers = { "Content-Type": "application/json" };
   if (token) {
     headers["Authorization"] = `Bearer ${token}`;
   }
-  const res = await fetch(`/api/calendar/${calendarId}/leave`, {
+  const url = `/api/calendar/${calendarId}/leave`;
+  console.log("[calendar API] Making DELETE request to:", url);
+  
+  const res = await fetch(url, {
     method: "DELETE",
     headers,
     credentials: "include",
   });
-  return parseWithStatus(res);
+  
+  console.log("[calendar API] leaveCalendar response status:", res.status);
+  const parsed = await parseWithStatus(res);
+  console.log("[calendar API] leaveCalendar parsed response:", parsed);
+  return parsed;
 };
 
 

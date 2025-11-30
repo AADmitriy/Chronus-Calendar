@@ -107,13 +107,17 @@ export default function GoogleCalendarSidebar({ collapsed, currentDate, onDateSe
         }
 
         try {
-            await dispatch(leaveSharedCalendar(calendarId)).unwrap();
+            console.log('[GoogleCalendarSidebar] Attempting to leave calendar:', calendarId);
+            const result = await dispatch(leaveSharedCalendar(calendarId)).unwrap();
+            console.log('[GoogleCalendarSidebar] Leave calendar result:', result);
+            
             // Refetch calendars to update the list
             await dispatch(fetchUserCalendars()).unwrap();
             alert('Left calendar successfully!');
         } catch (error) {
             console.error('[GoogleCalendarSidebar] Failed to leave calendar:', error);
-            alert('Failed to leave calendar: ' + (error || 'Unknown error'));
+            const errorMessage = typeof error === 'string' ? error : (error?.message || error || 'Unknown error');
+            alert('Failed to leave calendar: ' + errorMessage);
         }
     };
 
