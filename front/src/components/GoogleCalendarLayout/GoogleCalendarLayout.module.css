@@ -19,4 +19,38 @@
     overflow: auto;
     background-color: var(--bg-primary);
     transition: background-color 0.3s ease;
+    width: 100%;
+}
+
+/* Tablet and below */
+@media (max-width: 1024px) {
+    .layout {
+        min-height: calc(100vh - 100px);
+    }
+}
+
+/* Mobile devices - sidebar moves above content */
+@media (max-width: 768px) {
+    .layout {
+        min-height: calc(100vh - 80px);
+    }
+    
+    .mainContainer {
+        flex-direction: column;
+        overflow: visible;
+        width: 100%;
+    }
+    
+    .calendarContent {
+        overflow: auto;
+        width: 100%;
+        flex: 1;
+    }
+}
+
+/* Small mobile devices */
+@media (max-width: 480px) {
+    .layout {
+        min-height: calc(100vh - 70px);
+    }
 }

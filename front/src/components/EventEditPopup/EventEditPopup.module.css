@@ -261,3 +261,224 @@
 .save_button:hover {
     background-color: var(--accent-hover);
 }
+
+/* Tablet and below */
+@media (max-width: 1024px) {
+    .popup {
+        width: 480px;
+    }
+    
+    .popup_header_input {
+        font-size: 20px;
+    }
+}
+
+/* Tablet portrait and mobile landscape */
+@media (max-width: 768px) {
+    .popup {
+        width: 420px;
+        padding: 20px;
+    }
+    
+    .popup_buttons button svg {
+        width: 20px;
+        height: 20px;
+    }
+    
+    .popup_header_input {
+        font-size: 18px;
+        padding: 6px 0;
+    }
+    
+    .date_of_event {
+        font-size: 13px;
+        min-height: 32px;
+    }
+    
+    .date_input,
+    .time_selector button {
+        font-size: 13px;
+        padding: 5px 7px;
+    }
+    
+    .time_options {
+        max-height: 180px;
+        width: 160px;
+    }
+    
+    .time_options > * {
+        height: 36px;
+        min-width: 140px;
+        line-height: 36px;
+        padding: 0 12px;
+        font-size: 13px;
+    }
+    
+    .description_input {
+        font-size: 13px;
+        padding: 7px 10px;
+    }
+    
+    .event_participants {
+        padding: 10px 0;
+        font-size: 13px;
+    }
+    
+    .delete_button,
+    .save_button {
+        padding: 8px 20px;
+        font-size: 13px;
+    }
+}
+
+/* Mobile devices */
+@media (max-width: 640px) {
+    .popup {
+        width: 90%;
+        max-width: 360px;
+        padding: 16px;
+    }
+    
+    .popup_buttons {
+        gap: 6px;
+        margin-bottom: 12px;
+    }
+    
+    .popup_buttons button {
+        padding: 6px;
+    }
+    
+    .popup_buttons button svg {
+        width: 18px;
+        height: 18px;
+    }
+    
+    .popup_text_info {
+        margin-bottom: 20px;
+    }
+    
+    .popup_header_wrapper {
+        margin-bottom: 12px;
+    }
+    
+    .popup_header_input {
+        font-size: 16px;
+        padding: 5px 0;
+    }
+    
+    .date_of_event {
+        font-size: 12px;
+        min-height: 30px;
+        gap: 3px;
+    }
+    
+    .date_input,
+    .time_selector button {
+        font-size: 12px;
+        padding: 4px 6px;
+    }
+    
+    .time_options {
+        max-height: 160px;
+        width: 140px;
+    }
+    
+    .time_options > * {
+        height: 32px;
+        min-width: 120px;
+        line-height: 32px;
+        padding: 0 10px;
+        font-size: 12px;
+    }
+    
+    .description_section {
+        margin-bottom: 12px;
+    }
+    
+    .description_input {
+        font-size: 12px;
+        padding: 6px 8px;
+    }
+    
+    .event_participants {
+        padding: 8px 0;
+        font-size: 12px;
+        gap: 10px;
+    }
+    
+    .event_participants svg {
+        width: 18px;
+        height: 18px;
+    }
+    
+    .popup_bottom_buttons {
+        gap: 8px;
+    }
+    
+    .delete_button,
+    .save_button {
+        padding: 7px 16px;
+        font-size: 12px;
+    }
+}
+
+/* Small mobile devices */
+@media (max-width: 480px) {
+    .popup {
+        width: 95%;
+        max-width: 300px;
+        padding: 12px;
+    }
+    
+    .popup_buttons {
+        margin-bottom: 10px;
+    }
+    
+    .popup_header_input {
+        font-size: 14px;
+    }
+    
+    .date_of_event {
+        font-size: 11px;
+        flex-wrap: wrap;
+    }
+    
+    .date_input,
+    .time_selector button {
+        font-size: 11px;
+        padding: 3px 5px;
+    }
+    
+    .time_options {
+        width: 120px;
+    }
+    
+    .time_options > * {
+        height: 28px;
+        min-width: 100px;
+        line-height: 28px;
+        padding: 0 8px;
+        font-size: 11px;
+    }
+    
+    .description_input {
+        font-size: 11px;
+        padding: 5px 6px;
+    }
+    
+    .event_participants {
+        font-size: 11px;
+        gap: 8px;
+    }
+    
+    .event_participants svg {
+        width: 16px;
+        height: 16px;
+    }
+    
+    .delete_button,
+    .save_button {
+        padding: 6px 12px;
+        font-size: 11px;
+    }
+}

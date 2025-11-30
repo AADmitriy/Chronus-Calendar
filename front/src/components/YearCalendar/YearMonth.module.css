@@ -179,4 +179,151 @@
     .day_number {
         font-size: 10px;
     }
+    
+    .month_header {
+        padding: 8px 10px;
+        font-size: 12px;
+    }
+    
+    .month_calendar {
+        padding: 6px;
+    }
+}
+
+@media (max-width: 768px) {
+    .year_month_container {
+        border-radius: 6px;
+    }
+    
+    .month_header {
+        padding: 6px 8px;
+        font-size: 11px;
+        letter-spacing: 0.2px;
+    }
+    
+    .month_calendar {
+        padding: 4px;
+    }
+    
+    .week_day_names {
+        gap: 1px;
+        margin-bottom: 3px;
+    }
+    
+    .week_day_name {
+        font-size: 9px;
+        padding: 3px 0;
+    }
+    
+    .month_days_grid {
+        gap: 1px;
+    }
+    
+    .year_day {
+        min-height: 20px;
+        padding: 1px;
+        border-radius: 3px;
+    }
+    
+    .day_number {
+        font-size: 9px;
+        padding: 1px;
+        min-width: 16px;
+    }
+    
+    .year_day.today .day_number {
+        width: 20px;
+        height: 20px;
+    }
+    
+    .event_indicators {
+        gap: 1px;
+        margin-top: 1px;
+    }
+    
+    .event_indicator {
+        width: 2.5px;
+        height: 2.5px;
+    }
+    
+    .more_events {
+        font-size: 7px;
+        margin-left: 1px;
+    }
+}
+
+@media (max-width: 600px) {
+    .year_month_container {
+        border-radius: 4px;
+    }
+    
+    .month_header {
+        padding: 4px 6px;
+        font-size: 10px;
+    }
+    
+    .month_calendar {
+        padding: 3px;
+    }
+    
+    .week_day_name {
+        font-size: 8px;
+        padding: 2px 0;
+    }
+    
+    .year_day {
+        min-height: 18px;
+    }
+    
+    .day_number {
+        font-size: 8px;
+        min-width: 14px;
+    }
+    
+    .year_day.today .day_number {
+        width: 18px;
+        height: 18px;
+    }
+    
+    .event_indicator {
+        width: 2px;
+        height: 2px;
+    }
+    
+    .more_events {
+        font-size: 6px;
+    }
+}
+
+@media (max-width: 480px) {
+    .month_header {
+        padding: 3px 4px;
+        font-size: 9px;
+    }
+    
+    .month_calendar {
+        padding: 2px;
+    }
+    
+    .week_day_names {
+        margin-bottom: 2px;
+    }
+    
+    .week_day_name {
+        font-size: 7px;
+    }
+    
+    .year_day {
+        min-height: 16px;
+    }
+    
+    .day_number {
+        font-size: 7px;
+        min-width: 12px;
+    }
+    
+    .year_day.today .day_number {
+        width: 16px;
+        height: 16px;
+    }
 }

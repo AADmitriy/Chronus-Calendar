@@ -106,6 +106,8 @@
     max-width: 100%;
     text-overflow: ellipsis;
     overflow: hidden;
+    flex-shrink: 1;
+    min-width: 0;
 }
 
 .holiday_more {
@@ -126,4 +128,119 @@
     margin-top: -1px;
     pointer-events: none;
     transition: border-color 0.3s ease;
+}
+
+/* Tablet and below */
+@media (max-width: 1024px) {
+    .day_of_week {
+        font-size: 10px;
+    }
+    
+    .day_of_month {
+        font-size: 1.3rem;
+    }
+    
+    .holiday_label {
+        font-size: 0.65rem;
+        padding: 1px 6px;
+    }
+}
+
+/* Tablet portrait and mobile landscape */
+@media (max-width: 768px) {
+    .day_label {
+        padding-bottom: 12px;
+    }
+    
+    .day_of_week {
+        font-size: 9px;
+        letter-spacing: 0.6px;
+    }
+    
+    .day_of_month {
+        font-size: 1.1rem;
+    }
+    
+    .holidays_row {
+        gap: 3px;
+        padding: 3px 4px;
+    }
+    
+    .holiday_label {
+        font-size: 0.6rem;
+        padding: 1px 5px;
+    }
+    
+    .holiday_more {
+        font-size: 0.6rem;
+    }
+}
+
+/* Mobile devices */
+@media (max-width: 640px) {
+    .day_label {
+        margin-top: 6px;
+        padding-bottom: 10px;
+    }
+    
+    .day_of_week {
+        font-size: 8px;
+        letter-spacing: 0.5px;
+    }
+    
+    .day_of_month {
+        font-size: 1rem;
+    }
+    
+    .holidays_row {
+        gap: 2px;
+        padding: 2px 3px;
+        flex-wrap: wrap;
+        overflow-x: visible;
+        max-width: 100%;
+    }
+    
+    .holiday_label {
+        font-size: 0.55rem;
+        padding: 1px 4px;
+        flex-shrink: 1;
+        min-width: 0;
+        max-width: calc(50% - 2px);
+    }
+    
+    .holiday_more {
+        font-size: 0.55rem;
+        flex-shrink: 0;
+    }
+}
+
+/* Small mobile devices */
+@media (max-width: 480px) {
+    .day_label {
+        margin-top: 4px;
+        padding-bottom: 8px;
+    }
+    
+    .day_of_week {
+        font-size: 7px;
+    }
+    
+    .day_of_month {
+        font-size: 0.9rem;
+    }
+    
+    .holidays_row {
+        gap: 1px;
+        padding: 1px 2px;
+    }
+    
+    .holiday_label {
+        font-size: 0.5rem;
+        padding: 0 3px;
+        max-width: 100%;
+    }
+    
+    .holiday_more {
+        font-size: 0.5rem;
+    }
 }

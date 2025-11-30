@@ -245,3 +245,190 @@
     background-color: var(--accent-hover);
     transform: scale(1.005);
 }
+
+/* Tablet and below */
+@media (max-width: 1024px) {
+    .popup {
+        width: 400px;
+    }
+    
+    .popup_header_input {
+        font-size: 1.25rem;
+    }
+    
+    .date_of_event {
+        font-size: 0.8rem;
+    }
+}
+
+/* Tablet portrait and mobile landscape */
+@media (max-width: 768px) {
+    .popup {
+        width: 360px;
+        border-radius: 8px;
+    }
+    
+    .popup_buttons {
+        padding: 4px 10px;
+    }
+    
+    .popup_buttons button {
+        width: 36px;
+        height: 36px;
+        padding: 8px;
+    }
+    
+    .popup_buttons button svg {
+        width: 18px;
+        height: 18px;
+    }
+    
+    .popup_text_info {
+        padding: 8px 24px 14px;
+    }
+    
+    .popup_header_input {
+        font-size: 1.125rem;
+        margin-bottom: 0.3rem;
+    }
+    
+    .date_of_event {
+        font-size: 0.75rem;
+        min-height: 32px;
+    }
+    
+    .time_selector button {
+        padding: 6px;
+        font-size: 0.75rem;
+    }
+    
+    .time_options {
+        max-height: 180px;
+        width: 160px;
+    }
+    
+    .time_options > * {
+        height: 36px;
+        min-width: 140px;
+        line-height: 36px;
+        padding: 0 12px;
+    }
+    
+    .popup_bottom_buttons {
+        padding: 0 14px 10px;
+    }
+    
+    .popup_bottom_buttons button {
+        padding: 0.5em 1em;
+        font-size: 0.85rem;
+    }
+}
+
+/* Mobile devices */
+@media (max-width: 640px) {
+    .popup {
+        width: 320px;
+        border-radius: 6px;
+    }
+    
+    .popup_buttons {
+        padding: 3px 8px;
+    }
+    
+    .popup_buttons button {
+        width: 32px;
+        height: 32px;
+        padding: 6px;
+    }
+    
+    .popup_buttons button svg {
+        width: 16px;
+        height: 16px;
+    }
+    
+    .popup_text_info {
+        padding: 6px 20px 12px;
+    }
+    
+    .popup_header_input {
+        font-size: 1rem;
+    }
+    
+    .date_of_event {
+        font-size: 0.7rem;
+        min-height: 30px;
+        gap: 3px;
+    }
+    
+    .time_selector button {
+        padding: 5px;
+        font-size: 0.7rem;
+    }
+    
+    .time_options {
+        max-height: 160px;
+        width: 140px;
+    }
+    
+    .time_options > * {
+        height: 32px;
+        min-width: 120px;
+        line-height: 32px;
+        padding: 0 10px;
+        font-size: 0.85rem;
+    }
+    
+    .daylong_checkbox input {
+        width: 18px;
+        height: 18px;
+    }
+    
+    .popup_bottom_buttons {
+        padding: 0 12px 8px;
+    }
+    
+    .popup_bottom_buttons button {
+        padding: 0.4em 0.8em;
+        font-size: 0.8rem;
+    }
+}
+
+/* Small mobile devices */
+@media (max-width: 480px) {
+    .popup {
+        width: 280px;
+    }
+    
+    .popup_text_info {
+        padding: 4px 16px 10px;
+    }
+    
+    .popup_header_input {
+        font-size: 0.9rem;
+        padding: 6px 0;
+    }
+    
+    .date_of_event {
+        font-size: 0.65rem;
+        flex-wrap: wrap;
+    }
+    
+    .time_selector button {
+        padding: 4px;
+        font-size: 0.65rem;
+    }
+    
+    .daylong_option {
+        gap: 10px;
+    }
+    
+    .daylong_checkbox input {
+        width: 16px;
+        height: 16px;
+    }
+    
+    .popup_bottom_buttons button {
+        padding: 0.35em 0.7em;
+        font-size: 0.75rem;
+    }
+}

@@ -12,3 +12,52 @@
     right:0;
     transition: border-color 0.3s ease;
 }
+
+/* Tablet and below */
+@media (max-width: 1024px) {
+    .week_calendar {
+        overflow-x: auto;
+        overflow-y: hidden;
+    }
+}
+
+/* Tablet portrait and mobile landscape */
+@media (max-width: 768px) {
+    .week_calendar {
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+        scroll-snap-type: x proximity;
+    }
+    
+    .week_calendar > * {
+        min-width: 120px;
+        scroll-snap-align: start;
+    }
+}
+
+/* Mobile devices */
+@media (max-width: 640px) {
+    .week_calendar {
+        overflow-x: auto;
+        overflow-y: visible;
+        padding-bottom: 8px;
+        width: 100%;
+    }
+    
+    .week_calendar > * {
+        min-width: 100px;
+        flex-shrink: 0;
+    }
+}
+
+/* Small mobile devices */
+@media (max-width: 480px) {
+    .week_calendar {
+        width: 100%;
+    }
+    
+    .week_calendar > * {
+        min-width: 80px;
+    }
+}

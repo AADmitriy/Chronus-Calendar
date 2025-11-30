@@ -257,3 +257,205 @@
 .menuItem:hover {
     background-color: var(--bg-tertiary);
 }
+
+/* Tablet and below */
+@media (max-width: 1024px) {
+    .sidebar {
+        width: 220px;
+    }
+    
+    .createButton {
+        padding: 0 20px;
+        height: 52px;
+        font-size: 13px;
+    }
+    
+    .plusIcon {
+        width: 40px;
+        height: 40px;
+    }
+}
+
+/* Tablet portrait and mobile landscape - sidebar moves above content */
+@media (max-width: 768px) {
+    .sidebar {
+        width: 100%;
+        max-width: 100%;
+        position: static;
+        border-right: none;
+        border-bottom: 2px solid var(--border-color);
+        flex-shrink: 0;
+        height: auto;
+        max-height: 60vh;
+        overflow-y: auto;
+        overflow-x: hidden;
+    }
+    
+    .createButton {
+        padding: 0 16px;
+        height: 48px;
+        font-size: 12px;
+    }
+    
+    .plusIcon {
+        width: 36px;
+        height: 36px;
+    }
+    
+    .sectionTitle {
+        font-size: 13px;
+    }
+    
+    .calendarName {
+        font-size: 13px;
+    }
+    
+    .searchField {
+        padding: 6px 10px;
+    }
+    
+    .searchInput {
+        font-size: 13px;
+    }
+    
+    /* Arrange create button and mini calendar in a grid on tablet */
+    .createButtonContainer {
+        display: block;
+        width: 100%;
+        padding: 8px 12px 4px;
+    }
+    
+    .miniCalendarContainer {
+        display: block;
+        width: 100%;
+        padding: 4px 12px 8px;
+    }
+    
+    /* Make sections more compact on tablets */
+    .section {
+        padding: 4px 0;
+    }
+    
+    .calendarList {
+        max-height: 150px;
+    }
+}
+
+/* Mobile devices */
+@media (max-width: 640px) {
+    .sidebar {
+        width: 100%;
+        max-height: 50vh;
+    }
+    
+    /* Stack elements vertically on mobile */
+    .createButtonContainer,
+    .miniCalendarContainer {
+        display: block;
+        width: 100%;
+    }
+    
+    .createButtonContainer {
+        padding: 6px 8px 12px;
+    }
+    
+    .createButton {
+        padding: 0 12px;
+        height: 44px;
+        font-size: 11px;
+        border-radius: 22px;
+    }
+    
+    .plusIcon {
+        width: 32px;
+        height: 32px;
+    }
+    
+    .miniCalendarContainer {
+        padding: 0 8px 12px;
+    }
+    
+    .searchContainer {
+        padding: 0 8px 12px;
+    }
+    
+    .sectionHeader {
+        padding: 6px 16px;
+        min-height: 36px;
+    }
+    
+    .sectionTitle {
+        font-size: 12px;
+    }
+    
+    .calendarItem {
+        padding: 4px 16px;
+    }
+    
+    .calendarName {
+        font-size: 12px;
+    }
+    
+    .calendarCheckbox {
+        width: 20px;
+        height: 20px;
+    }
+    
+    .menuButton,
+    .addButton {
+        width: 28px;
+        height: 28px;
+    }
+    
+    .menuIcon,
+    .addIcon {
+        width: 18px;
+        height: 18px;
+    }
+    
+    .expandArrow {
+        width: 24px;
+        height: 24px;
+    }
+}
+
+/* Small mobile devices */
+@media (max-width: 480px) {
+    .sidebar {
+        width: 100%;
+        max-height: 40vh;
+    }
+    
+    .createButton {
+        font-size: 10px;
+        padding: 0 8px;
+        height: 40px;
+    }
+    
+    .plusIcon {
+        width: 28px;
+        height: 28px;
+    }
+    
+    .sectionHeader {
+        padding: 4px 12px;
+    }
+    
+    .calendarItem {
+        padding: 3px 12px;
+        gap: 8px;
+    }
+    
+    .calendarName {
+        font-size: 11px;
+    }
+    
+    .sectionTitle {
+        font-size: 11px;
+    }
+    
+    .emptyMessage {
+        font-size: 11px;
+        padding: 6px 12px;
+    }
+}

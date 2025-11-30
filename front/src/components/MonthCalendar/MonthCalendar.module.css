@@ -9,6 +9,7 @@
     border-radius: 28px;
     overflow: hidden;
     transition: background-color 0.3s ease, border-color 0.3s ease;
+    box-sizing: border-box;
 }
 
 .month_calendar {
@@ -37,4 +38,92 @@
     border-right: solid 1px var(--border-color);
     padding-top: .2rem;
     transition: border-color 0.3s ease;
+}
+
+/* Tablet and below */
+@media (max-width: 1024px) {
+    .month_calendar_wrapper {
+        min-height: 500px;
+        border-radius: 24px;
+    }
+    
+    .week_day_names {
+        font-size: 11px;
+    }
+    
+    .week_day_names > * {
+        font-size: 0.85em;
+    }
+}
+
+/* Tablet portrait and mobile landscape */
+@media (max-width: 768px) {
+    .month_calendar_wrapper {
+        min-height: 450px;
+        border-radius: 20px;
+        padding: 0;
+        width: 100%;
+        border-left: none;
+        border-right: none;
+        border-top: none;
+    }
+    
+    .week_day_names {
+        font-size: 10px;
+        max-height: 18px;
+    }
+    
+    .week_day_names > * {
+        font-size: 0.8em;
+        padding-top: 0.15rem;
+    }
+    
+    .month_calendar {
+        height: calc(100% - 18px);
+    }
+}
+
+/* Mobile devices */
+@media (max-width: 640px) {
+    .month_calendar_wrapper {
+        min-height: 400px;
+        border-radius: 12px;
+        width: 100%;
+    }
+    
+    .week_day_names {
+        font-size: 9px;
+        max-height: 16px;
+    }
+    
+    .week_day_names > * {
+        font-size: 0.75em;
+        padding-top: 0.1rem;
+    }
+    
+    .month_calendar {
+        height: calc(100% - 16px);
+    }
+}
+
+/* Small mobile devices */
+@media (max-width: 480px) {
+    .month_calendar_wrapper {
+        min-height: 350px;
+        border-radius: 8px;
+        width: 100%;
+    }
+    
+    .week_day_names {
+        font-size: 8px;
+        max-height: 14px;
+    }
+    
+    .week_day_names > * {
+        font-size: 0.7em;
+    }
+    
+    .month_calendar {
+        height: calc(100% - 14px);
+    }
 }

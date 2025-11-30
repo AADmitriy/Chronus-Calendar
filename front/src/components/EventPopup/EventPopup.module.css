@@ -79,3 +79,116 @@
     justify-content: start;
     align-items: center;
 }
+
+/* Tablet and below */
+@media (max-width: 1024px) {
+    .popup {
+        min-width: 240px;
+    }
+    
+    .popup_header {
+        font-size: 1.25rem;
+    }
+    
+    .date_of_event {
+        font-size: 0.8rem;
+    }
+}
+
+/* Tablet portrait and mobile landscape */
+@media (max-width: 768px) {
+    .popup {
+        min-width: 220px;
+        border-radius: 8px;
+    }
+    
+    .popup_buttons {
+        padding: 4px 10px;
+    }
+    
+    .popup_buttons button {
+        width: 36px;
+        height: 36px;
+        padding: 8px;
+    }
+    
+    .popup_buttons button svg {
+        width: 18px;
+        height: 18px;
+    }
+    
+    .popup_text_info {
+        padding: 0 24px 14px;
+    }
+    
+    .popup_header {
+        font-size: 1.125rem;
+    }
+    
+    .date_of_event {
+        font-size: 0.75rem;
+    }
+    
+    .event_participants {
+        margin-top: 0.4rem;
+        gap: 0.5rem;
+    }
+}
+
+/* Mobile devices */
+@media (max-width: 640px) {
+    .popup {
+        min-width: 200px;
+        border-radius: 6px;
+    }
+    
+    .popup_buttons {
+        padding: 3px 8px;
+    }
+    
+    .popup_buttons button {
+        width: 32px;
+        height: 32px;
+        padding: 6px;
+    }
+    
+    .popup_buttons button svg {
+        width: 16px;
+        height: 16px;
+    }
+    
+    .popup_text_info {
+        padding: 0 20px 12px;
+    }
+    
+    .popup_header {
+        font-size: 1rem;
+    }
+    
+    .date_of_event {
+        font-size: 0.7rem;
+    }
+}
+
+/* Small mobile devices */
+@media (max-width: 480px) {
+    .popup {
+        min-width: 180px;
+    }
+    
+    .popup_text_info {
+        padding: 0 16px 10px;
+    }
+    
+    .popup_header {
+        font-size: 0.9rem;
+    }
+    
+    .date_of_event {
+        font-size: 0.65rem;
+    }
+    
+    .event_participants {
+        gap: 0.4rem;
+    }
+}

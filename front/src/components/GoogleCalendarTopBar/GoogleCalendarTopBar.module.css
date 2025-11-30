@@ -203,3 +203,190 @@
     font-size: 16px;
     font-weight: 500;
 }
+
+/* Tablet and below */
+@media (max-width: 1024px) {
+    .topBar {
+        padding: 6px 12px;
+        min-height: 56px;
+    }
+    
+    .leftSection {
+        gap: 12px;
+    }
+    
+    .logoText {
+        font-size: 20px;
+    }
+    
+    .dateDisplay {
+        font-size: 20px;
+    }
+}
+
+/* Tablet portrait and mobile landscape */
+@media (max-width: 768px) {
+    .topBar {
+        padding: 4px 8px;
+        min-height: 52px;
+    }
+    
+    .leftSection {
+        gap: 8px;
+    }
+    
+    .rightSection {
+        gap: 4px;
+    }
+    
+    .logoIcon {
+        width: 32px;
+        height: 32px;
+    }
+    
+    .logoText {
+        font-size: 18px;
+    }
+    
+    .todayButton {
+        padding: 0 12px;
+        height: 32px;
+        font-size: 13px;
+    }
+    
+    .dateDisplay {
+        font-size: 18px;
+    }
+    
+    .iconButton {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .icon {
+        width: 24px;
+        height: 24px;
+    }
+    
+    .navButton {
+        width: 36px;
+        height: 36px;
+    }
+    
+    .viewButton {
+        padding: 0 8px 0 12px;
+        height: 32px;
+        font-size: 13px;
+        gap: 4px;
+    }
+}
+
+/* Mobile devices */
+@media (max-width: 640px) {
+    .topBar {
+        flex-wrap: wrap;
+        padding: 4px 6px;
+        min-height: auto;
+    }
+    
+    .leftSection {
+        gap: 6px;
+        flex: 1;
+        min-width: 0;
+    }
+    
+    .rightSection {
+        gap: 2px;
+    }
+    
+    .logoText {
+        display: none;
+    }
+    
+    .logoIcon {
+        width: 28px;
+        height: 28px;
+    }
+    
+    .todayButton {
+        padding: 0 8px;
+        height: 28px;
+        font-size: 12px;
+    }
+    
+    .dateDisplay {
+        font-size: 16px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    
+    .iconButton {
+        width: 36px;
+        height: 36px;
+    }
+    
+    .icon {
+        width: 20px;
+        height: 20px;
+    }
+    
+    .navButton {
+        width: 32px;
+        height: 32px;
+    }
+    
+    .profileIcon {
+        width: 32px;
+        height: 32px;
+        font-size: 14px;
+    }
+    
+    .profileButton {
+        width: 32px;
+        height: 32px;
+    }
+}
+
+/* Small mobile devices */
+@media (max-width: 480px) {
+    .topBar {
+        padding: 4px;
+    }
+    
+    .leftSection {
+        gap: 4px;
+    }
+    
+    /* Hide search and settings icons on very small screens */
+    .rightSection > button:nth-child(1),
+    .rightSection > button:nth-child(2) {
+        display: none;
+    }
+    
+    .dateDisplay {
+        font-size: 14px;
+        max-width: 120px;
+    }
+    
+    .todayButton {
+        padding: 0 6px;
+        font-size: 11px;
+    }
+    
+    .viewButton {
+        padding: 0 6px 0 8px;
+        font-size: 12px;
+    }
+    
+    .iconButton {
+        width: 32px;
+        height: 32px;
+        padding: 4px;
+    }
+    
+    .icon {
+        width: 18px;
+        height: 18px;
+    }
+}

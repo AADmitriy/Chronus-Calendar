@@ -114,3 +114,148 @@
     background-color: var(--accent-color);
     color: #ffffff;
 }
+
+/* Tablet and below */
+@media (max-width: 1024px) {
+    .miniCalendar {
+        padding: 6px;
+    }
+    
+    .monthYear {
+        font-size: 13px;
+    }
+    
+    .navButton {
+        width: 28px;
+        height: 28px;
+    }
+    
+    .navIcon {
+        width: 24px;
+        height: 24px;
+    }
+    
+    .weekDay {
+        font-size: 10px;
+    }
+    
+    .day {
+        font-size: 11px;
+    }
+}
+
+/* Tablet portrait and mobile landscape */
+@media (max-width: 768px) {
+    .miniCalendar {
+        padding: 5px;
+        border-radius: 6px;
+    }
+    
+    .header {
+        margin-bottom: 6px;
+    }
+    
+    .monthYear {
+        font-size: 12px;
+    }
+    
+    .navButton {
+        width: 26px;
+        height: 26px;
+    }
+    
+    .navIcon {
+        width: 22px;
+        height: 22px;
+    }
+    
+    .weekDay {
+        font-size: 9px;
+        padding: 3px 0;
+    }
+    
+    .day {
+        font-size: 10px;
+    }
+    
+    .daysGrid {
+        gap: 1px;
+    }
+}
+
+/* Mobile devices */
+@media (max-width: 640px) {
+    .miniCalendar {
+        padding: 4px;
+    }
+    
+    .header {
+        margin-bottom: 4px;
+        padding: 0 2px;
+    }
+    
+    .monthYear {
+        font-size: 11px;
+    }
+    
+    .navButton {
+        width: 24px;
+        height: 24px;
+        padding: 2px;
+    }
+    
+    .navIcon {
+        width: 20px;
+        height: 20px;
+    }
+    
+    .navigation {
+        gap: 2px;
+    }
+    
+    .weekDays {
+        margin-bottom: 2px;
+    }
+    
+    .weekDay {
+        font-size: 8px;
+        padding: 2px 0;
+    }
+    
+    .day {
+        font-size: 9px;
+    }
+}
+
+/* Small mobile devices */
+@media (max-width: 480px) {
+    .miniCalendar {
+        padding: 3px;
+    }
+    
+    .monthYear {
+        font-size: 10px;
+    }
+    
+    .navButton {
+        width: 22px;
+        height: 22px;
+    }
+    
+    .navIcon {
+        width: 18px;
+        height: 18px;
+    }
+    
+    .weekDay {
+        font-size: 7px;
+    }
+    
+    .day {
+        font-size: 8px;
+    }
+    
+    .selected {
+        border-width: 0.5px;
+    }
+}

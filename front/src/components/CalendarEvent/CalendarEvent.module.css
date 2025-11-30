@@ -61,3 +61,88 @@
         opacity: 0.9;
     }
 }
+
+/* Tablet and below */
+@media (max-width: 1024px) {
+    .event {
+        font-size: 11px;
+        border-radius: 5px;
+    }
+    
+    .event_header {
+        line-height: 14px;
+    }
+    
+    .event_time_range {
+        font-size: 0.9em;
+    }
+    
+    .resizeHandle {
+        height: 5px;
+        border-radius: 0 0 5px 5px;
+    }
+}
+
+/* Tablet portrait and mobile landscape */
+@media (max-width: 768px) {
+    .event {
+        font-size: 10px;
+        border-radius: 4px;
+        padding: 2px 4px;
+    }
+    
+    .event_header {
+        line-height: 13px;
+    }
+    
+    .event_time_range {
+        font-size: 0.85em;
+    }
+    
+    .small_event {
+        gap: 3px;
+    }
+    
+    .resizeHandle {
+        height: 4px;
+        border-radius: 0 0 4px 4px;
+    }
+}
+
+/* Mobile devices */
+@media (max-width: 640px) {
+    .event {
+        font-size: 9px;
+        border-radius: 3px;
+        padding: 1px 3px;
+    }
+    
+    .event_header {
+        line-height: 12px;
+        letter-spacing: 0;
+    }
+    
+    .event_time_range {
+        font-size: 0.8em;
+    }
+    
+    .small_event {
+        gap: 2px;
+    }
+}
+
+/* Small mobile devices */
+@media (max-width: 480px) {
+    .event {
+        font-size: 8px;
+        padding: 1px 2px;
+    }
+    
+    .event_header {
+        line-height: 11px;
+    }
+    
+    .event_time_range {
+        font-size: 0.75em;
+    }
+}

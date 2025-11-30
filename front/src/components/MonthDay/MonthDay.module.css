@@ -123,3 +123,128 @@
     outline: none;
     border: none;
 }
+
+/* Tablet and below */
+@media (max-width: 1024px) {
+    .day_date_number {
+        height: 24px;
+        width: 24px;
+        font-size: 11px;
+    }
+    
+    .event_indicators {
+        gap: 1.5px;
+    }
+    
+    .event_indicator {
+        width: 3.5px;
+        height: 3.5px;
+    }
+    
+    .more_events_count {
+        font-size: 8px;
+    }
+    
+    .more_events_btn {
+        font-size: 11px;
+        height: 22px;
+    }
+}
+
+/* Tablet portrait and mobile landscape */
+@media (max-width: 768px) {
+    .day_date_number {
+        height: 22px;
+        width: 22px;
+        font-size: 10px;
+    }
+    
+    .event_indicators {
+        gap: 1px;
+        margin-top: 1px;
+    }
+    
+    .event_indicator {
+        width: 3px;
+        height: 3px;
+    }
+    
+    .more_events_count {
+        font-size: 7px;
+        margin-left: 1px;
+    }
+    
+    .more_events_btn {
+        font-size: 10px;
+        height: 20px;
+        top: 22px;
+    }
+    
+    .events_container {
+        height: calc(100% - 22px - 2px);
+    }
+}
+
+/* Mobile devices */
+@media (max-width: 640px) {
+    .day_header {
+        padding: 1px 0;
+    }
+    
+    .day_date_number {
+        height: 20px;
+        width: 20px;
+        font-size: 9px;
+    }
+    
+    .event_indicators {
+        gap: 1px;
+    }
+    
+    .event_indicator {
+        width: 2.5px;
+        height: 2.5px;
+    }
+    
+    .more_events_count {
+        font-size: 6px;
+    }
+    
+    .more_events_btn {
+        font-size: 9px;
+        height: 18px;
+        top: 20px;
+    }
+    
+    .events_container {
+        height: calc(100% - 20px - 2px);
+    }
+}
+
+/* Small mobile devices */
+@media (max-width: 480px) {
+    .day_date_number {
+        height: 18px;
+        width: 18px;
+        font-size: 8px;
+    }
+    
+    .event_indicator {
+        width: 2px;
+        height: 2px;
+    }
+    
+    .more_events_count {
+        font-size: 5px;
+    }
+    
+    .more_events_btn {
+        font-size: 8px;
+        height: 16px;
+        top: 18px;
+    }
+    
+    .events_container {
+        height: calc(100% - 18px - 2px);
+    }
+}
