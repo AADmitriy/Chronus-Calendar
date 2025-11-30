@@ -323,7 +323,8 @@ export const updateExistingCalendar = createAsyncThunk(
     }
 
     if (response.success) {
-      return response.calendar;
+      // Backend returns updated_fields, not calendar
+      return response.updated_fields || response.calendar;
     }
     return rejectWithValue(response.message || "Failed to update calendar");
   }
@@ -656,12 +657,16 @@ const calendarSlice = createSlice({
       })
       .addCase(updateExistingCalendar.fulfilled, (state, action) => {
         state.loading = false;
-        const updatedCalendar = action.payload;
-        const internalIndex = state.internalCalendars.findIndex(c => c.id === updatedCalendar.id);
+        const updatedCalendar = {
+          ...action.payload,
+          id: action.payload.id || action.payload._id
+        };
+        const calendarId = updatedCalendar.id;
+        const internalIndex = state.internalCalendars.findIndex(c => c.id === calendarId || c._id === calendarId);
         if (internalIndex !== -1) {
           state.internalCalendars[internalIndex] = updatedCalendar;
         }
-        const externalIndex = state.externalCalendars.findIndex(c => c.id === updatedCalendar.id);
+        const externalIndex = state.externalCalendars.findIndex(c => c.id === calendarId || c._id === calendarId);
         if (externalIndex !== -1) {
           state.externalCalendars[externalIndex] = updatedCalendar;
         }

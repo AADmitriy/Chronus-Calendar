@@ -3,8 +3,9 @@ import { useDispatch, useSelector } from 'react-redux';
 import styles from './GoogleCalendarSidebar.module.css';
 import MiniCalendar from '../MiniCalendar/MiniCalendar';
 import CalendarCreationPopup from '../CalendarCreationPopup/CalendarCreationPopup';
+import CalendarEditPopup from '../CalendarEditPopup/CalendarEditPopup';
 import ShareCalendarPopup from '../ShareCalendarPopup/ShareCalendarPopup';
-import { setCurrentCalendar, toggleCalendarVisibility, createNewCalendar, fetchUserCalendars, removeCalendar, leaveSharedCalendar } from '../../store/calendarSlice';
+import { setCurrentCalendar, toggleCalendarVisibility, createNewCalendar, fetchUserCalendars, removeCalendar, leaveSharedCalendar, updateExistingCalendar } from '../../store/calendarSlice';
 import { setCookie, CALENDAR_COOKIE_KEYS } from '../../utils/cookieUtils';
 
 export default function GoogleCalendarSidebar({ collapsed, currentDate, onDateSelect, currentView = 'Day' }) {
@@ -14,12 +15,14 @@ export default function GoogleCalendarSidebar({ collapsed, currentDate, onDateSe
     const internalCalendars = useSelector((state) => state.calendar.internalCalendars);
     const externalCalendars = useSelector((state) => state.calendar.externalCalendars);
     const visibleCalendars = useSelector((state) => state.calendar.visibleCalendars);
+    const user = useSelector((state) => state.auth.user);
     
     const [myCalendarsExpanded, setMyCalendarsExpanded] = useState(true);
     const [otherCalendarsExpanded, setOtherCalendarsExpanded] = useState(true);
     const [showCreatePopup, setShowCreatePopup] = useState(false);
     const [openMenuId, setOpenMenuId] = useState(null);
     const [shareCalendarId, setShareCalendarId] = useState(null);
+    const [editCalendarId, setEditCalendarId] = useState(null);
     const [menuPosition, setMenuPosition] = useState({ top: 0, left: 0 });
 
     useEffect(() => {
@@ -71,6 +74,12 @@ export default function GoogleCalendarSidebar({ collapsed, currentDate, onDateSe
         setShareCalendarId(calendarId);
     };
 
+    const handleEditClick = (e, calendarId) => {
+        e.stopPropagation();
+        setOpenMenuId(null);
+        setEditCalendarId(calendarId);
+    };
+
     const handleDeleteClick = async (e, calendarId) => {
         e.stopPropagation();
         setOpenMenuId(null);
@@ -119,6 +128,23 @@ export default function GoogleCalendarSidebar({ collapsed, currentDate, onDateSe
             const errorMessage = typeof error === 'string' ? error : (error?.message || error || 'Unknown error');
             alert('Failed to leave calendar: ' + errorMessage);
         }
+    };
+
+    // Helper function to check if user is an editor for a calendar
+    const isUserEditor = (calendar) => {
+        if (!user || !calendar) return false;
+        const userId = user._id || user.id;
+        if (!userId) return false;
+        
+        // If user is the owner, they can edit
+        if (calendar.owner_id === userId) return true;
+        
+        // Check if user is in editors object with value true
+        if (calendar.editors && calendar.editors[userId] === true) {
+            return true;
+        }
+        
+        return false;
     };
 
     // Close menu when clicking outside
@@ -331,11 +357,46 @@ export default function GoogleCalendarSidebar({ collapsed, currentDate, onDateSe
                 />
             )}
 
+            {editCalendarId && (() => {
+                const calendar = [...internalCalendars, ...externalCalendars].find(c => c.id === editCalendarId);
+                if (!calendar) return null;
+                
+                return (
+                    <CalendarEditPopup
+                        calendar={calendar}
+                        onClose={() => setEditCalendarId(null)}
+                        onSave={async (calendarData) => {
+                            try {
+                                console.log('[GoogleCalendarSidebar] Updating calendar:', editCalendarId, calendarData);
+                                
+                                await dispatch(updateExistingCalendar({
+                                    calendarId: editCalendarId,
+                                    updates: calendarData
+                                })).unwrap();
+                                
+                                console.log('[GoogleCalendarSidebar] Calendar updated successfully');
+                                
+                                // Refetch calendars to update the list
+                                await dispatch(fetchUserCalendars()).unwrap();
+                                
+                                setEditCalendarId(null);
+                                
+                                alert('Calendar updated successfully!');
+                            } catch (error) {
+                                console.error('[GoogleCalendarSidebar] Failed to update calendar:', error);
+                                alert('Failed to update calendar: ' + (error || 'Unknown error'));
+                            }
+                        }}
+                    />
+                );
+            })()}
+
             {openMenuId && (() => {
                 const calendar = [...internalCalendars, ...externalCalendars].find(c => c.id === openMenuId);
                 if (!calendar) return null;
                 
                 const isExternal = externalCalendars.some(c => c.id === calendar.id);
+                const canEdit = isUserEditor(calendar);
                 
                 return (
                     <div 
@@ -347,17 +408,33 @@ export default function GoogleCalendarSidebar({ collapsed, currentDate, onDateSe
                         onClick={(e) => e.stopPropagation()}
                     >
                         {isExternal ? (
-                            // Shared calendar menu - only Leave option
-                            <button
-                                className={styles.menuItem}
-                                onClick={(e) => handleLeaveClick(e, calendar.id)}
-                                style={{ color: '#d32f2f' }}
-                            >
-                                Leave
-                            </button>
-                        ) : (
-                            // Own calendar menu - Share and Delete options
+                            // Shared calendar menu - Edit (if editor) and Leave options
                             <>
+                                {canEdit && (
+                                    <button
+                                        className={styles.menuItem}
+                                        onClick={(e) => handleEditClick(e, calendar.id)}
+                                    >
+                                        Edit
+                                    </button>
+                                )}
+                                <button
+                                    className={styles.menuItem}
+                                    onClick={(e) => handleLeaveClick(e, calendar.id)}
+                                    style={{ color: '#d32f2f' }}
+                                >
+                                    Leave
+                                </button>
+                            </>
+                        ) : (
+                            // Own calendar menu - Edit, Share and Delete options
+                            <>
+                                <button
+                                    className={styles.menuItem}
+                                    onClick={(e) => handleEditClick(e, calendar.id)}
+                                >
+                                    Edit
+                                </button>
                                 <button
                                     className={styles.menuItem}
                                     onClick={(e) => handleShareClick(e, calendar.id)}
