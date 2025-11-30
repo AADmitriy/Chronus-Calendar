@@ -162,6 +162,17 @@ export default function GoogleCalendarSidebar({ collapsed, currentDate, onDateSe
                         </svg>
                         <span className={styles.sectionTitle}>My calendars</span>
                     </div>
+                    <button 
+                        className={styles.addButton}
+                        onClick={(e) => {
+                            e.stopPropagation();
+                            setShowCreatePopup(true);
+                        }}
+                    >
+                        <svg viewBox="0 0 24 24" className={styles.addIcon}>
+                            <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" fill="currentColor"/>
+                        </svg>
+                    </button>
                 </div>
                 {myCalendarsExpanded && (
                     <div className={styles.calendarList}>
@@ -229,11 +240,6 @@ export default function GoogleCalendarSidebar({ collapsed, currentDate, onDateSe
                         </svg>
                         <span className={styles.sectionTitle}>Shared with me</span>
                     </div>
-                    <button className={styles.addButton}>
-                        <svg viewBox="0 0 24 24" className={styles.addIcon}>
-                            <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" fill="currentColor"/>
-                        </svg>
-                    </button>
                 </div>
                 {otherCalendarsExpanded && (
                     <div className={styles.calendarList}>
