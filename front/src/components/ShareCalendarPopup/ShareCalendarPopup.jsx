@@ -4,7 +4,7 @@ import styles from "./ShareCalendarPopup.module.css";
 import CloseIcon from '../../svgs/Close.svg?react';
 import { refreshToken } from "../../apiSevises/authorization.js";
 import { updateToken, logout, showLoginModal } from "../../store/authSlice.js";
-import { shareCalendar } from "../../apiSevises/calendar.js";
+import { shareCalendar, getCalendarUsers } from "../../apiSevises/calendar.js";
 import { fetchUserCalendars } from "../../store/calendarSlice.js";
 
 export default function ShareCalendarPopup({ calendarId, onClose }) {
@@ -17,7 +17,41 @@ export default function ShareCalendarPopup({ calendarId, onClose }) {
     const [sharingUserId, setSharingUserId] = useState(null);
     const [sharePermission, setSharePermission] = useState(true); // true = editor, false = reader
     const [successMessage, setSuccessMessage] = useState(null);
+    const [existingUserIds, setExistingUserIds] = useState(new Set()); // Users already in the calendar
     const searchTimeoutRef = useRef(null);
+
+    // Fetch existing calendar users when popup opens
+    useEffect(() => {
+        const fetchExistingUsers = async () => {
+            if (!calendarId || !token) return;
+            
+            try {
+                let response = await getCalendarUsers(calendarId, token);
+                
+                // Handle token refresh if needed
+                if (response.status === 403) {
+                    try {
+                        const refreshData = await refreshToken();
+                        dispatch(updateToken({ token: refreshData.token }));
+                        response = await getCalendarUsers(calendarId, refreshData.token);
+                    } catch (refreshError) {
+                        console.error("Failed to refresh token:", refreshError);
+                        return;
+                    }
+                }
+                
+                if (response.success && response.users) {
+                    // Create a Set of user IDs already in the calendar (owner, editors, readers)
+                    const userIds = new Set(response.users.map(user => user._id));
+                    setExistingUserIds(userIds);
+                }
+            } catch (err) {
+                console.error("Error fetching calendar users:", err);
+            }
+        };
+        
+        fetchExistingUsers();
+    }, [calendarId, token, dispatch]);
 
     useEffect(() => {
         // Debounce search - wait 300ms after user stops typing
@@ -57,7 +91,9 @@ export default function ShareCalendarPopup({ calendarId, onClose }) {
                         });
                         if (retryResponse.ok) {
                             const data = await retryResponse.json();
-                            setUsers(data.users || []);
+                            // Filter out users already in the calendar
+                            const filteredUsers = (data.users || []).filter(user => !existingUserIds.has(user._id));
+                            setUsers(filteredUsers);
                         } else {
                             setError("Failed to search users");
                             setUsers([]);
@@ -71,7 +107,9 @@ export default function ShareCalendarPopup({ calendarId, onClose }) {
                     }
                 } else if (response.ok) {
                     const data = await response.json();
-                    setUsers(data.users || []);
+                    // Filter out users already in the calendar
+                    const filteredUsers = (data.users || []).filter(user => !existingUserIds.has(user._id));
+                    setUsers(filteredUsers);
                 } else {
                     const errorData = await response.json().catch(() => ({ message: "Failed to search users" }));
                     setError(errorData.message || "Failed to search users");
@@ -91,7 +129,7 @@ export default function ShareCalendarPopup({ calendarId, onClose }) {
                 clearTimeout(searchTimeoutRef.current);
             }
         };
-    }, [searchQuery, token, dispatch]);
+    }, [searchQuery, token, dispatch, existingUserIds]);
 
     const handleUserSelect = (user) => {
         // Show permission selector
@@ -133,7 +171,14 @@ export default function ShareCalendarPopup({ calendarId, onClose }) {
             }
 
             if (response.success) {
-                setSuccessMessage(`Calendar shared with ${users.find(u => u._id === userId)?.full_name || users.find(u => u._id === userId)?.email || 'user'} as ${isEditor ? 'editor' : 'reader'}`);
+                const sharedUserName = users.find(u => u._id === userId)?.full_name || users.find(u => u._id === userId)?.email || 'user';
+                setSuccessMessage(`Calendar shared with ${sharedUserName} as ${isEditor ? 'editor' : 'reader'}`);
+                
+                // Add user to existing users set to prevent duplicate sharing
+                setExistingUserIds(prev => new Set([...prev, userId]));
+                
+                // Remove user from search results immediately
+                setUsers(prevUsers => prevUsers.filter(u => u._id !== userId));
                 
                 // Refresh calendar list
                 try {

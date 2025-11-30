@@ -16,8 +16,30 @@ export class CalendarController {
         }
         const donor = await User.findById(req.user)
         try {
+            const userIds = Object.keys(req.body.editors);
+            const calendar = req.calendar;
+            
+            // Validate: Check if any user is already in the calendar or is the owner
+            const alreadyInCalendar = [];
+            for (const userId of userIds) {
+                // Check if user is the owner
+                if (calendar.owner_id === userId) {
+                    alreadyInCalendar.push(userId);
+                    continue;
+                }
+                // Check if user is already in editors (as editor or reader)
+                if (calendar.editors && userId in calendar.editors) {
+                    alreadyInCalendar.push(userId);
+                }
+            }
+            
+            if (alreadyInCalendar.length > 0) {
+                const users = await User.findAllArray("_id", alreadyInCalendar);
+                const userNames = users.map(u => u.full_name || u.email || u.login).join(", ");
+                return res.status(400).json(err_resp(`User(s) ${userNames} are already in this calendar`));
+            }
+            
             const result = Calendar.share_calendar(req.body.calendar_id, req.body.editors);
-            const userIds = Object.keys(req.body.editors)
             const users_to_send = await User.findAllArray("_id", userIds)
             for (const user of users_to_send) {
                 const payload = {
