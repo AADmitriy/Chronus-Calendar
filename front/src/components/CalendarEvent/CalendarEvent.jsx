@@ -6,7 +6,7 @@ import { calculate_resize, calculate_drag, calculate_header_height } from "../..
 import { fetchCalendarEvents, updateExistingEvent } from "../../store/calendarSlice";
 // import { update_event } from "../../utils/backend_connect_functions"
 
-export default function CalendarEvent({event, setEvents, setPopupEvent, calendarColor = '#1a73e8'}) {
+export default function CalendarEvent({event, setEvents, setPopupEvent, calendarColor = '#1a73e8', calendarName = 'Unknown Calendar', isSelected = false}) {
     const dispatch = useDispatch();
     const currentCalendarId = useSelector((state) => state.calendar.currentCalendarId);
     const change_event = (event_to_change, key_values) => {
@@ -219,10 +219,16 @@ export default function CalendarEvent({event, setEvents, setPopupEvent, calendar
     
     const backgroundColor = hexToRgba(calendarColor, 0.6);
 
+    // Add glow effect when this calendar is selected
+    const glowStyle = isSelected ? {
+        boxShadow: `0 0 8px 2px ${calendarColor}, 0 0 16px 4px ${calendarColor}40`
+    } : {};
+
     return (
-        <div className={`${styles.event} ${is_event_small ? styles.small_event : ""}`}
+        <div className={`${styles.event} ${is_event_small ? styles.small_event : ""} ${isSelected ? styles.selected : ""}`}
             key={event.id}
-            style={{ top: event.y, height: event.height, background: backgroundColor }}
+            style={{ top: event.y, height: event.height, background: backgroundColor, ...glowStyle }}
+            title={`Calendar: ${calendarName}`}
             onMouseDown={(e) => {
                 handleMouseDown(e)
                 startDrag(e, event.id)

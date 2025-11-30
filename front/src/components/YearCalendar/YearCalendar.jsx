@@ -112,6 +112,15 @@ export default function YearCalendar({ currentDate = new Date(), onDateSelect })
         });
         return map;
     }, [internalCalendars, externalCalendars]);
+    
+    // Create a map of calendarId -> name for quick lookup
+    const calendarNameMap = useMemo(() => {
+        const map = {};
+        [...internalCalendars, ...externalCalendars].forEach(cal => {
+            map[cal.id] = cal.name || 'Unknown Calendar';
+        });
+        return map;
+    }, [internalCalendars, externalCalendars]);
 
     // Group events by month and day
     const eventsByMonth = useMemo(() => {
@@ -156,6 +165,8 @@ export default function YearCalendar({ currentDate = new Date(), onDateSelect })
                         monthName={monthNames[index]}
                         events={eventsByMonth[index] || {}}
                         calendarColorMap={calendarColorMap}
+                        calendarNameMap={calendarNameMap}
+                        currentCalendarId={currentCalendarId}
                         onDateClick={handleDateClick}
                     />
                 ))}

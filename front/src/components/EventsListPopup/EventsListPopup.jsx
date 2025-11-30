@@ -5,7 +5,7 @@ import MonthDayEvent from "../MonthDayEvent/MonthDayEvent";
 
 export default function EventsListPopup({
     events, position, onCloseList, setEvents, 
-    dragEventHandlers, setPopupEvent, setListPopupEvents, calendarColorMap = {}}) {
+    dragEventHandlers, setPopupEvent, setListPopupEvents, calendarColorMap = {}, calendarNameMap = {}, currentCalendarId = null}) {
 
     const date = events[0].date
     const week_day_name = get_name_of_week_day(date).slice(0, 3)
@@ -24,6 +24,8 @@ export default function EventsListPopup({
                 {sorted_events.map((event, ind) => {
                     const calendarId = event.calendarId;
                     const calendarColor = calendarColorMap[calendarId] || '#1a73e8';
+                    const calendarName = calendarNameMap[calendarId] || 'Unknown Calendar';
+                    const isSelected = calendarId === currentCalendarId;
                     return (
                         <MonthDayEvent
                             key={event.id}
@@ -34,6 +36,8 @@ export default function EventsListPopup({
                             setPopupEvent={setPopupEvent}
                             top_offset={ind * 26}
                             calendarColor={calendarColor}
+                            calendarName={calendarName}
+                            isSelected={isSelected}
                         />
                     );
                 })}

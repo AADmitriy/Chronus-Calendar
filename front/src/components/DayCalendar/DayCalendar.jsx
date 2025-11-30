@@ -53,6 +53,15 @@ export default function DayCalendar({
         return map;
     }, [internalCalendars, externalCalendars]);
     
+    // Create a map of calendarId -> name for quick lookup
+    const calendarNameMap = useMemo(() => {
+        const map = {};
+        [...internalCalendars, ...externalCalendars].forEach(cal => {
+            map[cal.id] = cal.name || 'Unknown Calendar'; // Default name if no name
+        });
+        return map;
+    }, [internalCalendars, externalCalendars]);
+    
     const [events, setEvents] = useState([])
     const [popupEvent, setPopupEvent] = useState(null)
     const [eventInCreation, setEventInCreation] = useState(null)
@@ -268,6 +277,8 @@ export default function DayCalendar({
                         {events.map(event => {
                             const calendarId = event.calendarId || currentCalendarId;
                             const calendarColor = calendarColorMap[calendarId] || '#1a73e8';
+                            const calendarName = calendarNameMap[calendarId] || 'Unknown Calendar';
+                            const isSelected = calendarId === currentCalendarId;
                             return (
                                 <CalendarEvent 
                                   key={event.id}
@@ -275,6 +286,8 @@ export default function DayCalendar({
                                   setEvents={setEvents}
                                   setPopupEvent={setPopupEvent}
                                   calendarColor={calendarColor}
+                                  calendarName={calendarName}
+                                  isSelected={isSelected}
                                 />
                             );
                         })}

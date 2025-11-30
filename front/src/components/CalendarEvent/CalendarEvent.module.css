@@ -48,3 +48,16 @@
     cursor: ns-resize;
     border-radius: 0 0 6px 6px;
 }
+
+.selected {
+    animation: glow-pulse 2s ease-in-out infinite;
+}
+
+@keyframes glow-pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.9;
+    }
+}

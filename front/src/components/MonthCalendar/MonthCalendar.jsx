@@ -178,6 +178,15 @@ export default function MonthCalendar({currentDate = new Date()}) {
         });
         return map;
     }, [internalCalendars, externalCalendars]);
+    
+    // Create a map of calendarId -> name for quick lookup
+    const calendarNameMap = useMemo(() => {
+        const map = {};
+        [...internalCalendars, ...externalCalendars].forEach(cal => {
+            map[cal.id] = cal.name || 'Unknown Calendar';
+        });
+        return map;
+    }, [internalCalendars, externalCalendars]);
 
     // Group events by date (using date string as key to handle all days correctly)
     const eventsByDate = useMemo(() => {
@@ -310,6 +319,7 @@ export default function MonthCalendar({currentDate = new Date()}) {
                             events={allDayEvents}
                             backendEvents={backendDayEvents}
                             calendarColorMap={calendarColorMap}
+                            calendarNameMap={calendarNameMap}
                             currentCalendarId={currentCalendarId}
                             isDragTargetDay={dragTargetDay && isSameDate(dragTargetDay, day.date)}
                             onHoverDay={onDayHover}
@@ -347,6 +357,8 @@ export default function MonthCalendar({currentDate = new Date()}) {
                    setPopupEvent={setPopupEvent}
                    setListPopupEvents={setListPopupEvents}
                    calendarColorMap={calendarColorMap}
+                   calendarNameMap={calendarNameMap}
+                   currentCalendarId={currentCalendarId}
                 />
             : ""}
             {eventInEdit ?

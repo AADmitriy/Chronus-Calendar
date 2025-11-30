@@ -33,7 +33,7 @@ function getMonthMatrix(currentDate) {
     return days;
 }
 
-export default function YearMonth({ monthDate, monthName, events = {}, calendarColorMap = {}, onDateClick }) {
+export default function YearMonth({ monthDate, monthName, events = {}, calendarColorMap = {}, calendarNameMap = {}, currentCalendarId = null, onDateClick }) {
     const monthDays = getMonthMatrix(monthDate);
     const weekDayNames = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
 
@@ -52,9 +52,20 @@ export default function YearMonth({ monthDate, monthName, events = {}, calendarC
                     {monthDays.map((day, index) => {
                         const dayEvents = events[day.date.getDate()] || [];
                         const hasEvents = dayEvents.length > 0;
-                        const eventColors = dayEvents
+                        const eventIndicators = dayEvents
                             .slice(0, 3) // Show max 3 event indicators
-                            .map(event => calendarColorMap[event.calendarId] || '#1a73e8');
+                            .map(event => ({
+                                color: calendarColorMap[event.calendarId] || '#1a73e8',
+                                name: calendarNameMap[event.calendarId] || 'Unknown Calendar',
+                                calendarId: event.calendarId,
+                                isSelected: event.calendarId === currentCalendarId
+                            }));
+                        
+                        // Create tooltip text with all calendar names
+                        const calendarNames = dayEvents
+                            .map(event => calendarNameMap[event.calendarId] || 'Unknown Calendar')
+                            .filter((name, idx, arr) => arr.indexOf(name) === idx) // Remove duplicates
+                            .join(', ');
 
                         return (
                             <div
@@ -63,19 +74,26 @@ export default function YearMonth({ monthDate, monthName, events = {}, calendarC
                                     !day.inCurrentMonth ? styles.other_month : ''
                                 } ${day.isToday ? styles.today : ''}`}
                                 onClick={() => day.inCurrentMonth && onDateClick && onDateClick(day.date)}
+                                title={hasEvents ? `Calendars: ${calendarNames}` : ''}
                             >
                                 <span className={styles.day_number}>
                                     {day.date.getDate()}
                                 </span>
                                 {hasEvents && (
                                     <div className={styles.event_indicators}>
-                                        {eventColors.map((color, idx) => (
-                                            <div
-                                                key={idx}
-                                                className={styles.event_indicator}
-                                                style={{ backgroundColor: color }}
-                                            />
-                                        ))}
+                                        {eventIndicators.map((indicator, idx) => {
+                                            const glowStyle = indicator.isSelected ? {
+                                                boxShadow: `0 0 4px 1px ${indicator.color}, 0 0 8px 2px ${indicator.color}60`
+                                            } : {};
+                                            return (
+                                                <div
+                                                    key={idx}
+                                                    className={`${styles.event_indicator} ${indicator.isSelected ? styles.selected : ''}`}
+                                                    style={{ backgroundColor: indicator.color, ...glowStyle }}
+                                                    title={`Calendar: ${indicator.name}`}
+                                                />
+                                            );
+                                        })}
                                         {dayEvents.length > 3 && (
                                             <span className={styles.more_events}>+{dayEvents.length - 3}</span>
                                         )}

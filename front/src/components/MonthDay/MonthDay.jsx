@@ -32,7 +32,7 @@ function setup_eventFunctions(setEvents, setEventInCreation, date, currentCalend
     }
 }
 
-function display_events(events, setEvents, dragEventHandlers, setPopupEvent, setListPopupEvents, setListPopupPosition, calendarColorMap = {}) {
+function display_events(events, setEvents, dragEventHandlers, setPopupEvent, setListPopupEvents, setListPopupPosition, calendarColorMap = {}, calendarNameMap = {}, currentCalendarId = null) {
     const sorted_events = events.sort((a, b) => (a.startMinutes - b.startMinutes) * 10000 + (b.endMinutes - a.endMinutes));
     if (events.length < 3) {
         return (
@@ -40,6 +40,8 @@ function display_events(events, setEvents, dragEventHandlers, setPopupEvent, set
                 {sorted_events.map((event, ind) => {
                     const calendarId = event.calendarId;
                     const calendarColor = calendarColorMap[calendarId] || '#1a73e8';
+                    const calendarName = calendarNameMap[calendarId] || 'Unknown Calendar';
+                    const isSelected = calendarId === currentCalendarId;
                     return (
                         <MonthDayEvent
                             key={event.id}
@@ -49,6 +51,8 @@ function display_events(events, setEvents, dragEventHandlers, setPopupEvent, set
                             setPopupEvent={setPopupEvent}
                             top_offset={(ind === 1) ? 26 : null}
                             calendarColor={calendarColor}
+                            calendarName={calendarName}
+                            isSelected={isSelected}
                         />
                     );
                 })}
@@ -59,6 +63,8 @@ function display_events(events, setEvents, dragEventHandlers, setPopupEvent, set
     const firstEvent = sorted_events[0];
     const firstEventCalendarId = firstEvent.calendarId;
     const firstEventColor = calendarColorMap[firstEventCalendarId] || '#1a73e8';
+    const firstEventName = calendarNameMap[firstEventCalendarId] || 'Unknown Calendar';
+    const isSelected = firstEventCalendarId === currentCalendarId;
 
     return (
         <div className={styles.real_events}>
@@ -69,6 +75,8 @@ function display_events(events, setEvents, dragEventHandlers, setPopupEvent, set
                 setPopupEvent={setPopupEvent}
                 setListPopupEvents={setListPopupEvents}
                 calendarColor={firstEventColor}
+                calendarName={firstEventName}
+                isSelected={isSelected}
             />
             <button className={styles.more_events_btn}
                     onClick={(e) => {
@@ -83,7 +91,7 @@ function display_events(events, setEvents, dragEventHandlers, setPopupEvent, set
 
 export default function MonthDay({
     day, setEvents, setPopupEvent, setListPopupEvents, setListPopupPosition,
-    events, backendEvents = [], calendarColorMap = {}, currentCalendarId, isDragTargetDay, onHoverDay, dragEventHandlers, ghostEvent,}) {
+    events, backendEvents = [], calendarColorMap = {}, calendarNameMap = {}, currentCalendarId, isDragTargetDay, onHoverDay, dragEventHandlers, ghostEvent,}) {
 
     const key_value = day.key
     const date = day.date
@@ -145,11 +153,13 @@ export default function MonthDay({
                     setPopupEvent={setPopupEvent}
                     isGhost={true}
                     calendarColor={calendarColorMap[ghostEvent.calendarId] || '#1a73e8'}
+                    calendarName={calendarNameMap[ghostEvent.calendarId] || 'Unknown Calendar'}
+                    isSelected={ghostEvent.calendarId === currentCalendarId}
                 /> : ""}
                 {display_events(
                     events, setEvents, dragEventHandlers, 
                     setPopupEvent, setListPopupEvents, setListPopupPosition,
-                    calendarColorMap
+                    calendarColorMap, calendarNameMap, currentCalendarId
                 )}
             </div>
             {eventInCreation ?

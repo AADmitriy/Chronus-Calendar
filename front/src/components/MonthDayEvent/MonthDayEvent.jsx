@@ -5,7 +5,7 @@ import { useRef } from "react"
 
 export default function MonthDayEvent({
     event, setEvents, dragEventHandlers, 
-    setPopupEvent, isGhost=false, top_offset=null, setListPopupEvents=null, calendarColor = '#1a73e8'}) {
+    setPopupEvent, isGhost=false, top_offset=null, setListPopupEvents=null, calendarColor = '#1a73e8', calendarName = 'Unknown Calendar', isSelected = false}) {
     const startPos = useRef({ x: 0, y: 0 });
     const isDragging = useRef(false);
 
@@ -76,13 +76,19 @@ export default function MonthDayEvent({
     };
     
     const backgroundColor = hexToRgba(calendarColor, 0.6);
+    
+    // Add glow effect when this calendar is selected
+    const glowStyle = isSelected ? {
+        boxShadow: `0 0 8px 2px ${calendarColor}, 0 0 16px 4px ${calendarColor}40`
+    } : {};
 
     return (
         <div className={
-            `${styles.month_day_event} ${isGhost ? styles.ghost_event : ""} ${event.isGhostOrigin ? styles.ghost_origin : ""}`
+            `${styles.month_day_event} ${isGhost ? styles.ghost_event : ""} ${event.isGhostOrigin ? styles.ghost_origin : ""} ${isSelected ? styles.selected : ""}`
             }
              key={event.id}
-             style={{ top: (isGhost ? 0 : (top_offset ? top_offset : 0)), background: backgroundColor }}
+             style={{ top: (isGhost ? 0 : (top_offset ? top_offset : 0)), background: backgroundColor, ...glowStyle }}
+             title={`Calendar: ${calendarName}`}
              onMouseDown={handleMouseDown}>
             {isAllDayEvent ? "" :
             <span className={styles.event_time_range}>{event_time_range}</span>}
