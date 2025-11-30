@@ -379,6 +379,9 @@ export default function GoogleCalendarSidebar({ collapsed, currentDate, onDateSe
                                 // Refetch calendars to update the list
                                 await dispatch(fetchUserCalendars()).unwrap();
                                 
+                                // Note: User deletions are handled inside CalendarEditPopup's handleSave
+                                // This callback only handles calendar metadata updates
+                                
                                 setEditCalendarId(null);
                                 
                                 alert('Calendar updated successfully!');

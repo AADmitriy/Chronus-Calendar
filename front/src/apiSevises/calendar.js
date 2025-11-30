@@ -321,4 +321,24 @@ export const leaveCalendar = async (calendarId, token) => {
   return parsed;
 };
 
+/**
+ * Get users involved in a calendar
+ * GET /api/users/calendar/:calendar_id
+ * @param {string} calendarId
+ * @param {string} token - Access token for authentication
+ * @returns {Promise<Object>} { status: number, success: boolean, users?: Array, role?: string, message?: string }
+ */
+export const getCalendarUsers = async (calendarId, token) => {
+  const headers = {};
+  if (token) {
+    headers["Authorization"] = `Bearer ${token}`;
+  }
+  const res = await fetch(`/api/users/calendar/${calendarId}`, {
+    method: "GET",
+    headers,
+    credentials: "include",
+  });
+  return parseWithStatus(res);
+};
+
 

@@ -80,6 +80,19 @@
     margin-bottom: 8px;
 }
 
+.labelContainer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.pendingDeletions {
+    font-size: 12px;
+    color: #d32f2f;
+    font-weight: 500;
+}
+
 .input {
     width: 100%;
     font-size: 16px;
@@ -183,6 +196,187 @@
     background-color: var(--accent-hover);
 }
 
+.usersList {
+    margin-top: 8px;
+}
+
+.loading {
+    padding: 12px;
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.emptyUsers {
+    padding: 12px;
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.usersContainer {
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    /* Height for 3 users: 3 * (48px min-height + 24px padding) = 216px, but with borders it's ~220px */
+    max-height: 220px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    background-color: var(--bg-secondary);
+    /* Custom scrollbar styling */
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-color) var(--bg-secondary);
+}
+
+/* Webkit scrollbar styling for Chrome, Safari, Edge */
+.usersContainer::-webkit-scrollbar {
+    width: 8px;
+}
+
+.usersContainer::-webkit-scrollbar-track {
+    background: var(--bg-secondary);
+    border-radius: 4px;
+}
+
+.usersContainer::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 4px;
+    transition: background 0.2s;
+}
+
+.usersContainer::-webkit-scrollbar-thumb:hover {
+    background: var(--text-secondary);
+}
+
+.userItem {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px;
+    border-bottom: 1px solid var(--border-color);
+    transition: background-color 0.2s;
+    min-height: 48px;
+    flex-shrink: 0;
+}
+
+.userItem:last-child {
+    border-bottom: none;
+}
+
+.userItem:hover {
+    background-color: var(--bg-tertiary);
+}
+
+.userItemMarkedForDeletion {
+    opacity: 0.6;
+    background-color: rgba(211, 47, 47, 0.05);
+}
+
+.userItemMarkedForDeletion .userName,
+.userItemMarkedForDeletion .userEmail {
+    text-decoration: line-through;
+    color: var(--text-secondary);
+}
+
+.userInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+    min-width: 0; /* Allows text truncation */
+    overflow: hidden;
+}
+
+.userName {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.userEmail {
+    font-size: 12px;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.userActions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.userRole {
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: capitalize;
+    white-space: nowrap;
+}
+
+.deleteButton {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s;
+    color: var(--text-secondary);
+    flex-shrink: 0;
+}
+
+.deleteButton:hover {
+    background-color: rgba(211, 47, 47, 0.1);
+    color: #d32f2f;
+}
+
+.deleteButton svg {
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
+}
+
+.undoButton {
+    background: none;
+    border: 1px solid var(--accent-color);
+    cursor: pointer;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 500;
+    transition: all 0.2s;
+    color: var(--accent-color);
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+.undoButton:hover {
+    background-color: var(--accent-color);
+    color: white;
+}
+
+.roleowner {
+    background-color: rgba(26, 115, 232, 0.1);
+    color: #1a73e8;
+}
+
+.roleeditor {
+    background-color: rgba(11, 128, 67, 0.1);
+    color: #0b8043;
+}
+
+.rolereader {
+    background-color: rgba(128, 128, 128, 0.1);
+    color: #808080;
+}
+
 /* Tablet and below */
 @media (max-width: 1024px) {
     .popup {
@@ -255,6 +449,38 @@
         height: 32px;
     }
     
+    .usersContainer {
+        /* Height for 3 users on tablet: 3 * (44px + 20px padding) = ~192px */
+        max-height: 192px;
+    }
+    
+    .userItem {
+        padding: 10px;
+        min-height: 44px;
+    }
+    
+    .userName {
+        font-size: 13px;
+    }
+    
+    .userEmail {
+        font-size: 11px;
+    }
+    
+    .userRole {
+        padding: 3px 10px;
+        font-size: 11px;
+    }
+    
+    .deleteButton {
+        padding: 3px;
+    }
+    
+    .deleteButton svg {
+        width: 16px;
+        height: 16px;
+    }
+    
     .footer {
         padding: 14px 20px;
         gap: 10px;
@@ -323,6 +549,38 @@
         height: 28px;
     }
     
+    .usersContainer {
+        /* Height for 3 users on mobile: 3 * (40px + 16px padding) = ~168px */
+        max-height: 168px;
+    }
+    
+    .userItem {
+        padding: 8px;
+        min-height: 40px;
+    }
+    
+    .userName {
+        font-size: 12px;
+    }
+    
+    .userEmail {
+        font-size: 10px;
+    }
+    
+    .userRole {
+        padding: 2px 8px;
+        font-size: 10px;
+    }
+    
+    .deleteButton {
+        padding: 2px;
+    }
+    
+    .deleteButton svg {
+        width: 14px;
+        height: 14px;
+    }
+    
     .footer {
         padding: 12px 16px;
         gap: 8px;
@@ -384,6 +642,42 @@
     .colorOption {
         width: 24px;
         height: 24px;
+    }
+    
+    .usersContainer {
+        /* Height for 3 users on small mobile: 3 * (36px + 12px padding) = ~144px */
+        max-height: 144px;
+    }
+    
+    .userItem {
+        padding: 6px;
+        min-height: 36px;
+    }
+    
+    .userName {
+        font-size: 11px;
+    }
+    
+    .userEmail {
+        font-size: 9px;
+    }
+    
+    .userRole {
+        padding: 2px 6px;
+        font-size: 9px;
+    }
+    
+    .deleteButton {
+        padding: 2px;
+    }
+    
+    .deleteButton svg {
+        width: 12px;
+        height: 12px;
+    }
+    
+    .userActions {
+        gap: 6px;
     }
     
     .footer {
