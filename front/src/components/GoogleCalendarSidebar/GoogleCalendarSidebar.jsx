@@ -5,8 +5,9 @@ import MiniCalendar from '../MiniCalendar/MiniCalendar';
 import CalendarCreationPopup from '../CalendarCreationPopup/CalendarCreationPopup';
 import ShareCalendarPopup from '../ShareCalendarPopup/ShareCalendarPopup';
 import { setCurrentCalendar, toggleCalendarVisibility, createNewCalendar, fetchUserCalendars, removeCalendar, leaveSharedCalendar } from '../../store/calendarSlice';
+import { setCookie, CALENDAR_COOKIE_KEYS } from '../../utils/cookieUtils';
 
-export default function GoogleCalendarSidebar({ collapsed, currentDate, onDateSelect }) {
+export default function GoogleCalendarSidebar({ collapsed, currentDate, onDateSelect, currentView = 'Day' }) {
     const dispatch = useDispatch();
     const currentCalendarId = useSelector((state) => state.calendar.currentCalendarId);
     const mainCalendarId = useSelector((state) => state.calendar.mainCalendarId);
@@ -33,6 +34,9 @@ export default function GoogleCalendarSidebar({ collapsed, currentDate, onDateSe
     const handleCalendarClick = (calendarId) => {
         // Click on row selects that calendar
         dispatch(setCurrentCalendar(calendarId));
+        // Save calendarId and current view to cookies
+        setCookie(CALENDAR_COOKIE_KEYS.CURRENT_CALENDAR_ID, calendarId);
+        setCookie(CALENDAR_COOKIE_KEYS.CURRENT_VIEW, currentView);
     };
 
     const handleMenuClick = (e, calendarId) => {

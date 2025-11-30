@@ -6,13 +6,41 @@ import DayCalendar from '../DayCalendar/DayCalendar';
 import WeekCalendar from '../WeekCalendar/WeekCalendar';
 import MonthCalendar from '../MonthCalendar/MonthCalendar';
 import YearCalendar from '../YearCalendar/YearCalendar';
+import { getCookie, setCookie, CALENDAR_COOKIE_KEYS } from '../../utils/cookieUtils';
 
 export default function GoogleCalendarLayout({ initialView = 'Day' }) {
-    const [currentDate, setCurrentDate] = useState(new Date());
-    const [view, setView] = useState(initialView);
+    // Try to restore view from cookies, fallback to initialView or 'Day'
+    const savedView = getCookie(CALENDAR_COOKIE_KEYS.CURRENT_VIEW);
+    const initialViewState = savedView && ['Day', 'Week', 'Month', 'Year'].includes(savedView) 
+        ? savedView 
+        : (initialView || 'Day');
+    
+    // Try to restore date from cookies, fallback to current date
+    const savedDate = getCookie(CALENDAR_COOKIE_KEYS.CURRENT_DATE);
+    let initialDate = new Date();
+    if (savedDate) {
+        const parsedDate = new Date(savedDate);
+        // Only use saved date if it's valid
+        if (!isNaN(parsedDate.getTime())) {
+            initialDate = parsedDate;
+        }
+    }
+    
+    const [currentDate, setCurrentDate] = useState(initialDate);
+    const [view, setView] = useState(initialViewState);
     const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
     const [holidays, setHolidays] = useState([]);
     const [isViewDropdownOpen, setIsViewDropdownOpen] = useState(false);
+
+    // Save view to cookies whenever it changes
+    useEffect(() => {
+        setCookie(CALENDAR_COOKIE_KEYS.CURRENT_VIEW, view);
+    }, [view]);
+
+    // Save currentDate to cookies whenever it changes
+    useEffect(() => {
+        setCookie(CALENDAR_COOKIE_KEYS.CURRENT_DATE, currentDate.toISOString());
+    }, [currentDate]);
 
     useEffect(() => {
         const fetchHolidays = async () => {
@@ -131,6 +159,7 @@ export default function GoogleCalendarLayout({ initialView = 'Day' }) {
                     collapsed={sidebarCollapsed}
                     currentDate={currentDate}
                     onDateSelect={handleDateSelect}
+                    currentView={view}
                 />
                 <div className={styles.calendarContent}>
                     {view === 'Year'

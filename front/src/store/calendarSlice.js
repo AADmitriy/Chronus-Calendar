@@ -2,6 +2,7 @@ import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import * as calendarAPI from "../apiSevises/calendar";
 import { refreshToken } from "../apiSevises/authorization";
 import { updateToken, logout, showLoginModal } from "./authSlice";
+import { getCookie, CALENDAR_COOKIE_KEYS } from "../utils/cookieUtils";
 
 // Async thunks
 export const fetchUserCalendars = createAsyncThunk(
@@ -517,8 +518,19 @@ const calendarSlice = createSlice({
           }
         });
         
-        // Set current calendar to main calendar if not set
-        if (!state.currentCalendarId && state.mainCalendarId) {
+        // Try to restore calendarId from cookies first
+        const savedCalendarId = getCookie(CALENDAR_COOKIE_KEYS.CURRENT_CALENDAR_ID);
+        const allCalendarIds = [
+          ...normalizedInternal.map(cal => cal.id),
+          ...(action.payload.external || []).map(cal => cal.id || cal._id)
+        ];
+        
+        // If saved calendarId exists and is in the user's calendars, use it
+        if (savedCalendarId && allCalendarIds.includes(savedCalendarId)) {
+          console.log('[calendarSlice] Restoring currentCalendarId from cookies:', savedCalendarId);
+          state.currentCalendarId = savedCalendarId;
+        } else if (!state.currentCalendarId && state.mainCalendarId) {
+          // Otherwise, set current calendar to main calendar if not set
           console.log('[calendarSlice] Setting currentCalendarId to main calendar:', state.mainCalendarId);
           state.currentCalendarId = state.mainCalendarId;
         } else {
