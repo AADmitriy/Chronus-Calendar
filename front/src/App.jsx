@@ -16,6 +16,7 @@ import WeekCalendarPage from './pages/WeekCalendar/WeekCalendarPage';
 import PasswordRecoveryPage from './pages/PasswordRecoveryPage/PasswordRecoveryPage.jsx';
 import { useSelector } from "react-redux";
 import { useEffect } from "react";
+import EventCreatePage from './pages/EventCreatePage/EventCreatePage';
 
 function AppContent(){
     useCheck();
@@ -45,6 +46,7 @@ function AppContent(){
                     <Route path="/question" element={<AskQuestionPage />} />
                     <Route path="/question/:id" element={<QuestionPage />} />
                     <Route path="/calendar" element={<DayCalendarPage />} />
+                    <Route path="/event_create" element={<EventCreatePage/>} />
                     <Route path="/week_calendar" element={<WeekCalendarPage />} />
                 </Routes>
             </main>

@@ -69,6 +69,14 @@ export function beautify_date(date) {
     return `${day_of_week}, ${day_of_month} ${monthName}`
 }
 
+export function beautify_date_short(date) {
+    const day_of_month = date.getDate()
+    const monthName = get_name_of_month(date);
+    const year = date.getFullYear()
+
+    return `${day_of_month} ${monthName.slice(0, 3)} ${year}`
+}
+
 export function getMinutesDiff(date1, date2) {
     const ms1 = date1.getTime();
     const ms2 = date2.getTime();

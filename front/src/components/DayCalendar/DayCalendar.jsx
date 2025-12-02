@@ -6,8 +6,10 @@ import CalendarEvent from "../CalendarEvent/CalendarEvent";
 import EventPopup from "../EventPopup/EventPopup";
 import EventCreationPopup from "../EventCreationPopup/EventCreationPopup";
 import EventEditPopup from "../EventEditPopup/EventEditPopup";
+import Toast from "../Toast/Toast"
 import { get_name_of_week_day } from "../../utils/time_functions"
 import { calculate_slot_parameters, slotHeight } from "../../utils/slot_position_functions"
+import { has_rights_to_modify_event, get_calendar_name_by_id } from "../../utils/backend_connect_functions";
 import { 
     fetchUserCalendars, 
     fetchCalendarEvents, 
@@ -32,6 +34,28 @@ export default function DayCalendar({
     const internalCalendars = useSelector((state) => state.calendar.internalCalendars);
     const externalCalendars = useSelector((state) => state.calendar.externalCalendars);
     const token = useSelector((state) => state.auth.token);
+
+    let user = useSelector((state) => state.auth.user) || {
+        login: "no_name",
+        email: "no_name",
+        full_name: "no_name",
+        profile_picture: null
+    }
+
+    const {
+        _id: id,
+        login,
+        full_name,
+        email,
+        avatar,
+    } = user
+
+
+    const editable_calendars_ids = new Set([...internalCalendars, ...externalCalendars.filter(
+        cal => id in cal.editors && cal.editors[id]
+    )].map(cal => cal._id))
+     
+ 
     
     // Get events from all visible calendars (memoized to prevent infinite re-renders)
     // Include calendarId with each event so we can look up the calendar color
@@ -66,6 +90,8 @@ export default function DayCalendar({
     const [popupEvent, setPopupEvent] = useState(null)
     const [eventInCreation, setEventInCreation] = useState(null)
     const [eventInEdit, setEventInEdit] = useState(null)
+    const [showToast, setShowToast] = useState(false)
+    const [toastText, setToastText] = useState("You cannot modify this event")
     const gridRef = useRef(null);
 
     // Fetch user's calendars on mount
@@ -169,7 +195,8 @@ export default function DayCalendar({
                     header: event.title || "",
                     description: event.description || "",
                     location: event.location || "",
-                    calendarId: event.calendarId // Preserve calendarId from the event
+                    calendarId: event.calendarId, // Preserve calendarId from the event
+                    editable: has_rights_to_modify_event(event.calendarId, internalCalendars, externalCalendars)
                 };
             });
         
@@ -208,6 +235,14 @@ export default function DayCalendar({
 
 
     const handleCreateEvent = (e) => {
+        if (!(editable_calendars_ids.has(currentCalendarId))) {
+            setToastText("Can't edit `" 
+                         + get_calendar_name_by_id(
+                            currentCalendarId, internalCalendars, externalCalendars)
+                         + "` calendar")
+            setShowToast(true)
+            return;
+        }
         if (disableEventCreation) {
             return;
         }
@@ -238,7 +273,8 @@ export default function DayCalendar({
             height: height,
             isPopupOpen: false,
             header: "",
-            calendarId: currentCalendarId // Associate new event with current calendar
+            calendarId: currentCalendarId, // Associate new event with current calendar
+            editable: true
         };
         console.log(newEvent)
 
@@ -288,6 +324,11 @@ export default function DayCalendar({
                                   calendarColor={calendarColor}
                                   calendarName={calendarName}
                                   isSelected={isSelected}
+                                  onInvalidAction={() => {
+                                    setToastText("You cannot modify this event")
+                                    setShowToast(true)
+                                  }
+                                }
                                 />
                             );
                         })}
@@ -339,7 +380,8 @@ export default function DayCalendar({
                         event={eventInCreation}
                         onClose={() => handleEventCreationPopup.onClose(
                                                         eventInCreation, setEvents,
-                                                        setEventInCreation)}
+                                                        setEventInCreation)
+                        }
                         onHeaderChange={(e) => handleEventCreationPopup.onHeaderChange(
                                                         e, eventInCreation, setEvents, 
                                                         setEventInCreation)
@@ -354,9 +396,31 @@ export default function DayCalendar({
                         }
                         onSave={async () => handleEventCreationPopup.onSave(
                                                 dispatch, currentCalendarId,  eventInCreation, 
-                                            setEvents, setEventInCreation)}
+                                            setEvents, setEventInCreation)
+                        }
+                        onTypeChange={(new_type) => handleEventCreationPopup.onTypeChange(
+                                                        new_type, setEvents, eventInCreation,
+                                                        setEventInCreation)
+                        }
+                        onDeadlineSet={(deadline) => handleEventCreationPopup.onDeadlineSet(
+                                                        deadline, setEvents, eventInCreation,
+                                                        setEventInCreation)
+                        }
+                        onDescriptionChange={(e) => handleEventCreationPopup.onDescriptionChange(
+                                                        e, eventInCreation, setEvents, 
+                                                        setEventInCreation)
+                        }
+                        onGuestsListChange={(guests) => handleEventCreationPopup.onGuestsListChange(
+                                                        guests, eventInCreation, setEvents, 
+                                                        setEventInCreation)
+                        }
                     />
                 : ""}
+                <Toast
+                    message={toastText}
+                    show={showToast}
+                    onClose={() => setShowToast(false)}
+                />
             </div>
         </div>
     )

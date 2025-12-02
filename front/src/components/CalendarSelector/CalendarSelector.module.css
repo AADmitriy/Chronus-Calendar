@@ -1,0 +1,43 @@
+.calendar_selector_wrapper {
+    position: realtive;
+}
+
+.button_wrapper > button {
+    width: 100%;
+    background-color: #dde3ea;
+    border: none;
+    outline: none;
+    border-radius: 4px;
+    min-width: 70px;
+    padding: 8px;
+    font-weight: normal;
+    color: #444764
+}
+
+.button_wrapper > button:hover {
+    background-color: #c6ccd3;
+}
+
+.calendar_options {
+    position: absolute;
+    z-index: 1000;
+    width: fit-content;
+    padding: 8px 0;
+    border-radius: 5px;
+    background-color: white;
+    box-shadow: 0 4px 5px 0 rgba(0, 0, 0, .14), 0 1px 10px 0 rgba(0, 0, 0, .12), 0 2px 4px -1px rgba(0, 0, 0, .2);
+}
+
+.calendar_options > * {
+    background-color: white;
+    border: none;
+    outline: none;
+    height: 40px;
+    min-width: 150px;
+    padding: 0 15px;
+    line-height: 40px;
+}
+
+.calendar_options > *:hover {
+    background-color: #dde3ea;
+}

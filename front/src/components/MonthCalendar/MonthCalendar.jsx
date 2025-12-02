@@ -7,12 +7,12 @@ import { useRef, useState, useEffect, useMemo } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchUserCalendars, fetchCalendarEvents } from "../../store/calendarSlice";
 
-import { convert_event_to_frontend_format } from "../../utils/backend_connect_functions";
+import { has_rights_to_modify_event } from "../../utils/backend_connect_functions";
 
 import handleEventEditPopup from "../../utils/EventEditPopupHandlers"
 import handleEventPopup from "../../utils/EventPopupHandlers"
 
-import { update_event } from "../../utils/backend_connect_functions"
+import { update_event, get_calendar_name_by_id } from "../../utils/backend_connect_functions"
 import { getMinutesDiff } from "../../utils/time_functions"
 
 import Toast from "../Toast/Toast";
@@ -69,6 +69,7 @@ export default function MonthCalendar({currentDate = new Date()}) {
     const [popupEvent, setPopupEvent] = useState(null)
     const [eventInEdit, setEventInEdit] = useState(null)
     const [showToast, setShowToast] = useState(false);
+    const [toastText, setToastText] = useState("You cannot modify this event")
 
 
     const dragTargetDayRef = useRef(null);
@@ -211,10 +212,8 @@ export default function MonthCalendar({currentDate = new Date()}) {
     }
 
     const moveEventToDay = (event, newDate) => {
-        const hasNoRightToEdit = Object.values(externalCalendars).some(obj => {
-            return obj._id === event.calendarId;
-        });
-        if (hasNoRightToEdit) {
+        if (!event.editable) {
+            setToastText("You cannot modify this event")
             setShowToast(true);
             return
         }
@@ -303,7 +302,12 @@ export default function MonthCalendar({currentDate = new Date()}) {
                                 header: bev.title,
                                 startMinutes: startMinutes,
                                 endMinutes: endMinutes,
-                                calendarId: bev.calendarId
+                                calendarId: bev.calendarId,
+                                editable: has_rights_to_modify_event(
+                                    bev.calendarId, 
+                                    internalCalendars,
+                                    externalCalendars
+                                )
                             });
                         }
                     });
@@ -325,6 +329,12 @@ export default function MonthCalendar({currentDate = new Date()}) {
                             onHoverDay={onDayHover}
                             dragEventHandlers={drag_events}
                             ghostEvent={dragEvent}
+                            onInvalidAction={() => {
+                                setToastText("Can't edit `" 
+                                            + get_calendar_name_by_id(currentCalendarId, internalCalendars, externalCalendars)
+                                            + "` calendar")
+                                setShowToast(true)
+                            }}
                         />
                     );
                 })}
@@ -380,7 +390,7 @@ export default function MonthCalendar({currentDate = new Date()}) {
                 />
             : ""}
             <Toast
-                message="You cannot modify this event"
+                message={toastText}
                 show={showToast}
                 onClose={() => setShowToast(false)}
             />

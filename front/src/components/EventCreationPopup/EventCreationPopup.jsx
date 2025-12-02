@@ -1,27 +1,31 @@
 import styles from "./EventCreationPopup.module.css"
 import CloseIcon from '../../svgs/Close.svg?react';
 import EventIcon from '../../svgs/Event.svg?react';
+import ScheduleIcon from '../../svgs/Schedule.svg?react';
+import DeadlineIcon from '../../svgs/Deadline.svg?react';
+import NotesIcon from '../../svgs/Notes.svg?react';
+import GroupIcon from '../../svgs/Group.svg?react';
 import { useState } from 'react'
+import { useNavigate } from "react-router-dom";
+
+
+import TimeSelector from "../TimeSelector/TimeSelector";
+import DaylongCheckbox from "../DaylongCheckbox/DaylongCheckbox"
+import GuestsSelector from "../GuestsSelector/GuestsSelector";
+import GuestDataPreview from "../GuestDataPreview/GuestDataPreview";
 
 import { 
-    beautify_date,
-    formatMinutesTo12Clock
+    beautify_date
 } from "../../utils/time_functions";
+import DateSelector from "../DateSelector/DateSelector";
+import CalendarSelector from "../CalendarSelector/CalendarSelector"
 
-
-function get_end_time_choices(startTime) {
-    const end_time_choices = []
-
-    for (let i = startTime; i <= 24 * 60 - 30; i+=30) {
-        end_time_choices.push(i)
-    }
-    return end_time_choices
-}
 
 
 export default function EventCreationPopup({
     event, onClose, onHeaderChange, onSave, 
-    onStartTimeSet, onEndTimeSet}) {
+    onStartTimeSet, onEndTimeSet, onTypeChange,
+    onDeadlineSet, onDescriptionChange, onGuestsListChange}) {
     const date_label = beautify_date(event.date)
 
     const start_time_choices = []
@@ -34,11 +38,31 @@ export default function EventCreationPopup({
         end_time_choices.push(i)
     }
 
+    const navigate = useNavigate()
     const [chosedStartTime, setChosedStartTime] = useState(event.startMinutes)
     const [chosedEndTime, setChosedEndTime] = useState(event.endMinutes)
-    const [endTimeChoices, setEndTimeChoices] = useState(end_time_choices)
     const [startTimeOpen, setStartTimeOpen] = useState(false)
     const [endTimeOpen, setEndTimeOpen] = useState(false)
+
+    const [deadlineDate, setDeadlineDate] = useState(event.date)
+    const [deadlineDateOpen, setDeadlineDateOpen] = useState(false)
+
+    const event_types = ['arrangement', 'task', 'reminder']
+    const [eventType, setEventType] = useState(0)
+
+    const [showGuestsList, setShowGuestsList] = useState(false)
+    const [guestsList, setGuestsList] = useState([])
+    
+
+    function changeEventType(new_type) {
+        const new_type_idx = event_types.indexOf(new_type)
+        if (new_type_idx === eventType || new_type_idx === -1) {
+            return
+        }
+
+        setEventType(new_type_idx)
+        onTypeChange(new_type)
+    }
 
     const [daylongChecked, setDaylongChecked] = useState(
         event.startMinutes === 0 && event.endMinutes === 24 * 60
@@ -48,8 +72,6 @@ export default function EventCreationPopup({
     function handleSelectStartTime(minutes) {
         const start_end_diff = chosedEndTime - chosedStartTime
         setChosedStartTime(minutes)
-
-        setEndTimeChoices(get_end_time_choices(minutes))
         
         const newEndTime = Math.min(minutes + start_end_diff, 24 * 60 - 30)
         setChosedEndTime(newEndTime)
@@ -81,6 +103,26 @@ export default function EventCreationPopup({
         setDaylongChecked(prev => !prev)
     }
 
+    function handleDeadlineSelect(date) {
+        if (date !== deadlineDate) {
+            setDeadlineDate(date)
+            onDeadlineSet(date)
+        }
+    }
+
+
+    function handleGuestsListAdd(guest) {
+        const new_guests_list = [...guestsList, guest]
+        setGuestsList(new_guests_list)
+        onGuestsListChange(new_guests_list.map(u => u._id))
+    }
+
+    function handleGuestsListRemove(guest) {
+        const new_guests_list = guestsList.filter(u => u._id !== guest._id)
+        setGuestsList(new_guests_list)
+        onGuestsListChange(new_guests_list.map(u => u._id))
+    }
+
     return (
     <div className={styles.overlay}>
       <div className={styles.popup}>
@@ -93,64 +135,116 @@ export default function EventCreationPopup({
                        placeholder="Type event header here..."
                        value={event.header || ""}
                        onChange={onHeaderChange} />
+                <div className={styles.event_type_input}>
+                    {event_types.map((ev, idx) => (
+                        <button className={eventType === idx ? styles.current_event_type : ""}
+                                onClick={() => changeEventType(ev)}>
+                            {ev}
+                        </button>
+                    ))}
+                </div>
+            </div>
+            <div className={styles.time_input_wrapper}>
+                <ScheduleIcon/>
+                <div>
                 <div className={styles.date_of_event}>
                     <div>{date_label}</div>
                     {daylongChecked ? "" : 
-                    <div className={`${styles.time_selector} ${startTimeOpen ? styles.time_selector_focus : ""}`}>
-                        <button onClick={() => {setStartTimeOpen((o) => !o); setEndTimeOpen(false)}}>
-                            {formatMinutesTo12Clock(chosedStartTime, true)}
-                        </button>
-
-                        {startTimeOpen && (
-                            <div className={styles.time_options}>
-                                {start_time_choices.map(minutes => (
-                                    <div key={minutes}
-                                         onClick={() => { handleSelectStartTime(minutes) }}>
-                                        {formatMinutesTo12Clock(minutes, true)}
-                                    </div>
-                                ))}
-                            </div>
-                        )}
-                    </div>
+                    <TimeSelector
+                        buttonTime={chosedStartTime}
+                        onButtonClick={() => { setEndTimeOpen(false) }}
+                        onTimeSelected={(minutes) => { handleSelectStartTime(minutes) }}
+                        startTime={0}
+                        optionsOpen={startTimeOpen}
+                        setOptionsOpen={setStartTimeOpen}
+                    />
                     }
                     {daylongChecked ? "" : 
                     <div className={styles.time_range_separator}><span>-</span></div>
                     }
                     {daylongChecked ? "" : 
-                    <div className={`${styles.time_selector} ${endTimeOpen ? styles.time_selector_focus : ""}`}>
-                        <button onClick={() => {setEndTimeOpen((o) => !o); setStartTimeOpen(false)}}>
-                            {formatMinutesTo12Clock(chosedEndTime, true)}
-                        </button>
-
-                        {endTimeOpen && (
-                            <div className={styles.time_options}>
-                                {endTimeChoices.map(minutes => (
-                                    <div key={minutes}
-                                         onClick={() => { handleSelectEndTime(minutes) }}>
-                                        {formatMinutesTo12Clock(minutes, true)}
-                                    </div>
-                                ))}
-                            </div>
-                        )}
-                    </div>
+                    <TimeSelector
+                        buttonTime={chosedEndTime}
+                        onButtonClick={() => { setStartTimeOpen(false) }}
+                        onTimeSelected={(minutes) => { handleSelectEndTime(minutes) }}
+                        startTime={chosedStartTime}
+                        optionsOpen={endTimeOpen}
+                        setOptionsOpen={setEndTimeOpen}
+                    />
                     }
                 </div>
-                <label className={styles.daylong_option}>
-                    <div className={styles.daylong_checkbox}>
-                        <input type="checkbox"
-                               checked={daylongChecked}
-                               onChange={handleDaylongChecked}/>
-                    </div>
-                    <span>Daylong</span>
-                </label>
+                <DaylongCheckbox
+                    isChecked={daylongChecked}
+                    onDaylongChecked={handleDaylongChecked}
+                />
+                </div>
             </div>
+            {event_types[eventType] === "task" ?
+            <div className={styles.deadline_input_wrapper}>
+                <DeadlineIcon/>
+                <div className={styles.deadline_input}>
+                    <div className={styles.deadline_header}>
+                        Deadline
+                    </div>
+                    <DateSelector
+                        selectedDate={deadlineDate}
+                        onButtonClick={() => {setStartTimeOpen(false);setEndTimeOpen(false);}}
+                        onDateSelected={(date) => handleDeadlineSelect(date) }
+                        optionsOpen={deadlineDateOpen}
+                        setOptionsOpen={setDeadlineDateOpen}
+                        short_form={true}
+                    />
+                </div>
+            </div>
+            : ""}
+            {event_types[eventType] === "arrangement" ?
             <div className={styles.event_participants}>
+                <GroupIcon/>
+                {showGuestsList ?
+                <div className={styles.guests_list_input}>
+                    <GuestsSelector
+                        onGuestSelected={(guest) => {
+                            handleGuestsListAdd(guest)
+                        }}
+                        selectedGuests={guestsList}
+                    />
+                    <div className={styles.guests_list}>
+                        {guestsList.map(user => (
+                            <GuestDataPreview 
+                                user={user}
+                                onRemove={() => handleGuestsListRemove(user)}
+                            />
+                        ))}
+                    </div>
+                </div>
+                :
+                <div className={styles.show_guests_list_wrapper}>
+                    <button onClick={() => setShowGuestsList(true)}>
+                        Add guests
+                    </button>
+                </div>
+                }
+            </div>
+            : ""}
+            <div className={styles.description_input_wrapper}>
+                <NotesIcon/>
+                <div className={styles.description_input}>
+                    <textarea placeholder="Add description"
+                              value={event.description || ""}
+                              onChange={onDescriptionChange}>
+                    </textarea>
+                </div>
+            </div>
+            <div className={styles.event_calendar_wrapper}>
                 <EventIcon/>
-                <span>No Participants</span>
+                <CalendarSelector/>
             </div>
         </div>
         <div className={styles.popup_bottom_buttons}>
-            <button className={styles.options_button}>Other options</button>
+            <button className={styles.options_button} 
+                    onClick={() => navigate('/event_create')}>
+                Other options
+            </button>
             <button className={styles.save_button} onClick={onSave}>
                 Save event
             </button>

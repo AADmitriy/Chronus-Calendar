@@ -20,6 +20,7 @@
     flex-direction: column;
     box-shadow: 0 8px 24px var(--shadow-color);
     transition: background 0.3s ease, border-color 0.3s ease;
+    --offset-from-icons: 1.2rem;
 }
 
 .popup_buttons {
@@ -58,6 +59,13 @@
 
 .popup_text_info {
     padding: 10px 28px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+}
+
+.popup_header_wrapper {
+    margin-left: calc(var(--offset-from-icons) + 24px)
 }
 
 .popup_header_input {
@@ -82,6 +90,38 @@
 .popup_header_input::placeholder {
     color: var(--text-tertiary);
 }
+
+.event_type_input {
+    display: flex;
+    justify-content: start;
+    gap: 7px;
+    margin-block: .5rem .7rem;
+}
+
+.event_type_input button {
+    background-color: transparent;
+    border: none;
+    outline: none;
+    border-radius: 8px;
+    padding-inline: 8px;
+    font-weight: normal;
+    font-size: .9em;
+    color: #444746;
+    text-transform: capitalize;
+}
+
+.event_type_input button:hover {
+    background-color: #dde3ea91;
+}
+
+button.current_event_type {
+    background-color: #c2e7ff;
+    color: black;
+}
+
+button.current_event_type:hover {
+    background-color: #a4c3d8;
+}
   
 .date_of_event {
     font-size: .875rem;
@@ -92,8 +132,10 @@
     color: var(--text-secondary);
 }
 
-.time_selector {
-    position: relative;
+.time_input_wrapper {
+    display: flex;
+    gap: var(--offset-from-icons);
+    align-items: start;
 }
 
 .time_selector button {
@@ -166,49 +208,139 @@
     background-color: var(--bg-primary);
 }
 
-.time_options::-webkit-scrollbar-button {
+.time_input_wrapper > svg {
+    margin-top: 5px;
+}
+
+.deadline_input_wrapper {
+    display: flex;
+    gap: var(--offset-from-icons);
+    align-items: center;
+    margin-top: .5rem;
+}
+
+.deadline_input {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.deadline_header {
+    font-size: 14px;
+    /* font-size: .95em; */
+    color: #5e6261;
+}
+
+.description_input_wrapper {
+    display: flex;
+    gap: var(--offset-from-icons);
+    align-items: start;
+}
+
+.description_input_wrapper > svg {
+    margin-top: 5px;
+}
+
+.description_input {
+    width: 100%;
+}
+
+.description_input textarea{
+    width: 100% !important;
+    resize: vertical;
+    min-height: 7ch;
+    padding: 9px;
+    border: none;
+    outline: none;
+    border-radius: 5px;
+    font-size: 14px;
+    color: #444746;
+    background-color: #dde3ea;
+}
+
+.description_input textarea::placeholder {
+    color:#444746;
+}
+
+.description_input textarea {
+    scrollbar-color: #dde3ea white;
+}
+
+/* For Chrome, Edge, Safari */
+.description_input textarea::-webkit-scrollbar {
+    background-color: white;
+}
+  
+.description_input textarea::-webkit-scrollbar-thumb {
+    background-color: white;
+}
+  
+.description_input textarea::-webkit-scrollbar-track {
+    background-color: white;
+}
+
+.description_input textarea::-webkit-scrollbar-button {
     display: none;
     width: 0;
     height: 0;
 }
 
-.time_options::-moz-scrollbar-button {
+.description_input textarea::-moz-scrollbar-button {
     width: 0;
     height: 0;
 }
 
 
-.daylong_option {
-    display: flex;
-    flex-direction: row;
-    justify-content: start;
-    align-items: center;
-    gap: 15px;
-}
-
-.daylong_checkbox {
-    cursor: pointer;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-shrink: 0;
-}
-
-.daylong_checkbox input {
-    width: 20px;
-    height: 20px;
-}
-
-
-
 .event_participants {
     margin-top: .5rem;
     display: flex;
-    gap: .6rem;
+    gap: var(--offset-from-icons);
     flex-direction: row;
     justify-content: start;
+    align-items: start;
+}
+
+.event_participants svg {
+    margin-top: 5px;
+}
+
+.show_guests_list_wrapper {
+    width: 100%;
+}
+
+.show_guests_list_wrapper button{
+    width: 100%;
+    border: none;
+    outline: none;
+    background-color: transparent;
+    border-radius: 5px;
+    font-size: 14px;
+    color: #444746;
+    padding-inline: .4rem;
+    text-align: start;
+}
+
+.show_guests_list_wrapper button:hover {
+    background-color: #dde3ea;
+}
+
+.guests_list_input {
+    width: 100%;
+}
+
+.guests_list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+
+.event_calendar_wrapper {
+    display: flex;
+    gap: var(--offset-from-icons);
     align-items: center;
 }
+
 
 .popup_bottom_buttons {
     display: flex;
