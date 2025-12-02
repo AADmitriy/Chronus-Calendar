@@ -17,6 +17,7 @@ export function convert_time_to_backend_format(date, time) {
 }
 
 export function convert_event_to_backend_format(event) {
+    console.log("[backend]", event)
     // Convert frontend event to backend format
     const startDate = new Date(event.date);
     const endDate = new Date(event.date);
@@ -32,12 +33,19 @@ export function convert_event_to_backend_format(event) {
     // Backend examples use arbitrary fields like `begin` / `end`.
     // We'll follow that convention and also send title/description.
     const eventData = {
+        type: event.type || "arrangement",
         begin: startDate.toISOString(),
         end: endDate.toISOString(),
         title: event.header || "Untitled Event",
         description: event.description || "",
-        location: event.location || ""
+        location: event.location || "",
+        deadline: (event.type === "task" ? (event.deadline.toISOString() || null) : null),
+        guests_list: ((event.type === "arrangement" || !event.type) ? (event.guests_list || null) : null)
     };
+
+    if (event.type === "task") {
+        eventData['done'] = false
+    }
 
     return eventData
 }
@@ -86,7 +94,8 @@ export function convert_event_to_frontend_format(event, {calculate_pos=true, log
 }
 
 export async function update_event(event, dispatch, currentCalendarId) {
-    console.log(event, currentCalendarId)
+    console.log('[update_event] called! currentCalendarId:', currentCalendarId, 
+                'event to create:', event);
     try {
         console.log('Updating event:', event.backendId);
         
@@ -145,7 +154,7 @@ export async function create_event(event, dispatch, currentCalendarId) {
             // Wait for backend save to complete
             const result = await dispatch(createNewEvent({ 
                 calendarId: currentCalendarId, 
-                event 
+                "eventData": event 
             })).unwrap();
             
             console.log('[create_event] Event saved successfully:', result);
@@ -158,8 +167,25 @@ export async function create_event(event, dispatch, currentCalendarId) {
             console.error("[create_event] Failed to save event:", error);
             alert("Failed to save event. Please try again.");
         }
-    } 
+    }
     else {
         console.log('[create_event] Cannot save: no calendar selected or no event in creation');
     }
+}
+
+export function has_rights_to_modify_event(eventCalendarId, internalCalendar, externalCalendars) {
+    const internalCalendarsIds = new Set(internalCalendar.map(cal => cal._id))
+    const editableExternalCalendarsIds = new Set(externalCalendars.filter(
+        cal => (eventCalendarId in cal.editors && cal.editors[eventCalendarId])
+    ).map(cal => cal._id))
+
+    return internalCalendarsIds.has(eventCalendarId) || editableExternalCalendarsIds.has(eventCalendarId)
+}
+
+export function get_calendar_name_by_id(calendar_id, internalCalendars, externalCalendars) {
+    const currentCalendar = [...internalCalendars, ...externalCalendars].filter(
+        cal => cal._id === calendar_id
+    )[0]
+
+    return (currentCalendar ? currentCalendar["name"] : "Not loaded")
 }

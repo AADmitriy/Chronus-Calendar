@@ -6,7 +6,10 @@ import CalendarCreationPopup from '../CalendarCreationPopup/CalendarCreationPopu
 import ShareCalendarPopup from '../ShareCalendarPopup/ShareCalendarPopup';
 import { setCurrentCalendar, toggleCalendarVisibility, createNewCalendar, fetchUserCalendars, removeCalendar, leaveSharedCalendar } from '../../store/calendarSlice';
 
+import { useNavigate } from 'react-router-dom';
+
 export default function GoogleCalendarSidebar({ collapsed, currentDate, onDateSelect }) {
+    const navigate = useNavigate()
     const dispatch = useDispatch();
     const currentCalendarId = useSelector((state) => state.calendar.currentCalendarId);
     const mainCalendarId = useSelector((state) => state.calendar.mainCalendarId);
@@ -20,6 +23,7 @@ export default function GoogleCalendarSidebar({ collapsed, currentDate, onDateSe
     const [openMenuId, setOpenMenuId] = useState(null);
     const [shareCalendarId, setShareCalendarId] = useState(null);
     const [menuPosition, setMenuPosition] = useState({ top: 0, left: 0 });
+    // const [showCreateEventChoices, setShowCreateEventChoices] = useState(false)
 
     useEffect(() => {
         console.log('[GoogleCalendarSidebar] Calendars loaded:', {
@@ -131,7 +135,8 @@ export default function GoogleCalendarSidebar({ collapsed, currentDate, onDateSe
     return (
         <aside className={styles.sidebar}>
             <div className={styles.createButtonContainer}>
-                <button className={styles.createButton} onClick={() => setShowCreatePopup(true)}>
+                {/* <button className={styles.createButton} onClick={() => setShowCreatePopup(true)}> */}
+                <button className={styles.createButton} onClick={() => navigate("/event_create")}>
                     <svg className={styles.plusIcon} viewBox="0 0 36 36">
                         <path fill="#34A853" d="M16 16v14h4V20z"></path>
                         <path fill="#4285F4" d="M30 16H20l-4 4h14z"></path>

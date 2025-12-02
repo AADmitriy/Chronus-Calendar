@@ -107,12 +107,91 @@ export async function onSave(
     }
 }
 
+export function onTypeChange(new_type, setEvents, eventInCreation, setEventInCreation) {
+    setEvents(events =>
+        events.map(ev =>
+        ev.id === eventInCreation.id
+        ? {
+            ...ev,
+            type: new_type
+            }
+        : ev
+        )
+    );
+    setEventInCreation(prev => ({
+        ...prev,
+        type: new_type
+    }));
+}
+
+export function onDeadlineSet(deadline, setEvents, eventInCreation, setEventInCreation) {
+    setEvents(events =>
+        events.map(ev =>
+        ev.id === eventInCreation.id
+        ? {
+            ...ev,
+            deadline: deadline
+            }
+        : ev
+        )
+    );
+    setEventInCreation(prev => ({
+        ...prev,
+        deadline: deadline
+    }));
+}
+
+export function onDescriptionChange(
+    e, eventInCreation, setEvents, setEventInCreation) {
+    const newDescription = e.target.value;
+    setEvents(events =>
+        events.map(ev =>
+        ev.id === eventInCreation.id
+          ? {
+              ...ev,
+              description: newDescription
+            }
+          : ev
+      )
+    );
+
+    setEventInCreation(prev => ({
+      ...prev,
+      description: newDescription
+    }));
+}
+
+export function onGuestsListChange(
+    new_guests_list, eventInCreation, setEvents, setEventInCreation) {
+    setEvents(events =>
+        events.map(ev =>
+        ev.id === eventInCreation.id
+            ? {
+                ...ev,
+                guests_list: new_guests_list
+            }
+            : ev
+        )
+    );
+
+    setEventInCreation(prev => ({
+        ...prev,
+        guests_list: new_guests_list
+    }));
+}
+
+
+
 const handleEventCreationPopup = {
     onClose,
     onHeaderChange,
     onStartTimeSet,
     onEndTimeSet,
-    onSave
+    onSave,
+    onTypeChange,
+    onDeadlineSet,
+    onDescriptionChange,
+    onGuestsListChange
 }
 
 export default handleEventCreationPopup;

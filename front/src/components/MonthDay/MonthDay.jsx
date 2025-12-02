@@ -1,15 +1,21 @@
 import styles from "./MonthDay.module.css"
 import { useRef, useState } from "react";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import EventCreationPopup from "../EventCreationPopup/EventCreationPopup";
 import MonthDayEvent from "../MonthDayEvent/MonthDayEvent"
 
 import handleEventCreationPopup from "../../utils/EventCreationPopupHandlers";
 
 
-function setup_eventFunctions(setEvents, setEventInCreation, date, currentCalendarId) {
+function setup_eventFunctions(
+    setEvents, setEventInCreation, date, currentCalendarId, 
+    editable_calendars_ids, onInvalidAction) {
     return {
         handleCreateEvent: (e, gridRef) => {
+            if (!(editable_calendars_ids.has(currentCalendarId)) && onInvalidAction) {
+                onInvalidAction()
+                return
+            }
             if (e.target === e.eventTarget) {
                 e.preventDefault()
                 return
@@ -83,16 +89,39 @@ function display_events(events, setEvents, dragEventHandlers, setPopupEvent, set
 
 export default function MonthDay({
     day, setEvents, setPopupEvent, setListPopupEvents, setListPopupPosition,
-    events, backendEvents = [], calendarColorMap = {}, currentCalendarId, isDragTargetDay, onHoverDay, dragEventHandlers, ghostEvent,}) {
+    events, backendEvents = [], calendarColorMap = {}, currentCalendarId, isDragTargetDay, onHoverDay, dragEventHandlers, ghostEvent,
+    onInvalidAction=null}) {
 
     const key_value = day.key
     const date = day.date
     const current_day = day.isToday
     const [eventInCreation, setEventInCreation] = useState(null)
+    const internalCalendars = useSelector((state) => state.calendar.internalCalendars);
+    const externalCalendars = useSelector((state) => state.calendar.externalCalendars);
 
     const dispatch = useDispatch()
     
     const gridRef = useRef(null)
+
+    let user = useSelector((state) => state.auth.user) || {
+        login: "no_name",
+        email: "no_name",
+        full_name: "no_name",
+        profile_picture: null
+    }
+
+    const {
+        _id: id,
+        login,
+        full_name,
+        email,
+        avatar,
+    } = user
+
+
+    const editable_calendars_ids = new Set([...internalCalendars, ...externalCalendars.filter(
+        cal => id in cal.editors && cal.editors[id]
+    )].map(cal => cal._id))
 
     const date_number = date.getDate()
 
@@ -107,7 +136,9 @@ export default function MonthDay({
         setEvents,
         setEventInCreation,
         date,
-        currentCalendarId
+        currentCalendarId,
+        editable_calendars_ids,
+        onInvalidAction
     )
 
 
@@ -156,23 +187,41 @@ export default function MonthDay({
                 <EventCreationPopup
                     event={eventInCreation}
                     onClose={() => handleEventCreationPopup.onClose(
-                                                    eventInCreation, setEvents,
-                                                    setEventInCreation)}
+                                            eventInCreation, setEvents,
+                                            setEventInCreation)
+                    }
                     onHeaderChange={(e) => handleEventCreationPopup.onHeaderChange(
-                                                    e, eventInCreation, setEvents, 
-                                                    setEventInCreation)
+                                            e, eventInCreation, setEvents, 
+                                            setEventInCreation)
                     }
                     onStartTimeSet={(minutes) => handleEventCreationPopup.onStartTimeSet(
-                                                    minutes, setEvents, eventInCreation,
-                                                    setEventInCreation)
+                                            minutes, setEvents, eventInCreation,
+                                            setEventInCreation)
                     }
                     onEndTimeSet={(minutes) => handleEventCreationPopup.onEndTimeSet(
-                                                    minutes, setEvents, eventInCreation,
-                                                    setEventInCreation)
+                                            minutes, setEvents, eventInCreation,
+                                            setEventInCreation)
                     }
                     onSave={async () => handleEventCreationPopup.onSave(
                                             dispatch, currentCalendarId,  eventInCreation, 
-                                        setEvents, setEventInCreation)}
+                                            setEvents, setEventInCreation)
+                    }
+                    onTypeChange={(new_type) => handleEventCreationPopup.onTypeChange(
+                                            new_type, setEvents, eventInCreation,
+                                            setEventInCreation)
+                    }
+                    onDeadlineSet={(deadline) => handleEventCreationPopup.onDeadlineSet(
+                                            deadline, setEvents, eventInCreation,
+                                            setEventInCreation)
+                    }
+                    onDescriptionChange={(e) => handleEventCreationPopup.onDescriptionChange(
+                                            e, eventInCreation, setEvents, 
+                                            setEventInCreation)
+                    }
+                    onGuestsListChange={(guests) => handleEventCreationPopup.onGuestsListChange(
+                                            guests, eventInCreation, setEvents, 
+                                            setEventInCreation)
+                    }
                 />
             : ""}
         </div>

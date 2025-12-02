@@ -7,26 +7,31 @@ import ArrowIcon from '../../svgs/Arrow.svg?react';
 import TimeSelector from '../../components/TimeSelector/TimeSelector'
 import DaylongCheckbox from "../../components/DaylongCheckbox/DaylongCheckbox";
 import DateSelector from "../../components/DateSelector/DateSelector";
+import GuestsSelector from "../../components/GuestsSelector/GuestsSelector"
+import GuestDataPreview from "../../components/GuestDataPreview/GuestDataPreview";
+import CalendarSelector from "../../components/CalendarSelector/CalendarSelector";
 import { useDispatch, useSelector } from "react-redux";
 
 import { create_event, convert_time_to_backend_format } from "../../utils/backend_connect_functions"
 import { fetchUserCalendars } from "../../store/calendarSlice";
+import { useNavigate } from "react-router-dom"
 
 export default function EventCreatePage({date = new Date()}) {
+    const navigate = useNavigate()
     const dispatch = useDispatch()
     const currentCalendarId = useSelector((state) => state.calendar.currentCalendarId);
-    const mainCalendarId = useSelector((state) => state.calendar.mainCalendarId);
-    const internalCalendars = useSelector((state) => state.calendar.internalCalendars);
-    const externalCalendars = useSelector((state) => state.calendar.externalCalendars);
+    // const mainCalendarId = useSelector((state) => state.calendar.mainCalendarId);
+    // const internalCalendars = useSelector((state) => state.calendar.internalCalendars);
+    // const externalCalendars = useSelector((state) => state.calendar.externalCalendars);
 
-    useEffect(() => {
-        console.log('[EventCreatePage] Calendars loaded:', {
-            mainCalendarId,
-            internalCalendars,
-            externalCalendars,
-            currentCalendarId,
-        });
-    }, [mainCalendarId, internalCalendars, externalCalendars, currentCalendarId]);
+    // useEffect(() => {
+    //     console.log('[EventCreatePage] Calendars loaded:', {
+    //         mainCalendarId,
+    //         internalCalendars,
+    //         externalCalendars,
+    //         currentCalendarId,
+    //     });
+    // }, [mainCalendarId, internalCalendars, externalCalendars, currentCalendarId]);
 
     useEffect(() => {
         console.log('[DayCalendar] Component mounted, fetching user calendars...');
@@ -85,23 +90,22 @@ export default function EventCreatePage({date = new Date()}) {
 
         const event_type = event_types[eventType]
 
-        console.log(event_type)
-
         const new_event = {
-            // type: event_type,
+            type: event_type,
             begin: begin,
             end: end,
-            // start_time: begin,
-            // end_time: end,
-            // deadline: deadline,
+            start_time: begin,
+            end_time: end,
+            deadline: deadline,
             title: header || "Untitled Event",
             description: description || "",
-            // guests_list: guestsList
+            location: "",
+            guests_list: guestsList.map(guest => guest._id)
         }
 
-        console.log(new_event)
+        await create_event(new_event, dispatch, currentCalendarId)
 
-        create_event(new_event, dispatch, mainCalendarId)
+        navigate("/calendar")
     }
 
     return (
@@ -197,6 +201,10 @@ export default function EventCreatePage({date = new Date()}) {
                     
                 </div>
 
+                <div className={styles.calendar_input_wrapper}>
+                    <CalendarSelector/>
+                </div>
+
                 {/* ======================= Deadline input ======================= */}
                 {eventType === 1 ? 
                 <div className={styles.deadline_input_wrapper}>
@@ -262,14 +270,32 @@ export default function EventCreatePage({date = new Date()}) {
                         <ArrowIcon/>
                     </div>
                     {guestsListVisible ?
-                    <input placeholder="Add guests"
-                           className={styles.guests_search}/>
+                    <div className={styles.guests_list_input}>
+                        <GuestsSelector
+                            onGuestSelected={(guest) => {
+                                setGuestsList(prev => [...prev, guest])
+                            }}
+                            selectedGuests={guestsList}
+                        />
+                        <div className={styles.guests_list}>
+                            {guestsList.map(user => (
+                                <GuestDataPreview 
+                                    user={user}
+                                    onRemove={() => setGuestsList(prev => prev.filter(u => u._id !== user._id))}
+                                />
+                            ))}
+                        </div>
+                    </div>
                     : ""}
                 </div>
                 : "" }
 
-                <div className={styles.save_button_wrapper}>
-                    <button onClick={handleCreateEvent}>
+                <div className={styles.buttons_wrapper}>
+                    <button onClick={() => navigate("/calendar")}>
+                        Cancel
+                    </button>
+                    <button className={styles.save_button}
+                            onClick={handleCreateEvent}>
                         Create {event_types[eventType]}
                     </button>
                 </div>

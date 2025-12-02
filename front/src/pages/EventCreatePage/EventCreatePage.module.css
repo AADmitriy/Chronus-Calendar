@@ -95,6 +95,13 @@
     color: #c1c6cb;
 }
 
+.calendar_input_wrapper {
+    width: 100%;
+    display: flex;
+    justify-content: start;
+    margin-bottom: .5rem;
+}
+
 .deadlilne_label,
 .guests_input_label,
 .description_label {
@@ -179,31 +186,33 @@
     margin-top: 1rem;
 }
 
-.guests_search {
-    width: 220px;
-    font-size: 1em;
-    outline: none;
-    border: none;
-    border-radius: 5px;
-    padding: 8px;
-    background: #dde3ea;
-    color: black;
+.guests_list_input {
+    width: 50%;
 }
 
-.guests_search:hover {
-    background: #c6ccd3;
+.guests_list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
 }
 
-.guests_search:focus {
-    background: #c6ccd3;
-    border-bottom: solid 3px #0b57d0;
-}
-
-.save_button_wrapper {
+.buttons_wrapper {
     width: 100%;
     margin-top: 2.5rem;
+    display: flex;
+    gap: 2rem;
 }
 
-.save_button_wrapper button {
+.buttons_wrapper button {
     background-color: #dde3ea;
+}
+
+.buttons_wrapper button.save_button {
+    background-color: #0b57d0;
+    color: white;
+}
+
+.buttons_wrapper button.save_button:hover {
+    background-color: #2564cb;
+    transform: scale(1.005);
 }

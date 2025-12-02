@@ -1,11 +1,14 @@
 import styles from './DateSelector.module.css'
 import MiniCalendar from '../MiniCalendar/MiniCalendar'
 
-import { beautify_date } from '../../utils/time_functions'
+import {
+    beautify_date,
+    beautify_date_short
+} from '../../utils/time_functions'
 
 export default function DateSelector({
     selectedDate, onButtonClick, onDateSelected, 
-    optionsOpen, setOptionsOpen}) {
+    optionsOpen, setOptionsOpen, short_form=false}) {
 
     const handleButtonClick = () => {
         setOptionsOpen(o => !o)
@@ -19,9 +22,11 @@ export default function DateSelector({
 
 
     return (
-        <div className={`${styles.date_selector} ${optionsOpen ? styles.date_selector_focus : ""}`}>
+        <div className={`${styles.date_selector} 
+                         ${optionsOpen ? styles.date_selector_focus : ""}
+                         ${short_form ? styles.short_form : ""}`}>
             <button onClick={handleButtonClick}>
-                {beautify_date(selectedDate)}
+                {short_form ?  beautify_date_short(selectedDate) : beautify_date(selectedDate)}
             </button>
 
             {optionsOpen && (
@@ -30,12 +35,6 @@ export default function DateSelector({
                       currentDate={selectedDate}
                       onDateSelect={(date) => handleDateSelected(date)}
                     />
-                    {/* {get_end_time_choices(startTime).map(date => (
-                        <div key={date}
-                             onClick={() => { handleDateSelected(date) }}>
-                            {formatMinutesTo12Clock(minutes, true)}
-                        </div>
-                    ))} */}
                 </div>
             )}
         </div>
