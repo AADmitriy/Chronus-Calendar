@@ -311,11 +311,11 @@
     .todayButton {
         padding: 0 8px;
         height: 28px;
-        font-size: 12px;
+        font-size: 13px;
     }
     
     .dateDisplay {
-        font-size: 16px;
+        font-size: 17px;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
@@ -365,18 +365,18 @@
     }
     
     .dateDisplay {
-        font-size: 14px;
+        font-size: 15px;
         max-width: 120px;
     }
     
     .todayButton {
         padding: 0 6px;
-        font-size: 11px;
+        font-size: 12px;
     }
     
     .viewButton {
         padding: 0 6px 0 8px;
-        font-size: 12px;
+        font-size: 13px;
     }
     
     .iconButton {

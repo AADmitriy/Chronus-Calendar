@@ -258,6 +258,71 @@
     background-color: var(--bg-tertiary);
 }
 
+/* Larger screens - make calendar sections more compact */
+@media (min-width: 1025px) {
+    .section {
+        padding: 4px 0;
+    }
+    
+    .sectionHeader {
+        padding: 6px 20px;
+        min-height: 32px;
+    }
+    
+    .sectionTitle {
+        font-size: 13px;
+    }
+    
+    .expandArrow {
+        width: 24px;
+        height: 24px;
+    }
+    
+    .addButton {
+        width: 28px;
+        height: 28px;
+    }
+    
+    .addIcon {
+        width: 24px;
+        height: 24px;
+    }
+    
+    .calendarList {
+        padding: 2px 0;
+        max-height: 140px;
+    }
+    
+    .calendarItem {
+        padding: 4px 20px;
+        gap: 10px;
+    }
+    
+    .calendarName {
+        font-size: 13px;
+    }
+    
+    .calendarCheckbox {
+        width: 20px;
+        height: 20px;
+    }
+    
+    .emptyMessage {
+        padding: 6px 20px;
+        font-size: 12px;
+    }
+    
+    .menuButton {
+        width: 28px;
+        height: 28px;
+    }
+    
+    .menuIcon {
+        width: 18px;
+        height: 18px;
+    }
+}
+
 /* Tablet and below */
 @media (max-width: 1024px) {
     .sidebar {

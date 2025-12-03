@@ -5,17 +5,20 @@
     border-top: solid 1px var(--border-color);
     width: 100%;
     height: 100%;
-    min-height: 550px;
+    min-height: 0;
     border-radius: 28px;
-    overflow: hidden;
+    overflow: auto;
     transition: background-color 0.3s ease, border-color 0.3s ease;
     box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
 }
 
 .month_calendar {
     display: grid;
     grid-template-columns: repeat(7, 1fr);
-    height: calc(100% - 20px);
+    flex: 1;
+    min-height: 0;
     width: 100%;
 }
 
@@ -69,17 +72,17 @@
     }
     
     .week_day_names {
-        font-size: 10px;
-        max-height: 18px;
+        font-size: 13px;
+        max-height: 22px;
     }
     
     .week_day_names > * {
-        font-size: 0.8em;
-        padding-top: 0.15rem;
+        font-size: 1em;
+        padding-top: 0.2rem;
     }
     
     .month_calendar {
-        height: calc(100% - 18px);
+        height: calc(100% - 22px);
     }
 }
 
@@ -92,17 +95,17 @@
     }
     
     .week_day_names {
-        font-size: 9px;
-        max-height: 16px;
+        font-size: 12px;
+        max-height: 20px;
     }
     
     .week_day_names > * {
-        font-size: 0.75em;
-        padding-top: 0.1rem;
+        font-size: 0.95em;
+        padding-top: 0.15rem;
     }
     
     .month_calendar {
-        height: calc(100% - 16px);
+        height: calc(100% - 20px);
     }
 }
 
@@ -115,15 +118,15 @@
     }
     
     .week_day_names {
-        font-size: 8px;
-        max-height: 14px;
+        font-size: 11px;
+        max-height: 18px;
     }
     
     .week_day_names > * {
-        font-size: 0.7em;
+        font-size: 0.9em;
     }
     
     .month_calendar {
-        height: calc(100% - 14px);
+        height: calc(100% - 18px);
     }
 }
