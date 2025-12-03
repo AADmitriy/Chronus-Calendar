@@ -26,9 +26,6 @@ export default function CalendarEvent({
     }
 
     // ========================== Prevent accidental opening of popup ==========================
-    const isDraggingRef = useRef(false);
-    const startYRef = useRef(0);
-
     const openPopup = (e) => {
         e.stopPropagation();
         change_event(event, {"isPopupOpen": true})
@@ -41,29 +38,6 @@ export default function CalendarEvent({
         };
         setPopupEvent(event);
     }
-
-    const handleMouseDown = (e) => {
-        startYRef.current = e.clientY;
-        isDraggingRef.current = false;
-    };
-
-    const handleMouseMove = (e) => {
-        const delta = Math.abs(e.clientY - startYRef.current);
-
-        if (delta > 5) {
-            // drag has started
-            isDraggingRef.current = true;
-        }
-    };
-
-    const handleMouseUp = (e) => {
-        console.log(isDraggingRef.current)
-        if (!isDraggingRef.current) {
-            openPopup(e);
-        }
-    };
-
-
 
     // ================================ Resize block ================================
     let resizingEventId = null;
@@ -120,35 +94,96 @@ export default function CalendarEvent({
 
 
     // ================================ Drag block ================================
-    let dragEventId = null;
-    let dragStartY = 0;
-    let dragOriginalTop = event.y;
+    const dragStateRef = useRef({
+        isDragging: false,
+        dragEventId: null,
+        dragStartY: 0,
+        dragOriginalTop: event.y,
+        mouseDownY: 0,
+        mouseDownX: 0,
+        hasMoved: false
+    });
 
-    function startDrag(e, id) {
+    function handleMouseDownForDrag(e) {
+        if (e.target.classList.contains(styles.resizeHandle)) return;
         if (!event.editable && onInvalidAction) {
             onInvalidAction()
             return
         }
-        if (e.target.classList.contains(styles.resizeHandle)) return;
-      
-        dragEventId = id;
-        dragStartY = e.clientY;
-      
-        document.addEventListener("mousemove", drag);
-        document.addEventListener("mouseup", stopDrag);
+        
+        e.stopPropagation();
+        
+        const dragState = dragStateRef.current;
+        dragState.mouseDownY = e.clientY;
+        dragState.mouseDownX = e.clientX;
+        dragState.dragOriginalTop = event.y;
+        dragState.hasMoved = false;
+        dragState.isDragging = false;
+        dragState.dragEventId = event.id;
+        
+        // Set up listeners to detect if this is a drag or click
+        document.addEventListener("mousemove", handleMouseMoveForDrag);
+        document.addEventListener("mouseup", handleMouseUpForDrag);
+    }
+    
+    function handleMouseMoveForDrag(e) {
+        const dragState = dragStateRef.current;
+        if (!dragState.dragEventId) return;
+        
+        const deltaY = Math.abs(e.clientY - dragState.mouseDownY);
+        const deltaX = Math.abs(e.clientX - dragState.mouseDownX);
+        const totalDelta = Math.sqrt(deltaX * deltaX + deltaY * deltaY);
+        
+        // Only start dragging if mouse moved more than 5 pixels
+        if (totalDelta > 5 && !dragState.isDragging) {
+            dragState.isDragging = true;
+            dragState.hasMoved = true;
+            dragState.dragStartY = dragState.mouseDownY;
+            
+            // Now start the actual drag operation
+            document.removeEventListener("mousemove", handleMouseMoveForDrag);
+            document.addEventListener("mousemove", drag);
+            
+            // Update position immediately with current mouse position
+            drag(e);
+        }
+    }
+    
+    function handleMouseUpForDrag(e) {
+        const dragState = dragStateRef.current;
+        
+        // Clean up listeners
+        document.removeEventListener("mousemove", handleMouseMoveForDrag);
+        document.removeEventListener("mouseup", handleMouseUpForDrag);
+        document.removeEventListener("mousemove", drag);
+        
+        if (dragState.isDragging) {
+            // Was a drag, stop it
+            stopDrag();
+        } else if (!dragState.hasMoved) {
+            // Was a click, open popup
+            openPopup(e);
+        }
+        
+        // Reset drag state
+        dragState.isDragging = false;
+        dragState.dragEventId = null;
+        dragState.hasMoved = false;
     }
       
     function drag(e) {
+        const dragState = dragStateRef.current;
         if (event.isPopupOpen) {
             stopDrag()
+            return;
         }
-        if (!dragEventId) return;
+        if (!dragState.dragEventId) return;
       
         const {
             startMinutes,
             endMinutes,
             y
-        } = calculate_drag(dragStartY, e.clientY, dragOriginalTop, event)
+        } = calculate_drag(dragState.dragStartY, e.clientY, dragState.dragOriginalTop, event)
 
         if (endMinutes > 24 * 60) {
             return;
@@ -166,9 +201,9 @@ export default function CalendarEvent({
     }
       
     function stopDrag() {
-        dragEventId = null;
+        const dragState = dragStateRef.current;
+        dragState.dragEventId = null;
         document.removeEventListener("mousemove", drag);
-        document.removeEventListener("mouseup", stopDrag);
         
         // Update backend if this is a persisted event
         if (event.backendId && currentCalendarId) {
@@ -204,12 +239,7 @@ export default function CalendarEvent({
             key={event.id}
             style={{ top: event.y, height: event.height, background: backgroundColor, ...glowStyle }}
             title={`Calendar: ${calendarName}`}
-            onMouseDown={(e) => {
-                handleMouseDown(e)
-                startDrag(e, event.id)
-            }}
-            onMouseMove={handleMouseMove}
-            onMouseUp={handleMouseUp}>
+            onMouseDown={handleMouseDownForDrag}>
             <div className={is_event_small ? "" : styles.event_header_wrapper}
                  style={{"max-height": max_header_height}}>
                 <span className={styles.event_header}>{event_header}</span>
