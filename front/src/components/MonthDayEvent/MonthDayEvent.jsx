@@ -22,6 +22,19 @@ export default function MonthDayEvent({
         );
     }
 
+    const openPopup = (e) => {
+        e.stopPropagation();
+        change_event(event, {"isPopupOpen": true})
+    
+        event.isPopupOpen = true;
+        // Store click position for popup positioning
+        event.popupPosition = {
+            x: e.clientX,
+            y: e.clientY
+        };
+        setPopupEvent(event);
+    }
+
     const handleMouseDown = (e) => {
         e.stopPropagation();
         startPos.current = { x: e.clientX, y: e.clientY };
@@ -46,7 +59,7 @@ export default function MonthDayEvent({
         }
     };
 
-    const handleMouseUp = () => {
+    const handleMouseUp = (e) => {
         document.removeEventListener("mousemove", handleMouseMove);
         document.removeEventListener("mouseup", handleMouseUp);
 
@@ -55,9 +68,7 @@ export default function MonthDayEvent({
             change_event(event, {"isGhostOrigin": false})
         }
         else {
-            setPopupEvent(event)
-            change_event(event, {"isPopupOpen": true})
-            event.isPopupOpen = true;
+            openPopup(e);
         }
     };
 

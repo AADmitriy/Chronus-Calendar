@@ -196,3 +196,5 @@ All changes are pure CSS with no JavaScript modifications:
 
 The calendar at `http://localhost:5173/calendar` now provides an optimal mobile experience! 🎉
 
+
+
