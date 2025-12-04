@@ -1,0 +1,26 @@
+# 1. Базовый образ
+FROM node:20
+
+# 2. Рабочая директория
+WORKDIR /app
+
+# 3. Копируем package.json + package-lock.json из API
+COPY API/package.json API/package-lock.json ./API/
+
+# 4. Устанавливаем prod зависимости
+WORKDIR /app/API
+RUN npm ci --only=production
+
+# 5. Копируем backend + prod.js
+COPY API/src ./src
+COPY API/prod.js ./
+
+# 6. Копируем фронт
+COPY front/dist ../front/dist
+
+# 7. Проброс порта
+EXPOSE 3001
+
+# 8. Старт
+CMD ["node", "prod.js"]
+

@@ -1,0 +1,15 @@
+services:
+  chronus:
+    build:
+      context: .
+      dockerfile: Dockerfile.prod
+    ports:
+      - "3005:3005"
+    volumes:
+      - ./API/src/backend/upload:/app/API/src/backend/upload
+    environment:
+      - NODE_ENV=production
+      - PORT=3005
+    tty: true
+    stdin_open: true
+    restart: unless-stopped
