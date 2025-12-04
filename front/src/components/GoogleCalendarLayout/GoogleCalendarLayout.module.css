@@ -1,17 +1,19 @@
 .layout {
     display: flex;
     flex-direction: column;
-    min-height: calc(100vh - 120px);
+    height: calc(100vh - clamp(6rem, 10vh, 7.5rem) - 50px);
     background-color: var(--bg-primary);
     font-family: 'Google Sans', 'Roboto', Arial, sans-serif;
     color: var(--text-primary);
     transition: background-color 0.3s ease, color 0.3s ease;
+    overflow: hidden;
 }
 
 .mainContainer {
     display: flex;
     flex: 1;
     overflow: hidden;
+    min-height: 0;
 }
 
 .calendarContent {
@@ -20,37 +22,69 @@
     background-color: var(--bg-primary);
     transition: background-color 0.3s ease;
     width: 100%;
+    /* Fixed height based on 16:9 aspect ratio - height = 9/16 * viewport width */
+    /* But never exceed viewport height - account for header and footer */
+    height: min(56.25vw, calc(100vh - clamp(6rem, 10vh, 7.5rem) - 50px - 64px));
+    max-height: min(56.25vw, calc(100vh - clamp(6rem, 10vh, 7.5rem) - 50px - 64px));
+    min-height: 0;
 }
 
 /* Tablet and below */
 @media (max-width: 1024px) {
     .layout {
-        min-height: calc(100vh - 100px);
+        height: calc(100vh - clamp(6rem, 10vh, 7.5rem) - 50px);
+    }
+    
+    .calendarContent {
+        height: min(56.25vw, calc(100vh - clamp(6rem, 10vh, 7.5rem) - 50px - 56px));
+        max-height: min(56.25vw, calc(100vh - clamp(6rem, 10vh, 7.5rem) - 50px - 56px));
     }
 }
 
 /* Mobile devices - sidebar moves above content */
 @media (max-width: 768px) {
-    .layout {
-        min-height: calc(100vh - 80px);
-    }
-    
     .mainContainer {
         flex-direction: column;
-        overflow: visible;
+        overflow: hidden;
         width: 100%;
+    }
+    
+    .layout {
+        /* Maximize viewport usage on mobile - minimal header/footer space */
+        height: calc(100vh - clamp(2.5rem, 5vh, 3rem) - 25px);
     }
     
     .calendarContent {
         overflow: auto;
         width: 100%;
         flex: 1;
+        /* Much bigger calendar on mobile - use almost full viewport */
+        height: calc(100vh - clamp(2.5rem, 5vh, 3rem) - 25px - 40px);
+        max-height: calc(100vh - clamp(2.5rem, 5vh, 3rem) - 25px - 40px);
+        min-height: 0;
+    }
+    
+    /* Add margin-left for week calendar on mobile */
+    .calendarContent:has(.week_calendar) {
+        margin-left: 10%;
     }
 }
 
 /* Small mobile devices */
 @media (max-width: 480px) {
     .layout {
-        min-height: calc(100vh - 70px);
+        /* Maximum viewport usage on very small screens - minimal space for header/footer */
+        height: calc(100vh - clamp(2rem, 4vh, 2.5rem) - 20px);
+    }
+    
+    .calendarContent {
+        /* Much bigger calendar on small screens - use almost entire viewport */
+        height: calc(100vh - clamp(2rem, 4vh, 2.5rem) - 20px - 36px);
+        max-height: calc(100vh - clamp(2rem, 4vh, 2.5rem) - 20px - 36px);
+    }
+    
+    /* Add margin-left for week calendar on small mobile */
+    .calendarContent:has(.week_calendar) {
+        margin-left: 15%;
     }
 }

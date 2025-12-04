@@ -115,6 +115,58 @@
     color: #ffffff;
 }
 
+/* Larger screens - make calendar more compact */
+@media (min-width: 1025px) {
+    .miniCalendar {
+        padding: 4px;
+    }
+    
+    .header {
+        margin-bottom: 3px;
+        padding: 0 2px;
+    }
+    
+    .monthYear {
+        font-size: 11px;
+    }
+    
+    .navButton {
+        width: 24px;
+        height: 24px;
+        padding: 2px;
+    }
+    
+    .navIcon {
+        width: 20px;
+        height: 20px;
+    }
+    
+    .navigation {
+        gap: 2px;
+    }
+    
+    .weekDays {
+        margin-bottom: 2px;
+    }
+    
+    .weekDay {
+        font-size: 9px;
+        padding: 1px 0;
+    }
+    
+    .daysGrid {
+        gap: 1px;
+    }
+    
+    .day {
+        font-size: 10px;
+    }
+    
+    .emptyDay {
+        min-height: 0;
+    }
+}
+
 /* Tablet and below */
 @media (max-width: 1024px) {
     .miniCalendar {

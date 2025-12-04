@@ -3,6 +3,7 @@ import {CalendarController} from "../controllers/calendarController.js";
 import {validateToken} from "../middlewares/validateToken.js";
 import {validateCalendarPermissions} from "../middlewares/validateCalendarPermissions.js";
 import {validateEventCalendarMatching} from "../middlewares/validateEventcalendarMatching.js";
+import {addNotifiedField} from "../middlewares/addNotified.js";
 
 const router = Router();
 
@@ -23,6 +24,7 @@ router.get("/user",
 router.post("/:calendar_id/event",
     validateToken,
     validateCalendarPermissions,
+    addNotifiedField,
     CalendarController.add_event);
 router.get("/:calendar_id/event",
     validateToken,
@@ -39,6 +41,7 @@ router.patch("/:calendar_id/:event_id",
     validateToken,
     validateCalendarPermissions,
     validateEventCalendarMatching,
+    addNotifiedField,
     CalendarController.update_event)
 
 router.delete("/:calendar_id/:event_id",

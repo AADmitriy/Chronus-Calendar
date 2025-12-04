@@ -7,15 +7,37 @@ import {
 } from "../store/calendarSlice";
 
 
+/**
+ * Converts local time to UTC ISO string for MongoDB storage.
+ * 
+ * Flow: User enters time in local timezone (e.g., 10:00 GMT+2)
+ * -> setHours() sets time in local timezone
+ * -> toISOString() converts to UTC (e.g., 08:00 UTC)
+ * -> MongoDB stores UTC (GMT+0)
+ * 
+ * @param {Date} date - Date object in local timezone
+ * @param {number} time - Time in minutes from midnight (local time)
+ * @returns {string} ISO 8601 string in UTC
+ */
 export function convert_time_to_backend_format(date, time) {
     const formatedDate = new Date(date);
     const hours = Math.floor(time / 60);
     const mins = time % 60;
+    // setHours() sets time in LOCAL timezone
     formatedDate.setHours(hours, mins, 0, 0);
 
+    // toISOString() converts to UTC for MongoDB storage (GMT+0)
     return formatedDate.toISOString()
 }
 
+/**
+ * Converts frontend event (local time) to backend format (UTC).
+ * 
+ * Timezone handling:
+ * - Input: startMinutes/endMinutes are in LOCAL timezone (e.g., 10:00 GMT+2)
+ * - Process: setHours() sets time in local timezone, toISOString() converts to UTC
+ * - Output: ISO strings in UTC (e.g., 08:00 UTC) for MongoDB storage (GMT+0)
+ */
 export function convert_event_to_backend_format(event) {
     console.log("[backend]", event)
     // Convert frontend event to backend format
@@ -24,16 +46,19 @@ export function convert_event_to_backend_format(event) {
     
     const startHours = Math.floor(event.startMinutes / 60);
     const startMins = event.startMinutes % 60;
+    // setHours() sets time in LOCAL timezone
     startDate.setHours(startHours, startMins, 0, 0);
     
     const endHours = Math.floor(event.endMinutes / 60);
     const endMins = event.endMinutes % 60;
+    // setHours() sets time in LOCAL timezone
     endDate.setHours(endHours, endMins, 0, 0);
     
     // Backend examples use arbitrary fields like `begin` / `end`.
     // We'll follow that convention and also send title/description.
     const eventData = {
         type: event.type || "arrangement",
+        // toISOString() converts to UTC for MongoDB storage (GMT+0)
         begin: startDate.toISOString(),
         end: endDate.toISOString(),
         title: event.header || "Untitled Event",
@@ -54,13 +79,25 @@ export function convert_event_to_backend_format(event) {
 }
 
 
+/**
+ * Converts backend event (UTC) to frontend format (local time).
+ * 
+ * Timezone handling:
+ * - Input: ISO strings from MongoDB in UTC (GMT+0, e.g., "2024-01-01T08:00:00.000Z")
+ * - Process: new Date() automatically converts UTC to user's local timezone
+ * - Output: startMinutes/endMinutes in LOCAL timezone (e.g., 10:00 GMT+2)
+ * 
+ * This ensures events display correctly for users in different timezones.
+ */
 export function convert_event_to_frontend_format(event, {calculate_pos=true, log=true}) {
     const rawStart = event.start_time || event.begin;
     const rawEnd = event.end_time || event.end;
 
+    // new Date() automatically converts UTC ISO string to local timezone
     const startTime = new Date(rawStart);
     const endTime = new Date(rawEnd);
     
+    // getHours() and getMinutes() return LOCAL timezone values
     const startMinutes = startTime.getHours() * 60 + startTime.getMinutes();
     const endMinutes = endTime.getHours() * 60 + endTime.getMinutes();
     

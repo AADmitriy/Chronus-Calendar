@@ -1,6 +1,7 @@
 import express from 'express';
 import cookieParser from "cookie-parser";
 import apiRouter from "./src/backend/routers/apiRouter.js";
+import "./src/backend/cron/notifications.js"
 
 
 const app = express();
