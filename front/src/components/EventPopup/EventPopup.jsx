@@ -75,6 +75,9 @@ export default function EventPopup({event, onClose, onDelete, onEdit}) {
                 <div className={styles.date_of_event}>
                     {date_label}
                 </div>
+                {event.link ?
+                <a href={event.link}>Join meet</a>
+                : ""}
             </div>
             <div className={styles.event_participants}>
                 <EventIcon/>

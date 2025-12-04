@@ -332,6 +332,14 @@ button.current_event_type:hover {
     display: flex;
     flex-direction: column;
     gap: 4px;
+    max-height: 80px;
+    overflow-y: scroll;
+}
+
+.event_link_wrapper {
+    display: flex;
+    gap: var(--offset-from-icons);
+    align-items: center;
 }
 
 

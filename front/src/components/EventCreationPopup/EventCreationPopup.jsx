@@ -5,6 +5,7 @@ import ScheduleIcon from '../../svgs/Schedule.svg?react';
 import DeadlineIcon from '../../svgs/Deadline.svg?react';
 import NotesIcon from '../../svgs/Notes.svg?react';
 import GroupIcon from '../../svgs/Group.svg?react';
+import VideoIcon from '../../svgs/Video.svg?react';
 import { useState } from 'react'
 import { useNavigate } from "react-router-dom";
 
@@ -13,11 +14,13 @@ import TimeSelector from "../TimeSelector/TimeSelector";
 import DaylongCheckbox from "../DaylongCheckbox/DaylongCheckbox"
 import GuestsSelector from "../GuestsSelector/GuestsSelector";
 import GuestDataPreview from "../GuestDataPreview/GuestDataPreview";
+import GenerateMeetButton from "../GenerateMeetButton/GenerateMeetButton"
+import DeadlineSelectButton from "../DeadlineSelectButton/DeadlineSelectButton";
 
 import { 
     beautify_date
 } from "../../utils/time_functions";
-import DateSelector from "../DateSelector/DateSelector";
+// import DateSelector from "../DateSelector/DateSelector";
 import CalendarSelector from "../CalendarSelector/CalendarSelector"
 
 
@@ -25,7 +28,8 @@ import CalendarSelector from "../CalendarSelector/CalendarSelector"
 export default function EventCreationPopup({
     event, onClose, onHeaderChange, onSave, 
     onStartTimeSet, onEndTimeSet, onTypeChange,
-    onDeadlineSet, onDescriptionChange, onGuestsListChange}) {
+    onDeadlineSet, onDescriptionChange, onGuestsListChange,
+    onMeetLinkChange}) {
     const date_label = beautify_date(event.date)
 
     const start_time_choices = []
@@ -182,7 +186,10 @@ export default function EventCreationPopup({
             {event_types[eventType] === "task" ?
             <div className={styles.deadline_input_wrapper}>
                 <DeadlineIcon/>
-                <div className={styles.deadline_input}>
+                <DeadlineSelectButton
+                    onDeadlineChange={onDeadlineSet}
+                />
+                {/* <div className={styles.deadline_input}>
                     <div className={styles.deadline_header}>
                         Deadline
                     </div>
@@ -194,7 +201,7 @@ export default function EventCreationPopup({
                         setOptionsOpen={setDeadlineDateOpen}
                         short_form={true}
                     />
-                </div>
+                </div> */}
             </div>
             : ""}
             {event_types[eventType] === "arrangement" ?
@@ -224,6 +231,15 @@ export default function EventCreationPopup({
                     </button>
                 </div>
                 }
+            </div>
+            : ""}
+            {event_types[eventType] === "arrangement" ?
+            <div className={styles.event_link_wrapper}>
+                <VideoIcon/>
+                <GenerateMeetButton
+                  onGenerate={(new_link) => {onMeetLinkChange(new_link)}}
+                  onDelete={() => {onMeetLinkChange(null)}}
+                />
             </div>
             : ""}
             <div className={styles.description_input_wrapper}>

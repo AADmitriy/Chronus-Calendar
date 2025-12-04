@@ -10,6 +10,7 @@ import DateSelector from "../../components/DateSelector/DateSelector";
 import GuestsSelector from "../../components/GuestsSelector/GuestsSelector"
 import GuestDataPreview from "../../components/GuestDataPreview/GuestDataPreview";
 import CalendarSelector from "../../components/CalendarSelector/CalendarSelector";
+import GenerateMeetButton from "../../components/GenerateMeetButton/GenerateMeetButton"
 import { useDispatch, useSelector } from "react-redux";
 
 import { create_event, convert_time_to_backend_format } from "../../utils/backend_connect_functions"
@@ -64,6 +65,7 @@ export default function EventCreatePage({date = new Date()}) {
     const [description, setDescription] = useState("")
     const [descriptionVisible, setDescriptionVisible] = useState(true)
 
+    const [meetLink, setMeetLink] = useState(null)
     const [guestsList, setGuestsList] = useState([])
     const [guestsListVisible, setGuestsListVisible] = useState(true)
 
@@ -99,8 +101,15 @@ export default function EventCreatePage({date = new Date()}) {
             deadline: deadline,
             title: header || "Untitled Event",
             description: description || "",
-            location: "",
-            guests_list: guestsList.map(guest => guest._id)
+            location: "", 
+        }
+
+        if (event_type === "arrangement") {
+            new_event['link'] = meetLink
+            new_event['guests_list'] = guestsList.map(guest => guest._id)
+        }
+        else if (event_type === "task") {
+            new_event['done'] = false
         }
 
         await create_event(new_event, dispatch, currentCalendarId)
@@ -191,7 +200,7 @@ export default function EventCreatePage({date = new Date()}) {
                         </div>
                         }
                     </div>
-                    <div>
+                    <div className={styles.daylong_checkbox_wrapper}>
                         {/* checkbox for daylong */}
                         <DaylongCheckbox
                           isChecked={daylongChecked}
@@ -269,6 +278,14 @@ export default function EventCreatePage({date = new Date()}) {
                         <span>Guests:</span>
                         <ArrowIcon/>
                     </div>
+                    {guestsListVisible ? 
+                    <div className={styles.meet_link_wrapper}>
+                        <GenerateMeetButton
+                            onGenerate={(new_link) => {setMeetLink(new_link)}}
+                            onDelete={() => {setMeetLink(null)}}
+                        /> 
+                    </div>
+                    : ""}
                     {guestsListVisible ?
                     <div className={styles.guests_list_input}>
                         <GuestsSelector

@@ -1,0 +1,82 @@
+.generate_meet_button_wrapper {
+    width: 100%;
+    min-width: 0;
+}
+
+.link_options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    overflow: hidden;
+    min-width: 0;
+}
+
+.link_data {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.link_data a {
+    text-decoration: none;
+    color: var(--accent-color);
+    font-size: .9em;
+}
+
+.link_preview {
+    font-size: .85em;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+    max-width: 100%;
+}
+
+
+
+.create_meet_button_wrapper button{
+    width: 100%;
+    border: none;
+    outline: none;
+    background-color: transparent;
+    border-radius: 5px;
+    font-size: 14px;
+    color: #444746;
+    padding-inline: .4rem;
+    text-align: start;
+}
+
+.create_meet_button_wrapper button:hover {
+    background-color: #dde3ea;
+}
+
+.link_buttons {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.link_buttons button {
+    background: transparent;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    fill: currentColor;
+    padding: 10px;
+    width: 40px;
+    height: 40px;
+    border-radius: 100px;
+    color: var(--text-primary);
+    transition: background-color 0.2s;
+}
+
+.link_buttons button:hover {
+    background-color: var(--bg-tertiary);
+}
+
+.link_buttons button svg {
+    width: 20px;
+    height: 20px;
+}

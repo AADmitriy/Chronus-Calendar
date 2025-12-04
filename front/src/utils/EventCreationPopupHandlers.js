@@ -180,6 +180,24 @@ export function onGuestsListChange(
     }));
 }
 
+export function onMeetLinkChange(
+    new_link, eventInCreation, setEvents, setEventInCreation) {
+    setEvents(events =>
+        events.map(ev =>
+        ev.id === eventInCreation.id
+            ? {
+                ...ev,
+                link: new_link
+            }
+            : ev
+        )
+    );
+
+    setEventInCreation(prev => ({
+        ...prev,
+        link: new_link
+    }));
+}
 
 
 const handleEventCreationPopup = {
@@ -191,7 +209,8 @@ const handleEventCreationPopup = {
     onTypeChange,
     onDeadlineSet,
     onDescriptionChange,
-    onGuestsListChange
+    onGuestsListChange,
+    onMeetLinkChange
 }
 
 export default handleEventCreationPopup;

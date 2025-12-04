@@ -232,6 +232,10 @@ export default function MonthDay({
                                             guests, eventInCreation, setEvents, 
                                             setEventInCreation)
                     }
+                    onMeetLinkChange={(new_link) => handleEventCreationPopup.onMeetLinkChange(
+                                            new_link, eventInCreation, setEvents, 
+                                            setEventInCreation)
+                    }
                 />
             : ""}
         </div>

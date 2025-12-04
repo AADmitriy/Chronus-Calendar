@@ -1,7 +1,9 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useSelector } from 'react-redux'
 import styles from "./EventEditPopup.module.css"
 import CloseIcon from '../../svgs/Close.svg?react';
 import EventIcon from '../../svgs/Event.svg?react';
+import GroupIcon from '../../svgs/Group.svg?react';
 
 import { 
     beautify_date,
@@ -9,6 +11,10 @@ import {
     formatMinutesTo12Clock
 } from "../../utils/time_functions";
 
+import GuestsSelector from '../GuestsSelector/GuestsSelector'
+import GuestDataPreview from "../GuestDataPreview/GuestDataPreview";
+
+import { getUsers, getUserById } from "../../apiSevises/users";
 
 
 function get_end_time_choices(startTime) {
@@ -24,6 +30,29 @@ export default function EventEditPopup({event, onClose, onSave, onDelete}) {
     const [description, setDescription] = useState(event.description || "");
     const [chosedStartTime, setChosedStartTime] = useState(event.startMinutes || 0);
     const [chosedEndTime, setChosedEndTime] = useState(event.endMinutes || 30);
+    const [guestsList, setGuestsList] = useState([])
+    const token = useSelector((state) => state.auth.token);
+    // console.log(event)
+
+    useEffect(() => {
+        async function getGuestsData() {
+            const guests_data = []
+            // const guests_ids = new Set(event.guests_list)
+            // const all_users_data = await getUsers()
+            // console.log(all_users_data)
+            // setGuestsList(all_users_data.filter(u => guests_ids.has(u._id)))
+            for (let guest_id of event.guests_list) {
+                const guest_data = await getUserById(guest_id, token)
+                console.log(guest_data)
+                if (guest_data.success) {
+                    guests_data.push(guest_data.user)
+                }
+            }
+            console.log(guests_data)
+            setGuestsList(guests_data)
+        }
+        getGuestsData()
+    }, [])
     
     // Format date for date input (YYYY-MM-DD)
     const formatDateForInput = (date) => {
@@ -66,7 +95,8 @@ export default function EventEditPopup({event, onClose, onSave, onDelete}) {
             description,
             startMinutes: chosedStartTime,
             endMinutes: chosedEndTime,
-            date: new Date(selectedDate)
+            date: new Date(selectedDate),
+            guests_list: guestsList.map(guest => guest._id)
         });
     };
     
@@ -139,8 +169,23 @@ export default function EventEditPopup({event, onClose, onSave, onDelete}) {
                 />
             </div>
             <div className={styles.event_participants}>
-                <EventIcon/>
-                <span>No Participants</span>
+                <GroupIcon/>
+                <div className={styles.guests_list_input}>
+                    <GuestsSelector
+                        onGuestSelected={(guest) => {
+                            setGuestsList(prev => [...prev, guest])
+                        }}
+                        selectedGuests={guestsList}
+                    />
+                    <div className={styles.guests_list}>
+                        {guestsList.map(user => (
+                            <GuestDataPreview 
+                                user={user}
+                                onRemove={() => setGuestsList(prev => prev.filter(u => u._id !== user._id))}
+                            />
+                        ))}
+                    </div>
+                </div>
             </div>
         </div>
         <div className={styles.popup_bottom_buttons}>

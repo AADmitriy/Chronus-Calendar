@@ -4,6 +4,21 @@ export async function getUsers() {
     return res.json();
 }
 
+export async function getUserById(id, bearerToken) {
+    const res = await fetch(`/api/users/${id}`, {
+            method: "GET",
+            headers: {
+                // 'Content-Type': 'application/json',
+                'Authorization': `Bearer ${bearerToken}`
+            },        
+            credentials: "include"
+        }
+    );
+    console.log(res)
+    if (!res.ok) throw new Error("User loading error");
+    return res.json();
+}
+
 export const searchUsers = (mail, onSuccess, onError) => ({
     type: "api/call",
     payload: {

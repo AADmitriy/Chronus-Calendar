@@ -196,7 +196,10 @@ export default function DayCalendar({
                     description: event.description || "",
                     location: event.location || "",
                     calendarId: event.calendarId, // Preserve calendarId from the event
-                    editable: has_rights_to_modify_event(event.calendarId, internalCalendars, externalCalendars)
+                    editable: has_rights_to_modify_event(event.calendarId, internalCalendars, externalCalendars),
+                    guests_list: event.guests_list,
+                    link: event.link || "",
+                    done: event.done || ""
                 };
             });
         
@@ -361,11 +364,11 @@ export default function DayCalendar({
                     <EventEditPopup
                         event={eventInEdit}
                         onClose={() => handleEventEditPopup.onClose(setEventInEdit)}
-                        onSave={async ({ title, description, startMinutes, endMinutes, date }) => {
+                        onSave={async ({ title, description, startMinutes, endMinutes, date, guests_list }) => {
                                 handleEventEditPopup.onSave(
                                     dispatch, currentCalendarId, eventInEdit,
                                     setEvents, setEventInEdit,
-                                    { title, description, startMinutes, endMinutes, date }
+                                    { title, description, startMinutes, endMinutes, date, guests_list }
                                 )}
                         }
                         onDelete={async () => handleEventEditPopup.onDelete(
@@ -412,6 +415,10 @@ export default function DayCalendar({
                         }
                         onGuestsListChange={(guests) => handleEventCreationPopup.onGuestsListChange(
                                                         guests, eventInCreation, setEvents, 
+                                                        setEventInCreation)
+                        }
+                        onMeetLinkChange={(new_link) => handleEventCreationPopup.onMeetLinkChange(
+                                                        new_link, eventInCreation, setEvents, 
                                                         setEventInCreation)
                         }
                     />

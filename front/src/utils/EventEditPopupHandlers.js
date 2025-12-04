@@ -12,7 +12,7 @@ export function onClose(setEventInEdit) {
 
 export async function onSave(
     dispatch, currentCalendarId, eventInEdit, setEvents, setEventInEdit,
-    { title, description, startMinutes, endMinutes, date },
+    { title, description, startMinutes, endMinutes, date, guests_list },
     listPopupEvents=null, setListPopupEvents=null) {
     if (eventInEdit.backendId && currentCalendarId) {
         try {
@@ -39,7 +39,8 @@ export async function onSave(
                 start_time: startDate.toISOString(),
                 end_time: endDate.toISOString(),
                 begin: startDate.toISOString(),
-                end: endDate.toISOString()
+                end: endDate.toISOString(),
+                guests_list: guests_list
             };
             
             await dispatch(updateExistingEvent({

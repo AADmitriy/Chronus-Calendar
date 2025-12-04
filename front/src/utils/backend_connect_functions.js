@@ -39,12 +39,15 @@ export function convert_event_to_backend_format(event) {
         title: event.header || "Untitled Event",
         description: event.description || "",
         location: event.location || "",
-        deadline: (event.type === "task" ? (event.deadline.toISOString() || null) : null),
         guests_list: ((event.type === "arrangement" || !event.type) ? (event.guests_list || null) : null)
     };
 
-    if (event.type === "task") {
+    if (!event.type || event.type === "arrangement") {
+        eventData['link'] = event.link || null
+    }
+    else if (event.type === "task") {
         eventData['done'] = false
+        eventData['deadline'] = (event.deadline ? event.deadline.toISOString() : null)
     }
 
     return eventData

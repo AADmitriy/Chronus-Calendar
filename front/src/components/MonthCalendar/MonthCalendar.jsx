@@ -161,7 +161,10 @@ export default function MonthCalendar({currentDate = new Date()}) {
                             title: event.title || "",
                             calendarId: calId,
                             begin: rawStart,
-                            end: rawEnd
+                            end: rawEnd,
+                            guests_list: event.guests_list,
+                            link: event.link || "",
+                            done: event.done || ""
                         });
                         currentDay.setDate(currentDay.getDate() + 1);
                     }
@@ -307,7 +310,10 @@ export default function MonthCalendar({currentDate = new Date()}) {
                                     bev.calendarId, 
                                     internalCalendars,
                                     externalCalendars
-                                )
+                                ),
+                                guests_list: bev.guests_list,
+                                link: bev.link,
+                                done: bev.done
                             });
                         }
                     });
@@ -375,11 +381,11 @@ export default function MonthCalendar({currentDate = new Date()}) {
                 <EventEditPopup
                     event={eventInEdit}
                     onClose={() => handleEventEditPopup.onClose(setEventInEdit)}
-                    onSave={async ({ title, description, startMinutes, endMinutes, date }) => {
+                    onSave={async ({ title, description, startMinutes, endMinutes, date, guests_list }) => {
                         handleEventEditPopup.onSave(
                             dispatch, currentCalendarId, eventInEdit,
                             setEvents, setEventInEdit,
-                            { title, description, startMinutes, endMinutes, date },
+                            { title, description, startMinutes, endMinutes, date, guests_list },
                             listPopupEvents, setListPopupEvents
                         )}
                     }
