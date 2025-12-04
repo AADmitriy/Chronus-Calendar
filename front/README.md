@@ -22,6 +22,11 @@ docker exec -it <container_id_or_name> sh
 можно выполнить npm install чето там
 либа будет сохранена в том.
 
+установка плагина
+PS C:\JS_study\vzaplitnyi-6620\front> docker exec -it 30371c31301011bb48594b5dbec9c54eb6ece3abb0089bbdde7916130093fbd6 sh
+# npm install -D tailwindcss autoprefixer postcss
+
+
 
 docker run -it -p 5173:5173 -v .:/app -v node_mod_front:/app/node_modules -e CHOKIDAR_USEPOLLING=true front-dev
 
