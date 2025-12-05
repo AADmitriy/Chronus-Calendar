@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "build:react": "cd front && npm install && npm run build",
-    "start:prod": "docker-compose up --build --force-recreate",
+    "start:prod": "docker-compose --env-file .env.prod up --build --force-recreate",
     "start:db_server": "cd mongo && docker-compose down -v && docker-compose up -d --build --force-recreate",
     "create:db_collections": "cd mongo && npm install && node createDB.js && node createCollections.js"
   }

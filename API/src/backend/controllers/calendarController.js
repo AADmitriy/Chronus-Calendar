@@ -5,9 +5,11 @@ import {Event} from "../models/eventModel.js";
 import {EmailModel} from "../models/emailModel.js";
 import jwt from "jsonwebtoken";
 import {TokenController} from "./tokenController.js";
-
+const confirmUrl = process.env.DOMAIN_BACK;
 
 export class CalendarController {
+
+
 
 
     static async share_calendar(req, res) {
@@ -57,7 +59,7 @@ export class CalendarController {
                 email.sendInvitation(donor.full_name || donor.login,
                     req.calendar.name,
                     req.body.editors[user._id] ? "editor" : "reader",
-                    `http://localhost:3001/api/auth/refresh/invite/${encodeURIComponent(inviteToken)}`);
+                    `${confirmUrl}api/auth/refresh/invite/${encodeURIComponent(inviteToken)}`);
             }
             return res.status(200).json(success_resp({sent_to: users_to_send}));
         } catch (error) {
@@ -82,12 +84,9 @@ export class CalendarController {
                     invited_id: user._id,
                     calendar_id: req.body.calendar_id
                 }
-                const inviteToken = jwt.sign(payload, TokenController.TOKEN_KEY)
-
                 const email = new EmailModel(user.full_name || user.login, user.email);
                 email.sendExclusion(donor.full_name || donor.login,
-                    req.calendar.name,
-                    `http://localhost:3001/api/auth/refresh/remove/${encodeURIComponent(inviteToken)}`);
+                    req.calendar.name);
             }
             return res.status(200).json(success_resp({result: await result}));
         } catch (error) {
@@ -105,11 +104,11 @@ export class CalendarController {
                 [req.invite_payload?.invited_id]: req.invite_payload?.editor
             })
 
-            return res.redirect("http://localhost:5173/calendar");
+            return res.redirect(`${process.env.DOMAIN_FRONT}calendar`);
 
         } catch (error) {
             console.error(error);
-            return res.redirect("http://localhost:5173/")
+            return res.redirect(`${process.env.DOMAIN_FRONT}`)
         }
 
 

@@ -19,7 +19,7 @@ COPY API/prod.js ./
 COPY front/dist ../front/dist
 
 # 7. Проброс порта
-EXPOSE 3001
+EXPOSE 3004
 
 # 8. Старт
 CMD ["node", "prod.js"]

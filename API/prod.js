@@ -7,6 +7,8 @@ import './src/backend/cron/notifications.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+const port = Number(process.env.BACK_PORT);
+
 
 const app = express();
 app.use(express.json());
@@ -22,8 +24,8 @@ app.get("*", (req, res) => {
 });
 
 // export default app;
-app.listen(3005, () => {
-    console.log('Server running on port 3005');
-    console.log('CLICK HERE to open html http://localhost:3005/');
-    // console.log('Ctrl + C to stop');
+app.listen(port, () => {
+    console.log(`Server running on port ${port}`);
+    console.log(`CLICK HERE to open html ${process.env.DOMAIN_BACK}`);
+    console.log('Ctrl + C to stop');
 });

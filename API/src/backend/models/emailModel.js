@@ -85,7 +85,7 @@ export class EmailModel {
     //     }
     // };
 
-    exclusion(sender, calendarName, confirm_url) {
+    exclusion(sender, calendarName) {
         return {
             from: this.__my_mail,
             to: this.recipient_mail,
@@ -186,8 +186,8 @@ export class EmailModel {
         await this.__send(this.passwordConfirm())
     }
 
-    async sendExclusion(sender, calendarName, confirm_url) {
-        await this.__send(this.exclusion(sender, calendarName, confirm_url))
+    async sendExclusion(sender, calendarName) {
+        await this.__send(this.exclusion(sender, calendarName))
     }
 
     async sendInvitation(sender, calendarName, role, confirm_url) {

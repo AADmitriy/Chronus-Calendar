@@ -1,22 +1,4 @@
-#
-#
-## 1. Базовый образ Node
-#FROM node:20
-#
-## 2. Рабочая директория внутри контейнера
-#WORKDIR /app
-#
-## 3. Копируем package.json и package-lock.json
-#COPY package*.json ./
-#
-## 4. Устанавливаем зависимости + nodemon глобально
-#RUN npm install -g nodemon && npm install
-#
-## 5. Пробрасываем порт (для документации, реально нужен только run)
-#EXPOSE 3001
-#
-## 6. Контейнер по умолчанию запускает nodemon с legacy watch
-#CMD ["nodemon", "--watch", ".", "--legacy-watch", "main.js"]
+
 
 
 # 1. Базовый образ Node
