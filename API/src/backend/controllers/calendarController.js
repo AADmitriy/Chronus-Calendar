@@ -318,7 +318,7 @@ export class CalendarController {
     static async create(req, res) {
         try {
             req.body.owner_id = req.user;
-            req.body.events = [];
+
             const newCalendar = new Calendar(req.body);
             await newCalendar.create();
             return res.status(201).json({success: true, calendar: newCalendar});
