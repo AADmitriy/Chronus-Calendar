@@ -1,3 +1,5 @@
+Execute:
+
 
 # 1️⃣ Build/rebuild mongo server container
 
@@ -10,7 +12,7 @@ npm run create:db_collections
 ```
 
 # 1️⃣ Build/rebuild frontend for production
-Execute:
+
 ```
 npm run build:react
 ```
