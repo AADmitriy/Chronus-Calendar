@@ -47,12 +47,16 @@
 
 .day_label {
     display: flex;
-    margin-top: 8px;
+    padding-top: 8px;
     padding-bottom: 16px;
     width: 100%;
-    height: var(--time-slot_height);
+    height: calc(var(--time-slot_height)+2%);
     flex-direction: column;
-    position: relative;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background-color: var(--bg-primary);
+    transition: background-color 0.3s ease;
 }
 
 .day_label::after {
