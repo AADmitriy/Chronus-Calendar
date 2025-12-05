@@ -1,8 +1,9 @@
 .page_wrapper {
-    background: white;
-    color: #3c4043;
+    background: var(--bg-primary);
+    color: var(--text-primary);
     min-height: 100vh;
     padding-bottom: 3rem;
+    transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 .event_types_topbar {
@@ -13,7 +14,7 @@
     padding-block: 1rem;
     margin-bottom: 3rem;
     background: transparent;
-    border-bottom: solid 2px black;
+    border-bottom: solid 2px var(--border-color);
 }
 
 .event_type {
@@ -25,24 +26,25 @@
     padding: .5rem;
     background-color: transparent;
     border-radius: 5px;
-    
+    transition: background-color 0.2s;
 }
 
 .event_type:hover {
     cursor: pointer;
-    background-color: rgba(220, 220, 220, 0.337);
+    background-color: var(--bg-tertiary);
 }
 
 .event_type_icon svg {
-    fill: black;
+    fill: var(--text-primary);
+    transition: fill 0.2s;
 }
 
 .active_event_type {
-    color: #0b57d0;
+    color: var(--accent-color);
 }
 
 .active_event_type .event_type_icon svg {
-    fill: #0b57d0;
+    fill: var(--accent-color);
 }
 
 .event_type_name {
@@ -68,31 +70,32 @@
     font-size: 1.8rem;
     margin: 0;
     border: none;
-    border-bottom: solid 1px gainsboro;
+    border-bottom: solid 1px var(--border-color);
     background: transparent;
-    color: black;
+    color: var(--text-primary);
     outline: none;
     margin-bottom: .4rem;
+    transition: border-color 0.2s;
 }
 
 .title_input_wrapper input:focus {
-    border-bottom: solid 2.5px #0b57d0;
+    border-bottom: solid 2.5px var(--accent-color);
 }
 
 /* For most modern browsers (Chrome, Firefox, Opera, Edge) */
 .title_input_wrapper input::placeholder {
-    color: #c1c6cb;
+    color: var(--text-tertiary);
     opacity: 1;
 }
   
 /* For older Internet Explorer (IE 10-11) */
 .title_input_wrapper input:-ms-input-placeholder {
-    color: #c1c6cb;
+    color: var(--text-tertiary);
 }
   
 /* For older Microsoft Edge (Edge 12-18) */
 .title_input_wrapper input::-ms-input-placeholder {
-    color: #c1c6cb;
+    color: var(--text-tertiary);
 }
 
 .calendar_input_wrapper {
@@ -115,13 +118,15 @@
     font-weight: bold;
     align-items: center;
     justify-content: start;
-    transition: cubic-bezier(0.075, 0.82, 0.165, 1);
+    color: var(--text-primary);
+    transition: background-color 0.2s, color 0.2s;
+    cursor: pointer;
 }
 
 .deadlilne_label:hover,
 .guests_input_label:hover,
 .description_label:hover {
-    background-color: #dadce0;
+    background-color: var(--bg-tertiary);
 }
 
 .active_deadline_label svg,
@@ -139,16 +144,22 @@
     width: 100%;
     font-size: 14px;
     font-family: inherit;
-    border: 1px solid #dadce0;
+    border: 1px solid var(--border-color);
     border-radius: 4px;
     padding: 8px 12px;
     outline: none;
     resize: vertical;
-    color: #3c4043;
+    color: var(--text-primary);
+    background-color: var(--bg-secondary);
+    transition: border-color 0.2s, background-color 0.2s;
 }
 
 .description_input_wrapper textarea:focus {
-    border-color: #1a73e8;
+    border-color: var(--accent-color);
+}
+
+.description_input_wrapper textarea::placeholder {
+    color: var(--text-tertiary);
 }
 
 
@@ -204,15 +215,29 @@
 }
 
 .buttons_wrapper button {
-    background-color: #dde3ea;
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    padding: 10px 24px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+.buttons_wrapper button:hover {
+    background-color: var(--bg-tertiary);
+    border-color: var(--accent-color);
 }
 
 .buttons_wrapper button.save_button {
-    background-color: #0b57d0;
+    background-color: var(--accent-color);
     color: white;
+    border-color: var(--accent-color);
 }
 
 .buttons_wrapper button.save_button:hover {
-    background-color: #2564cb;
+    background-color: var(--accent-hover);
     transform: scale(1.005);
 }
