@@ -80,10 +80,10 @@ export class CalendarController {
             const userIds = Object.keys(req.body.editors)
             const users_to_send = await User.findAllArray("_id", userIds)
             for (const user of users_to_send) {
-                const payload = {
-                    invited_id: user._id,
-                    calendar_id: req.body.calendar_id
-                }
+                // const payload = {
+                //     invited_id: user._id,
+                //     calendar_id: req.body.calendar_id
+                // }
                 const email = new EmailModel(user.full_name || user.login, user.email);
                 email.sendExclusion(donor.full_name || donor.login,
                     req.calendar.name);
