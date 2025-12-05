@@ -61,9 +61,11 @@ export class EmailModel {
                    Confirm invitation
                 </a>
             </p>
+            
+        <p>Or copy and paste this link into your browser:</p>
+        <p><code>${confirm_url}</code></p>
 
             <p>Just ignore this letter if you don't want to join.</p>
-            <p>Ignore this letter if you are already a user and your role was changed.</p>
         `
         };
     }
@@ -91,20 +93,7 @@ export class EmailModel {
             html: `
             <p>Dear user ${this.user_name}!</p>
             <p>User <b>${sender}</b> removed you from the calendar "<b>${calendarName}</b>".</p>
-            <p>
-                <a href="${confirm_url}"
-                   style="
-                       display:inline-block;
-                       padding:12px 20px;
-                       background:#4a90e2;
-                       color:white;
-                       text-decoration:none;
-                       border-radius:6px;
-                       font-weight:bold;
-                   ">
-                    Remove calendar
-                </a>
-            </p>
+
         `
         };
     }
