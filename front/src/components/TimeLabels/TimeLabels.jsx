@@ -39,7 +39,6 @@ export default function TimeLabels({date=new Date()}) {
                     </div>
                 ))}
             </div>
-            <div className={styles.separator}></div> 
         </div>
     )
 }

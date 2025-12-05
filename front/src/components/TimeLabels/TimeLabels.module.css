@@ -1,5 +1,4 @@
 .time_column {
-    height: 100%;
     width: fit-content;
 }
 
@@ -25,6 +24,17 @@
     display: flex;
     position: relative;
     flex-shrink: 0;
+    height: 100vh;
+}
+
+.time_labels_wrapper::after {
+    content: "";
+    height: 100%;
+    border-right: solid 1px var(--border-color);
+    position: absolute;
+    top: -0.5vw;
+    right: -0.5vw;
+    transition: border-color 0.3s ease;
 }
 
 .time_label {
@@ -44,17 +54,7 @@
 }
 
 .separator {
-    position: relative
-}
-
-.separator::after {
-    content: "";
-    height: 96%;
-    border-right: solid 1px var(--border-color);
-    position: absolute;
-    bottom: 0;
-    right: -8px;
-    transition: border-color 0.3s ease;
+    display: none;
 }
 
 /* Tablet and below */

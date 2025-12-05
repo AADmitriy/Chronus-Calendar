@@ -7,13 +7,14 @@
     overflow-y: auto;
 }
 
-.week_calendar > *::after {
+/* Apply separator only to DayCalendar components, not TimeLabels */
+.week_calendar > *:not(:first-child)::after {
     content: "";
-    height: 96%;
+    height: 100%;
     border-right: solid 1px var(--border-color);
     position: absolute;
-    bottom: 0;
-    right:0;
+    top: 0;
+    right: 0;
     transition: border-color 0.3s ease;
 }
 
@@ -40,7 +41,7 @@
     }
     
     /* Hide ::after border effect on smaller screens */
-    .week_calendar > *::after {
+    .week_calendar > *:not(:first-child)::after {
         display: none;
     }
     
@@ -65,7 +66,7 @@
     }
     
     /* Hide ::after border effect on smaller screens */
-    .week_calendar > *::after {
+    .week_calendar > *:not(:first-child)::after {
         display: none;
     }
     
@@ -86,7 +87,7 @@
     }
     
     /* Hide ::after border effect on smaller screens */
-    .week_calendar > *::after {
+    .week_calendar > *:not(:first-child)::after {
         display: none;
     }
     
