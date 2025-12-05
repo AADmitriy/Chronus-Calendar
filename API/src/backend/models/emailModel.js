@@ -22,29 +22,81 @@ export class EmailModel {
         }
     };
 
+    // invitation(sender, calendarName, role, confirm_url) {
+    //     return {
+    //         from: this.__my_mail,
+    //         to: this.recipient_mail,
+    //         subject: "Invitation to join the calendar",
+    //         text: `Dear user ${this.user_name}!\nUser ${sender} invites you to join the calendar "${calendarName}" as` +
+    //             ` the ${role}.\nUse this link to confirm adding a new calendar \n` + confirm_url +
+    //             '\nJust ignore this letter if you dont want to.' +
+    //             '\nIgnore this letter if you are a user of this calendar and your role has been changed.'
+    //
+    //     }
+    // };
+
     invitation(sender, calendarName, role, confirm_url) {
         return {
             from: this.__my_mail,
             to: this.recipient_mail,
             subject: "Invitation to join the calendar",
-            text: `Dear user ${this.user_name}!\nUser ${sender} invites you to join the calendar "${calendarName}" as` +
-                ` the ${role}.\nUse this link to confirm adding a new calendar \n` + confirm_url +
-                '\nJust ignore this letter if you dont want to.' +
-                '\nIgnore this letter if you are a user of this calendar and your role has been changed.'
+            html: `
+            <p>Dear user ${this.user_name}!</p>
+            <p>
+                User <b>${sender}</b> invites you to join the calendar
+                "<b>${calendarName}</b>" as the <b>${role}</b>.
+            </p>
 
-        }
-    };
+            <p>
+                <a href="${confirm_url}"
+                   style="
+                       display:inline-block;
+                       padding:12px 20px;
+                       background:#4a90e2;
+                       color:white;
+                       text-decoration:none;
+                       border-radius:6px;
+                       font-weight:bold;
+                   ">
+                   Confirm invitation
+                </a>
+            </p>
+            
+        <p>Or copy and paste this link into your browser:</p>
+        <p><code>${confirm_url}</code></p>
 
-    exclusion(sender, calendarName, confirm_url) {
+            <p>Just ignore this letter if you don't want to join.</p>
+        `
+        };
+    }
+
+
+
+
+
+    // exclusion(sender, calendarName, confirm_url) {
+    //     return {
+    //         from: this.__my_mail,
+    //         to: this.recipient_mail,
+    //         subject: "Exclusion from the calendar users list",
+    //         text: `Dear user ${this.user_name}!\nUser ${sender} removed` +
+    //             `you from the participants list of the calendar "${calendarName}"` +
+    //             `\nUse this link to remove this calendar from your list \n` + confirm_url
+    //     }
+    // };
+
+    exclusion(sender, calendarName) {
         return {
             from: this.__my_mail,
             to: this.recipient_mail,
             subject: "Exclusion from the calendar users list",
-            text: `Dear user ${this.user_name}!\nUser ${sender} removed` +
-                `you from the participants list of the calendar "${calendarName}"` +
-                `\nUse this link to remove this calendar from your list \n` + confirm_url
-        }
-    };
+            html: `
+            <p>Dear user ${this.user_name}!</p>
+            <p>User <b>${sender}</b> removed you from the calendar "<b>${calendarName}</b>".</p>
+
+        `
+        };
+    }
 
 
     createNotification(sender, calendarName, text = " NEED ATTRIBUTE NAME ") {
@@ -53,15 +105,27 @@ export class EmailModel {
             from: this.__my_mail,
             to: this.recipient_mail,
             subject: "New Notification",
-            text: `Dear user ${this.user_name}!\nUser ${sender} added new Notification "${text}" ` +
+            text: `Dear user ${this.user_name}!\nUser ${sender} added new Event "${text}" ` +
                 `to the calendar "${calendarName}"`
         }
 
     }
 
+    createTimeNotification(calendarName, event_name,  event_text ) {
+
+        return {
+            from: this.__my_mail,
+            to: this.recipient_mail,
+            subject: `Reminding about event "${event_name}"`,
+            text: `Dear user ${this.user_name}!\nRemind you have an event "${event_text}" in 15 minutes ` +
+                `in the calendar "${calendarName}"`
+        }
+
+    }
+
+
 
     updateNotification(sender, calendarName, text = " NEED ATTRIBUTE NAME ") {
-
         return {
             from: this.__my_mail,
             to: this.recipient_mail,
@@ -108,8 +172,8 @@ export class EmailModel {
 
         await transporter.sendMail(mailOptions, (error, info) => {
             if (error) {
-                // return console.error(error);
-                console.error(error);
+                return console.error(error);
+                // console.error(error);
             }
         });
     }
@@ -122,8 +186,8 @@ export class EmailModel {
         await this.__send(this.passwordConfirm())
     }
 
-    async sendExclusion(sender, calendarName, confirm_url) {
-        await this.__send(this.exclusion(sender, calendarName, confirm_url))
+    async sendExclusion(sender, calendarName) {
+        await this.__send(this.exclusion(sender, calendarName))
     }
 
     async sendInvitation(sender, calendarName, role, confirm_url) {
@@ -132,6 +196,10 @@ export class EmailModel {
 
     async sendCreateNotification(sender, calendarName, text) {
         await this.__send(this.createNotification(sender, calendarName, text))
+    }
+
+    async sendTimeNotification(calendarName, event_name, event_text) {
+        await this.__send(this.createTimeNotification(calendarName, event_name, event_text))
     }
 
     async sendUpdateNotification(sender, calendarName, text) {

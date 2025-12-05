@@ -42,9 +42,9 @@ router.get("/refresh/invite/:invite_token",
     CalendarController.acceptInvite
     )
 
-router.get("/refresh/remove/:invite_token",
-    checkInvite,
-    CalendarController.acceptExclusion
-)
+// router.get("/refresh/remove/:invite_token",
+//     checkInvite,
+//     CalendarController.acceptExclusion
+// )
 
 export default router;
