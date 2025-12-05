@@ -1,0 +1,19 @@
+{
+  "name": "mongo",
+  "version": "1.0.0",
+  "description": "",
+  "type": "module",
+  "main": "createDB.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "ssh://git@git.green-lms.app:22022/challenge-372/vzaplitnyi-6620.git"
+  },
+  "private": true,
+  "dependencies": {
+    "mongodb": "^7.0.0",
+    "bcrypt": "^6.0.0"
+  }
+}
