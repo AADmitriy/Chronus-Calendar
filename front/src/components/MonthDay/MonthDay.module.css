@@ -1,4 +1,5 @@
 .month_day {
+    min-height: 100px;
     color: var(--text-primary);
     border-right: solid 1px var(--border-color);
     border-bottom: solid 1px var(--border-color);
