@@ -12,7 +12,7 @@ import { formatHourLabel } from "../../utils/time_functions"
  * - NOT hardcoded - automatically shows correct GMT offset (e.g., GMT+2, GMT-5)
  * - Works correctly for users in different regions
  */
-export default function TimeLabels({date=new Date()}) {
+export default function TimeLabels({date=new Date(), offset=0}) {
     const startHour = 1
     const endHour = 24
 
@@ -29,7 +29,8 @@ export default function TimeLabels({date=new Date()}) {
     return (
         <div className={styles.time_labels_wrapper}>
             <div className={styles.time_column}>
-                <div className={styles.timezone}>
+                <div className={styles.timezone}
+                     style={{height: 48 + 8 + offset}}>
                     {/* Display GMT offset dynamically based on user's timezone */}
                     <span>GMT {offsetInHours > 0 ? "" : "+"}{offsetInHours * -1}</span>
                 </div>

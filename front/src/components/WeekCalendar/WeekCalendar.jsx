@@ -1,6 +1,7 @@
 import styles from "./WeekCalendar.module.css"
 import DayCalendar from "../DayCalendar/DayCalendar";
 import TimeLabels from "../TimeLabels/TimeLabels";
+import { useState, useEffect } from "react"
 
 
 function getWeekDates(currentDate = new Date()) {
@@ -17,17 +18,27 @@ function getWeekDates(currentDate = new Date()) {
 }
 
 export default function WeekCalendar({ currentDate, holidays = [], disableEventCreation = false }) {
+    const [offset, setOffset] = useState(0)
+    // const [date, setDate] = useState(currentDate)
     const weekDates = getWeekDates(currentDate);
+
+    useEffect(() => {
+        setOffset(0)
+    }, [currentDate])
     
     return (
         <div className={styles.week_calendar}>
-            <TimeLabels/>
+            <TimeLabels
+                offset={offset}
+            />
             <DayCalendar
                 first_row={true}
                 only_day_grid={true}
                 date={weekDates[0]}
                 holidays={holidays}
                 disableEventCreation={disableEventCreation}
+                offset={offset}
+                setOffset={setOffset}
             />
             {weekDates.slice(1).map((date, index) => (
                 <DayCalendar
@@ -36,6 +47,8 @@ export default function WeekCalendar({ currentDate, holidays = [], disableEventC
                     date={date}
                     holidays={holidays}
                     disableEventCreation={disableEventCreation}
+                    offset={offset}
+                    setOffset={setOffset}
                 />
             ))}
         </div>

@@ -1,0 +1,102 @@
+.day_label {
+    display: flex;
+    margin-top: 8px;
+    /* padding-bottom: 16px; */
+    width: 100%;
+    /* height: var(--time-slot_height); */
+    flex-direction: column;
+    /* position: relative; */
+    position: sticky;
+    z-index: 1000;
+    top: 0;
+}
+
+.day_label::after {
+    content: "";
+    border-bottom: var(--border-color) 1px solid;
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    margin-top: -1px;
+    pointer-events: none;
+    transition: border-color 0.3s ease;
+}
+
+.day_label_text {
+    margin-inline: auto;
+    align-self: start;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-height: 48px;
+}
+
+.day_of_week {
+    color: var(--text-secondary);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: .8px;
+    text-transform: uppercase;
+}
+
+.day_of_month {
+    font-size: 1.5rem;
+    color: var(--text-primary);
+}
+
+.daylong_events {
+    position: relative;
+    margin-inline: 12px;
+}
+
+.daylong_events > * {
+    width: 100%;
+}
+
+.holidays_row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 4px 6px;
+    width: 100%;
+}
+
+.holiday_label {
+    /* font-size: 0.7rem;
+    color: #b71c1c;
+    background-color: #ffebee;
+    border-radius: 999px;
+    padding: 2px 8px;
+    border: 1px solid #ffcdd2;
+    white-space: nowrap;
+    max-width: 100%;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    flex-shrink: 1;
+    min-width: 0; */
+    width: 98%;
+    height: 24px;
+    color: #b71c1c;
+    background-color: #ffebee;
+    border: 1px solid #ffcdd2;
+    border-radius: 6px;
+    padding: var(--event-padding);
+    font-size: 12px;
+    font-weight: bold;
+    overflow: hidden;;
+    /* text-wrap-mode: nowrap; */
+    text-overflow: ellipsis;
+    user-select: none;
+    -webkit-user-select: none;
+    -ms-user-select: none;
+    display:flex;
+    flex-direction: column;
+}
+
+.holiday_more {
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+}

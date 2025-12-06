@@ -7,7 +7,8 @@ import EventPopup from "../EventPopup/EventPopup";
 import EventCreationPopup from "../EventCreationPopup/EventCreationPopup";
 import EventEditPopup from "../EventEditPopup/EventEditPopup";
 import Toast from "../Toast/Toast"
-import { get_name_of_week_day } from "../../utils/time_functions"
+import DayLabel from "../DayLabel/DayLabel"
+import { get_name_of_week_day, getMinutesDiff } from "../../utils/time_functions"
 import { calculate_slot_parameters, slotHeight } from "../../utils/slot_position_functions"
 import { has_rights_to_modify_event, get_calendar_name_by_id } from "../../utils/backend_connect_functions";
 import { 
@@ -25,7 +26,8 @@ export default function DayCalendar({
     only_day_grid = false,
     date = new Date(),
     holidays = [],
-    disableEventCreation = false
+    disableEventCreation = false,
+    offset=0, setOffset=null
 }) {
     const dispatch = useDispatch();
     const currentCalendarId = useSelector((state) => state.calendar.currentCalendarId);
@@ -171,7 +173,8 @@ export default function DayCalendar({
                 const endTime = new Date(rawEnd);
                 
                 const startMinutes = startTime.getHours() * 60 + startTime.getMinutes();
-                const endMinutes = endTime.getHours() * 60 + endTime.getMinutes();
+                // const endMinutes = endTime.getHours() * 60 + endTime.getMinutes();
+                const endMinutes = startMinutes + getMinutesDiff(startTime, endTime)
                 
                 // Calculate y position and height based on time.
                 // Use the same pixels-per-hour value as used in drag/resize logic
@@ -179,6 +182,7 @@ export default function DayCalendar({
                 const pixelsPerHour = slotHeight;
                 const y = (startMinutes / 60) * pixelsPerHour;
                 const height = ((endMinutes - startMinutes) / 60) * pixelsPerHour;
+                console.log("convert", rawStart, rawEnd)
                 
                 console.log('[DayCalendar] Converted event:', event.title, 'time:', startMinutes, '-', endMinutes);
                 
@@ -285,13 +289,67 @@ export default function DayCalendar({
         setEventInCreation(newEvent)
     }
 
+    const daylong_events = events.filter(e => {
+        return (e.startMinutes === 0 && e.endMinutes === 24 * 60)
+    })
+
+    const other_events = events.filter(e => {
+        return (!(e.startMinutes === 0 && e.endMinutes === 24 * 60))
+    })
+
+    const new_offset = daylong_events.length * 28 
+                       + todaysHolidays.length * 24 
+                       + (todaysHolidays.length !== 0 ? 8 : 0)
+    if (new_offset > offset && setOffset) {
+        setOffset(new_offset)
+        offset = new_offset
+    }
+
     const day_grid = (
         <div className={styles.day_grid_wrapper}>
             <div className={styles.day_grid}>
-                <div className={styles.day_label}>
+                <DayLabel
+                    day={day}
+                    day_of_month={day_of_month}
+                    daylong_events={daylong_events}
+                    todaysHolidays={todaysHolidays}
+                    visibleHolidays={visibleHolidays}
+                    extraHolidaysCount={extraHolidaysCount}
+                    calendarColorMap={calendarColorMap}
+                    calendarNameMap={calendarNameMap}
+                    currentCalendarId={currentCalendarId}
+                    setEvents={setEvents}
+                    setPopupEvent={setPopupEvent}
+                    offset={offset}
+                />
+                {/* <div className={styles.day_label}>
                     <div className={styles.day_label_text}>
                         <div className={styles.day_of_week}>{day}</div>
                         <div className={styles.day_of_month}>{day_of_month}</div>
+                        <div className={styles.daylong_events}>
+                            {daylong_events.map(event => {
+                                const calendarId = event.calendarId || currentCalendarId;
+                                const calendarColor = calendarColorMap[calendarId] || '#1a73e8';
+                                const calendarName = calendarNameMap[calendarId] || 'Unknown Calendar';
+                                const isSelected = calendarId === currentCalendarId;
+                                return (
+                                    <CalendarEvent 
+                                    key={event.id}
+                                    event={event}
+                                    setEvents={setEvents}
+                                    setPopupEvent={setPopupEvent}
+                                    calendarColor={calendarColor}
+                                    calendarName={calendarName}
+                                    isSelected={isSelected}
+                                    onInvalidAction={() => {
+                                        setToastText("You cannot modify this event")
+                                        setShowToast(true)
+                                    }
+                                    }
+                                    />
+                                );
+                            })}
+                        </div>
                     </div>
                     {todaysHolidays.length > 0 && (
                         <div className={styles.holidays_row}>
@@ -310,10 +368,10 @@ export default function DayCalendar({
                             )}
                         </div>
                     )}
-                </div>
+                </div> */}
                 <div className={first_row ? styles.first_grid_row : styles.day_grid_rows}>
                     <div className={styles.events_container}>
-                        {events.map(event => {
+                        {other_events.map(event => {
                             const calendarId = event.calendarId || currentCalendarId;
                             const calendarColor = calendarColorMap[calendarId] || '#1a73e8';
                             const calendarName = calendarNameMap[calendarId] || 'Unknown Calendar';
@@ -438,7 +496,9 @@ export default function DayCalendar({
 
     return (
         <div className={styles.day_calendar_wrapper}>
-            <TimeLabels/>
+            <TimeLabels
+                offset={offset}
+            />
             {day_grid}
         </div>
     )

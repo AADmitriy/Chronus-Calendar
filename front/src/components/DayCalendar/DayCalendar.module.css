@@ -45,7 +45,7 @@
     height: 100%;
 }
 
-.day_label {
+/* .day_label {
     display: flex;
     margin-top: 8px;
     padding-bottom: 16px;
@@ -116,7 +116,7 @@
 .holiday_more {
     font-size: 0.7rem;
     color: var(--text-secondary);
-}
+} */
 
 .day_grid_row {
     height: var(--time-slot_height);

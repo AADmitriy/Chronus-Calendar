@@ -9,7 +9,7 @@ import { update_event } from "../../utils/backend_connect_functions"
 export default function CalendarEvent({
     event, setEvents, setPopupEvent, calendarColor = '#1a73e8',
     calendarName = 'Unknown Calendar', isSelected = false,
-    onInvalidAction=null}) {
+    onInvalidAction=null, daylong=false}) {
     const dispatch = useDispatch();
     const currentCalendarId = useSelector((state) => state.calendar.currentCalendarId);
     const change_event = (event_to_change, key_values) => {
@@ -218,6 +218,7 @@ export default function CalendarEvent({
                          + (is_event_small ? "," : "")
     const event_time_range = formatTimeRangeMinutes(event.startMinutes, event.endMinutes);
     const max_header_height = calculate_header_height(event.startMinutes, event.endMinutes)
+    const event_height = (daylong ? 24 : event.height)
     
     // Convert hex color to rgba with 0.6 opacity for background
     const hexToRgba = (hex, alpha = 0.6) => {
@@ -237,17 +238,31 @@ export default function CalendarEvent({
     return (
         <div className={`${styles.event} ${is_event_small ? styles.small_event : ""} ${isSelected ? styles.selected : ""}`}
             key={event.id}
-            style={{ top: event.y, height: event.height, background: backgroundColor, ...glowStyle }}
+            style={{ top: event.y, height: event_height, 
+                     background: backgroundColor, ...glowStyle }}
             title={`Calendar: ${calendarName}`}
-            onMouseDown={handleMouseDownForDrag}>
+            onMouseDown={(e) => {
+                if (!daylong) {
+                    handleMouseDownForDrag(e)
+                }
+            }}
+            onClick={(e) => {
+                if (daylong) {
+                    openPopup(e)
+                }
+            }}>
             <div className={is_event_small ? "" : styles.event_header_wrapper}
                  style={{"max-height": max_header_height}}>
                 <span className={styles.event_header}>{event_header}</span>
             </div>
+            {daylong ? "" :
             <span className={styles.event_time_range}>{event_time_range}</span>
+            }
+            {daylong ? "" :
             <div className={styles.resizeHandle}
                 onMouseDown={(e) => startResize(e, event.id)}
             />
+            }
         </div>
     )
 }
