@@ -1,7 +1,7 @@
 FROM ubuntu:latest
 LABEL authors="llask"
 
-ENTRYPOINT ["top", "-b"]
+#ENTRYPOINT ["top", "-b"]
 
 # 1. Базовый образ MongoDB
 FROM mongo:7

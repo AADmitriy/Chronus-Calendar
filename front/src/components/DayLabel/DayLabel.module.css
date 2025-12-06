@@ -7,6 +7,8 @@
     flex-direction: column;
     /* position: relative; */
     position: sticky;
+    background-color: var(--bg-primary);
+    border-right: solid 1px var(--border-color);
     z-index: 1000;
     top: 0;
 }

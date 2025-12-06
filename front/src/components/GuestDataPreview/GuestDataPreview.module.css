@@ -12,7 +12,7 @@
     border-radius: 50%;
     overflow: hidden;
     flex-shrink: 0;
-    background-color: #e8f0fe;
+    background-color: var(--bg-tertiary);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -32,7 +32,7 @@
     justify-content: center;
     font-size: 16px;
     font-weight: 500;
-    color: #1a73e8;
+    color: var(--accent-color);
 }
 
 .userInfo {
@@ -43,7 +43,7 @@
 .userName {
     font-size: 13px;
     font-weight: 500;
-    color: #3c4043;
+    color: var(--text-primary);
     margin-bottom: 2px;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -52,7 +52,7 @@
 
 .userEmail {
     font-size: 11px;
-    color: #5f6368;
+    color: var(--text-secondary);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -77,10 +77,12 @@
     display: flex;
     justify-content: center;
     align-items: center;
+    color: var(--text-primary);
+    transition: background-color 0.2s;
 }
 
 .user_buttons button:hover {
-    background-color: #dde0e3;
+    background-color: var(--bg-tertiary);
 }
 
 .user_buttons button svg {

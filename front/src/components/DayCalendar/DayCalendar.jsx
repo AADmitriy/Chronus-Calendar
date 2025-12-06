@@ -235,11 +235,10 @@ export default function DayCalendar({
             holidayDate.getDate() === date.getDate()
         );
     });
-
-    const MAX_HOLIDAYS_DISPLAY = 2;
-    const visibleHolidays = todaysHolidays.slice(0, MAX_HOLIDAYS_DISPLAY);
-    const extraHolidaysCount = todaysHolidays.length - visibleHolidays.length;
-
+    const holidayNames = todaysHolidays.map(
+        (holiday) => holiday.localName || holiday.name
+    );
+    const holidaysTooltip = holidayNames.join(", ");
 
     const handleCreateEvent = (e) => {
         if (!(editable_calendars_ids.has(currentCalendarId))) {
@@ -309,12 +308,15 @@ export default function DayCalendar({
         <div className={styles.day_grid_wrapper}>
             <div className={styles.day_grid}>
                 <DayLabel
+                    date={date}
                     day={day}
                     day_of_month={day_of_month}
                     daylong_events={daylong_events}
                     todaysHolidays={todaysHolidays}
-                    visibleHolidays={visibleHolidays}
-                    extraHolidaysCount={extraHolidaysCount}
+                    visibleHolidays={todaysHolidays}
+                    extraHolidaysCount={0}
+                    holidaysTooltip={holidaysTooltip}
+                    holidayNames={holidayNames}
                     calendarColorMap={calendarColorMap}
                     calendarNameMap={calendarNameMap}
                     currentCalendarId={currentCalendarId}
@@ -322,53 +324,6 @@ export default function DayCalendar({
                     setPopupEvent={setPopupEvent}
                     offset={offset}
                 />
-                {/* <div className={styles.day_label}>
-                    <div className={styles.day_label_text}>
-                        <div className={styles.day_of_week}>{day}</div>
-                        <div className={styles.day_of_month}>{day_of_month}</div>
-                        <div className={styles.daylong_events}>
-                            {daylong_events.map(event => {
-                                const calendarId = event.calendarId || currentCalendarId;
-                                const calendarColor = calendarColorMap[calendarId] || '#1a73e8';
-                                const calendarName = calendarNameMap[calendarId] || 'Unknown Calendar';
-                                const isSelected = calendarId === currentCalendarId;
-                                return (
-                                    <CalendarEvent 
-                                    key={event.id}
-                                    event={event}
-                                    setEvents={setEvents}
-                                    setPopupEvent={setPopupEvent}
-                                    calendarColor={calendarColor}
-                                    calendarName={calendarName}
-                                    isSelected={isSelected}
-                                    onInvalidAction={() => {
-                                        setToastText("You cannot modify this event")
-                                        setShowToast(true)
-                                    }
-                                    }
-                                    />
-                                );
-                            })}
-                        </div>
-                    </div>
-                    {todaysHolidays.length > 0 && (
-                        <div className={styles.holidays_row}>
-                            {visibleHolidays.map((holiday) => (
-                                <div
-                                    key={holiday.date + holiday.name}
-                                    className={styles.holiday_label}
-                                >
-                                    {holiday.localName || holiday.name}
-                                </div>
-                            ))}
-                            {extraHolidaysCount > 0 && (
-                                <div className={styles.holiday_more}>
-                                    +{extraHolidaysCount} more
-                                </div>
-                            )}
-                        </div>
-                    )}
-                </div> */}
                 <div className={first_row ? styles.first_grid_row : styles.day_grid_rows}>
                     <div className={styles.events_container}>
                         {other_events.map(event => {

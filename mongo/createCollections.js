@@ -67,7 +67,7 @@ async function createCollection() {
             validator: {
                 $jsonSchema: {
                     bsonType: 'object',
-                    required: ['owner_id', 'name', 'events'],
+                    required: ['owner_id', 'name'],
                     properties: {
                         owner_id: {
                             bsonType: 'string',
@@ -80,11 +80,12 @@ async function createCollection() {
                             minLength: 2,
                             maxLength: 64,
                             description: 'calendar name 2-64 sym'
-                        },
-                        events: {
-                            bsonType: 'array',
-                            description: 'events mus be array, events ids'
                         }
+                        // ,
+                        // events: {
+                        //     bsonType: 'array',
+                        //     description: 'events mus be array, events ids'
+                        // }
                     }
                 }
             }

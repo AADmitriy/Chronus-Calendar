@@ -97,6 +97,10 @@
     border-color: var(--accent-color);
 }
 
+.input::placeholder {
+    color: var(--text-tertiary);
+}
+
 .textarea {
     width: 100%;
     font-size: 14px;
@@ -113,6 +117,10 @@
 
 .textarea:focus {
     border-color: var(--accent-color);
+}
+
+.textarea::placeholder {
+    color: var(--text-tertiary);
 }
 
 .colorPicker {

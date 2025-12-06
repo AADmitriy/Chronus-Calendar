@@ -106,21 +106,22 @@
     padding-inline: 8px;
     font-weight: normal;
     font-size: .9em;
-    color: #444746;
+    color: var(--text-primary);
     text-transform: capitalize;
+    transition: background-color 0.2s;
 }
 
 .event_type_input button:hover {
-    background-color: #dde3ea91;
+    background-color: var(--bg-tertiary);
 }
 
 button.current_event_type {
-    background-color: #c2e7ff;
-    color: black;
+    background-color: var(--accent-color);
+    color: white;
 }
 
 button.current_event_type:hover {
-    background-color: #a4c3d8;
+    background-color: var(--accent-hover);
 }
   
 .date_of_event {
@@ -228,7 +229,7 @@ button.current_event_type:hover {
 .deadline_header {
     font-size: 14px;
     /* font-size: .95em; */
-    color: #5e6261;
+    color: var(--text-secondary);
 }
 
 .description_input_wrapper {
@@ -250,33 +251,38 @@ button.current_event_type:hover {
     resize: vertical;
     min-height: 7ch;
     padding: 9px;
-    border: none;
+    border: 1px solid var(--border-color);
     outline: none;
     border-radius: 5px;
     font-size: 14px;
-    color: #444746;
-    background-color: #dde3ea;
+    color: var(--text-primary);
+    background-color: var(--bg-secondary);
+    transition: border-color 0.2s;
+}
+
+.description_input textarea:focus {
+    border-color: var(--accent-color);
 }
 
 .description_input textarea::placeholder {
-    color:#444746;
+    color: var(--text-tertiary);
 }
 
 .description_input textarea {
-    scrollbar-color: #dde3ea white;
+    scrollbar-color: var(--border-color) var(--bg-primary);
 }
 
 /* For Chrome, Edge, Safari */
 .description_input textarea::-webkit-scrollbar {
-    background-color: white;
+    background-color: var(--bg-primary);
 }
   
 .description_input textarea::-webkit-scrollbar-thumb {
-    background-color: white;
+    background-color: var(--border-color);
 }
   
 .description_input textarea::-webkit-scrollbar-track {
-    background-color: white;
+    background-color: var(--bg-primary);
 }
 
 .description_input textarea::-webkit-scrollbar-button {
@@ -315,13 +321,14 @@ button.current_event_type:hover {
     background-color: transparent;
     border-radius: 5px;
     font-size: 14px;
-    color: #444746;
+    color: var(--text-primary);
     padding-inline: .4rem;
     text-align: start;
+    transition: background-color 0.2s;
 }
 
 .show_guests_list_wrapper button:hover {
-    background-color: #dde3ea;
+    background-color: var(--bg-tertiary);
 }
 
 .guests_list_input {

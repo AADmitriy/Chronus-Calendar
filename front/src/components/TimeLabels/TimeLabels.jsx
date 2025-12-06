@@ -30,7 +30,7 @@ export default function TimeLabels({date=new Date(), offset=0}) {
         <div className={styles.time_labels_wrapper}>
             <div className={styles.time_column}>
                 <div className={styles.timezone}
-                     style={{height: 48 + 8 + offset}}>
+                     style={{height: 48 + 4 + offset}}>
                     {/* Display GMT offset dynamically based on user's timezone */}
                     <span>GMT {offsetInHours > 0 ? "" : "+"}{offsetInHours * -1}</span>
                 </div>
@@ -40,7 +40,6 @@ export default function TimeLabels({date=new Date(), offset=0}) {
                     </div>
                 ))}
             </div>
-            <div className={styles.separator}></div> 
         </div>
     )
 }

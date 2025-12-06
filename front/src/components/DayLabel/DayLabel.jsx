@@ -3,8 +3,10 @@ import CalendarEvent from "../CalendarEvent/CalendarEvent";
 
 
 export default function DayLabel({
-    day, day_of_month,
-    daylong_events, todaysHolidays, visibleHolidays, extraHolidaysCount,
+    date, day, day_of_month,
+    daylong_events, todaysHolidays, 
+    visibleHolidays, extraHolidaysCount,
+    holidaysTooltip, holidayNames,
     calendarColorMap, calendarNameMap, currentCalendarId,
     setEvents, setPopupEvent,
     offset=0}) {
@@ -42,6 +44,19 @@ export default function DayLabel({
                     );
                 })}
             </div>
+            {/* <div 
+                className={styles.holidays_row} 
+                data-holidays={holidaysTooltip || ''}
+                data-has-holidays={todaysHolidays.length > 0}
+            >
+                    {todaysHolidays.length > 0 && holidayNames.map((_, index) => (
+                        <span
+                            key={`holiday-dot-${date.toISOString()}-${index}`}
+                            className={styles.holiday_dot}
+                        />
+                    ))}
+            </div> */}
+            
             {todaysHolidays.length > 0 && (
                 <div className={styles.holidays_row}>
                     {visibleHolidays.map((holiday) => (

@@ -4,18 +4,20 @@
 
 .button_wrapper > button {
     width: 100%;
-    background-color: #dde3ea;
-    border: none;
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
     outline: none;
     border-radius: 4px;
     min-width: 70px;
     padding: 8px;
     font-weight: normal;
-    color: #444764
+    color: var(--text-primary);
+    transition: background-color 0.2s, border-color 0.2s;
 }
 
 .button_wrapper > button:hover {
-    background-color: #c6ccd3;
+    background-color: var(--bg-tertiary);
+    border-color: var(--accent-color);
 }
 
 .calendar_options {
@@ -24,20 +26,24 @@
     width: fit-content;
     padding: 8px 0;
     border-radius: 5px;
-    background-color: white;
-    box-shadow: 0 4px 5px 0 rgba(0, 0, 0, .14), 0 1px 10px 0 rgba(0, 0, 0, .12), 0 2px 4px -1px rgba(0, 0, 0, .2);
+    background-color: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    box-shadow: 0 8px 24px var(--shadow-color);
 }
 
 .calendar_options > * {
-    background-color: white;
+    background-color: var(--bg-primary);
     border: none;
     outline: none;
     height: 40px;
     min-width: 150px;
     padding: 0 15px;
     line-height: 40px;
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: background-color 0.2s;
 }
 
 .calendar_options > *:hover {
-    background-color: #dde3ea;
+    background-color: var(--bg-tertiary);
 }
