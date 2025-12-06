@@ -18,10 +18,12 @@ import { useSelector } from "react-redux";
 import { useEffect } from "react";
 import EventCreatePage from './pages/EventCreatePage/EventCreatePage';
 import { GlobalModalProvider } from "./components/GlobalModal/GlobalModalContext.jsx";
+import SnowEffect from "./components/SnowEffect/SnowEffect.jsx";
 
 function AppContent(){
     useCheck();
     const theme = useSelector((state) => state.theme.theme);
+    const snowEnabled = useSelector((state) => state.snow.enabled);
 
     // Apply theme class to document root
     useEffect(() => {
@@ -35,6 +37,7 @@ function AppContent(){
 
     return (
         <div className="app-container">
+            {snowEnabled && <SnowEffect />}
             <Header />
             <div id="modal"></div>
             <main className="main-content-wrapper">

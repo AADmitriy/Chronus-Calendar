@@ -1,0 +1,97 @@
+.snowToggle {
+    background: transparent;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.snowToggle:hover {
+    transform: scale(1.05);
+}
+
+.snowToggle:focus {
+    outline: 2px solid #4a9eff;
+    outline-offset: 2px;
+    border-radius: 24px;
+}
+
+.toggleTrack {
+    position: relative;
+    width: 60px;
+    height: 32px;
+    border-radius: 16px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    padding: 4px;
+}
+
+.toggleTrack.enabled {
+    background: linear-gradient(145deg, #87ceeb, #6bb6ff);
+    border: 1px solid rgba(135, 206, 235, 0.5);
+}
+
+.toggleTrack.disabled {
+    background: linear-gradient(145deg, #e5e7eb, #d1d5db);
+    border: 1px solid rgba(156, 163, 175, 0.3);
+}
+
+.toggleThumb {
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.enabled .toggleThumb {
+    left: 32px;
+    background: linear-gradient(145deg, #ffffff, #e0f2fe);
+    color: #0ea5e9;
+}
+
+.disabled .toggleThumb {
+    left: 4px;
+    background: linear-gradient(145deg, #9ca3af, #6b7280);
+    color: #ffffff;
+}
+
+.icon {
+    width: 16px;
+    height: 16px;
+    transition: all 0.3s ease;
+}
+
+.emoji {
+    font-size: 14px;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.snowToggle:hover .toggleThumb {
+    box-shadow: 0 4px 12px rgba(135, 206, 235, 0.4);
+}
+
+.snowToggle:active .toggleThumb {
+    transform: scale(0.95);
+}
+
+/* Responsive styles */
+@media (max-width: 768px) {
+    .snowToggle {
+        transform: scale(0.9);
+    }
+}
+

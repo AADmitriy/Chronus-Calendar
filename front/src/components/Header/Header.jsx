@@ -10,6 +10,7 @@ import {logoutUser} from "../../apiSevises/authorization.js";
 import {getProfile} from "../../apiSevises/users.js";
 import SlideMenu from "../SlideMenu/SlideMenu.jsx";
 import ThemeToggle from "../ThemeToggle/ThemeToggle.jsx";
+import SnowToggle from "../SnowToggle/SnowToggle.jsx";
 import styles from "./Header.module.css";
 
 export default function Header() {
@@ -65,6 +66,7 @@ export default function Header() {
             <div className={styles.right}>
                 <div className={styles.userSection}>
                 <ThemeToggle />
+                <SnowToggle />
                 <div className={styles.user} onClick={goToProfile}>
                     <img src={avatar} alt="User avatar" className={styles.avatar}/>
                     <h5 className={styles.username}>{user ? (user.full_name || user.login || "User") : "Not Authorized"}</h5>
