@@ -19,12 +19,13 @@
     will-change: transform, opacity;
 }
 
-/* Black shadow for light theme - more visible */
-.snowflakeShadow {
+/* Cyan blue color for light theme - much more visible */
+.snowflakeLight {
+    background: #2cc3ff; /* Cyan blue */
     box-shadow: 
-        0 0 3px rgba(0, 0, 0, 0.4),
-        0 0 2px rgba(0, 0, 0, 0.3),
-        0 1px 1px rgba(0, 0, 0, 0.2);
+        0 0 8px rgba(0, 188, 212, 0.6),
+        0 0 4px rgba(0, 188, 212, 0.4),
+        0 2px 2px rgba(0, 188, 212, 0.3);
 }
 
 /* Main falling animation - from top to bottom with random drift */
