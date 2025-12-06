@@ -12,7 +12,7 @@ export default function DayLabel({
     offset=0}) {
     return (
         <div className={styles.day_label}
-             style={{height: 48 + offset}}>
+             style={{height: (offset !== 0 ? 48 + offset : "auto")}}>
             <div className={styles.day_label_text}>
                 <div className={styles.day_of_week}>{day}</div>
                 <div className={styles.day_of_month}>{day_of_month}</div>

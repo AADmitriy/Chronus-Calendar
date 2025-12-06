@@ -30,7 +30,7 @@ export async function onDelete(
     if (popupEvent.backendId && currentCalendarId) {
         try {
             await dispatch(removeEvent({ 
-                calendarId: currentCalendarId, 
+                calendarId: popupEvent.calendarId || currentCalendarId, 
                 eventId: popupEvent.backendId 
             })).unwrap();
         } catch (error) {
