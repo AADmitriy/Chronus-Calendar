@@ -41,7 +41,7 @@ function AppContent(){
             <Header />
             <div id="modal"></div>
             <header>
-                <link rel="icon" href="../public/favicon.svg" />
+                <link rel="icon" href="/favicon_no_bg.svg" />
             </header>
             <main className="main-content-wrapper">
                 <Routes>
