@@ -1,0 +1,237 @@
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(4px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000; /* High priority to appear above all other modals */
+}
+
+.modal {
+    background-color: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    width: 500px;
+    max-width: 90%;
+    max-height: 80vh;
+    box-shadow: 0 8px 24px var(--shadow-color);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+    animation: modalAppear 0.2s ease-out;
+}
+
+@keyframes modalAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 24px 16px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.title {
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--text-primary);
+    margin: 0;
+}
+
+.content {
+    padding: 24px;
+    overflow-y: auto;
+    flex: 1;
+}
+
+.message {
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--text-primary);
+    margin: 0;
+    word-wrap: break-word;
+}
+
+.details {
+    margin-top: 16px;
+    padding: 12px;
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.detailsText {
+    font-size: 12px;
+    font-family: 'Courier New', monospace;
+    color: var(--text-secondary);
+    margin: 0;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+}
+
+.footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    padding: 16px 24px;
+    border-top: 1px solid var(--border-color);
+    background-color: var(--bg-secondary);
+}
+
+.okButton {
+    padding: 10px 24px;
+    border: none;
+    background-color: var(--accent-color);
+    color: white;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    transition: background-color 0.2s;
+    min-width: 80px;
+}
+
+.okButton:hover {
+    background-color: var(--accent-hover);
+}
+
+.okButtonsuccess {
+    background-color: #0b8043;
+}
+
+.okButtonsuccess:hover {
+    background-color: #0d9549;
+}
+
+.okButtonerror {
+    background-color: #d32f2f;
+}
+
+.okButtonerror:hover {
+    background-color: #e53935;
+}
+
+.okButtondefault {
+    background-color: var(--accent-color);
+}
+
+.okButtondefault:hover {
+    background-color: var(--accent-hover);
+}
+
+.cancelButton {
+    padding: 10px 24px;
+    border: 1px solid var(--border-color);
+    background-color: transparent;
+    color: var(--text-primary);
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.2s;
+    min-width: 80px;
+}
+
+.cancelButton:hover {
+    background-color: var(--bg-tertiary);
+    border-color: var(--accent-color);
+}
+
+/* Tablet and below */
+@media (max-width: 768px) {
+    .modal {
+        width: 90%;
+        max-width: 400px;
+    }
+    
+    .header {
+        padding: 20px 20px 14px;
+    }
+    
+    .title {
+        font-size: 20px;
+    }
+    
+    .content {
+        padding: 20px;
+    }
+    
+    .message {
+        font-size: 15px;
+    }
+    
+    .footer {
+        padding: 14px 20px;
+        gap: 10px;
+    }
+    
+    .okButton,
+    .cancelButton {
+        padding: 8px 20px;
+        font-size: 13px;
+        min-width: 70px;
+    }
+}
+
+/* Mobile devices */
+@media (max-width: 640px) {
+    .modal {
+        width: 90%;
+        max-width: 340px;
+    }
+    
+    .header {
+        padding: 16px 16px 12px;
+    }
+    
+    .title {
+        font-size: 18px;
+    }
+    
+    .content {
+        padding: 16px;
+    }
+    
+    .message {
+        font-size: 14px;
+    }
+    
+    .details {
+        padding: 10px;
+        max-height: 150px;
+    }
+    
+    .detailsText {
+        font-size: 11px;
+    }
+    
+    .footer {
+        padding: 12px 16px;
+        gap: 8px;
+    }
+    
+    .okButton,
+    .cancelButton {
+        padding: 7px 16px;
+        font-size: 12px;
+        min-width: 60px;
+    }
+}
+

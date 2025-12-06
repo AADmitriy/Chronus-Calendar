@@ -1,15 +1,17 @@
 import { useState } from "react";
 import styles from "./CalendarCreationPopup.module.css";
 import CloseIcon from '../../svgs/Close.svg?react';
+import { useGlobalModal } from '../GlobalModal/useGlobalModal';
 
 export default function CalendarCreationPopup({ onClose, onSave }) {
+    const { showModal } = useGlobalModal();
     const [name, setName] = useState("");
     const [description, setDescription] = useState("");
     const [color, setColor] = useState("#1a73e8");
     
     const handleSave = () => {
         if (!name.trim()) {
-            alert("Please enter a calendar name");
+            showModal('Validation Error', 'Please enter a calendar name', 'error');
             return;
         }
         onSave({ name, description, color });

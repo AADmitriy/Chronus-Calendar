@@ -11,6 +11,7 @@ import { has_rights_to_modify_event } from "../../utils/backend_connect_function
 
 import handleEventEditPopup from "../../utils/EventEditPopupHandlers"
 import handleEventPopup from "../../utils/EventPopupHandlers"
+import { useGlobalModal } from '../GlobalModal/useGlobalModal';
 
 import { update_event, get_calendar_name_by_id } from "../../utils/backend_connect_functions"
 import { getMinutesDiff } from "../../utils/time_functions"
@@ -54,6 +55,7 @@ function getMonthMatrix(currentDate) {
 
 export default function MonthCalendar({currentDate = new Date()}) {
     const dispatch = useDispatch();
+    const { showModal } = useGlobalModal();
     const currentCalendarId = useSelector((state) => state.calendar.currentCalendarId);
     const visibleCalendars = useSelector((state) => state.calendar.visibleCalendars);
     const allEvents = useSelector((state) => state.calendar.events);
@@ -374,7 +376,7 @@ export default function MonthCalendar({currentDate = new Date()}) {
                     onDelete={async () => handleEventPopup.onDelete(
                                             dispatch, currentCalendarId, popupEvent,
                                             setEvents, setPopupEvent, 
-                                            listPopupEvents, setListPopupEvents)
+                                            listPopupEvents, setListPopupEvents, showModal)
                     }
                 />
             : ""}
@@ -401,12 +403,12 @@ export default function MonthCalendar({currentDate = new Date()}) {
                             dispatch, currentCalendarId, eventInEdit,
                             setEvents, setEventInEdit,
                             { title, description, startMinutes, endMinutes, date, guests_list },
-                            listPopupEvents, setListPopupEvents
+                            listPopupEvents, setListPopupEvents, showModal
                         )}
                     }
                     onDelete={async () => handleEventEditPopup.onDelete(
                                             dispatch, currentCalendarId, eventInEdit,
-                                            setEvents, setEventInEdit)
+                                            setEvents, setEventInEdit, showModal)
                     }
                 />
             : ""}

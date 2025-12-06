@@ -5,6 +5,7 @@ import EventCreationPopup from "../EventCreationPopup/EventCreationPopup";
 import MonthDayEvent from "../MonthDayEvent/MonthDayEvent"
 
 import handleEventCreationPopup from "../../utils/EventCreationPopupHandlers";
+import { useGlobalModal } from '../GlobalModal/useGlobalModal';
 
 
 function setup_eventFunctions(
@@ -108,6 +109,7 @@ export default function MonthDay({
     const externalCalendars = useSelector((state) => state.calendar.externalCalendars);
 
     const dispatch = useDispatch()
+    const { showModal } = useGlobalModal();
     
     const gridRef = useRef(null)
 
@@ -214,7 +216,7 @@ export default function MonthDay({
                     }
                     onSave={async () => handleEventCreationPopup.onSave(
                                             dispatch, currentCalendarId,  eventInCreation, 
-                                            setEvents, setEventInCreation)
+                                            setEvents, setEventInCreation, showModal)
                     }
                     onTypeChange={(new_type) => handleEventCreationPopup.onTypeChange(
                                             new_type, setEvents, eventInCreation,

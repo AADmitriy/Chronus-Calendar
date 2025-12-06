@@ -72,7 +72,13 @@ export const authMiddleware = (storeAPI) => (next) => async (action) => {
             }
         } else if (!res.ok) {
             const errData = await res.json();
-            alert(`response ERROR: ${errData.message || res.status}`);
+            const errorMessage = errData.message || res.status;
+            // Use global modal if available, otherwise fall back to alert
+            if (typeof window !== 'undefined' && window.showGlobalModal) {
+                window.showGlobalModal('Error', `Response ERROR: ${errorMessage}`, 'error');
+            } else {
+                alert(`response ERROR: ${errorMessage}`);
+            }
             storeAPI.dispatch({type: onError, payload: errData.message});
             return; // завершить middleware
         }
