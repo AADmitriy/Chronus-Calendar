@@ -101,7 +101,13 @@ export default function ProfilePage() {
                         <div className={styles.editSection}>
                             <LoginEditField cur_login={login} setValidLogin={setValidLogin} setNewLogin={setNewLogin} />
                             <div className={styles.actions}>
-                                <AuthorizedButton className={styles.saveBtn} onChange={() => dispatch(updateUser(id, {login: newLogin}, "login/updateSuccess"))} disabled={!validLogin}>Save</AuthorizedButton>
+                                <AuthorizedButton className={styles.saveBtn} onChange={() => {
+                                    dispatch(updateUser(id, {login: newLogin}, "login/updateSuccess", "login/updateError"));
+                                    setLoginEdit(false);
+                                    setTimeout(() => {
+                                        dispatch(getProfile(id, "profile/getSuccess"));
+                                    }, 500);
+                                }} disabled={!validLogin}>Save</AuthorizedButton>
                                 <AuthorizedButton className={styles.cancelBtn} onChange={() => setLoginEdit(false)}>Cancel</AuthorizedButton>
                             </div>
                         </div>
@@ -120,7 +126,13 @@ export default function ProfilePage() {
                         <div className={styles.editSection}>
                             <FullNameEditField cur_name={full_name} newFullName={newFullName} setNewFullName={setNewFullName} />
                             <div className={styles.actions}>
-                                <AuthorizedButton className={styles.saveBtn} onChange={() => dispatch(updateUser(id, {full_name: newFullName}, "login/updateSuccess"))} disabled={!newFullName}>Save</AuthorizedButton>
+                                <AuthorizedButton className={styles.saveBtn} onChange={() => {
+                                    dispatch(updateUser(id, {full_name: newFullName}, "login/updateSuccess", "login/updateError"));
+                                    setFullNameEdit(false);
+                                    setTimeout(() => {
+                                        dispatch(getProfile(id, "profile/getSuccess"));
+                                    }, 500);
+                                }} disabled={!newFullName}>Save</AuthorizedButton>
                                 <AuthorizedButton className={styles.cancelBtn} onChange={() => setFullNameEdit(false)}>Cancel</AuthorizedButton>
                             </div>
                         </div>
@@ -168,6 +180,15 @@ export function LoginEditField({cur_login, setValidLogin, setNewLogin}) {
             tip.textContent = "Use A-z, 0-9,  _-, 6-64 Symbols";
             tip.hidden = false;
             setValidLogin(false);
+            return;
+        }
+
+        // If login hasn't changed, skip the API check
+        if (value === cur_login) {
+            input.setCustomValidity("")
+            tip.hidden = true;
+            setValidLogin(true);
+            setNewLogin(value);
             return;
         }
 
@@ -281,11 +302,13 @@ function PasswordEditFields({id, onClose}
     const handleSubmit = (e) => {
         e.preventDefault();
 
-
         dispatch(updateUser(id, {
             password: formRef.current.elements.password.value,
             confirmation: formRef.current.elements.confirmPassword.value,
-        }, "login/updateSuccess"))
+        }, "login/updateSuccess", "login/updateError"));
+        
+        onClose(false);
+        formRef.current?.reset();
     }
     return (
 
