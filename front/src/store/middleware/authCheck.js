@@ -34,8 +34,12 @@ export const authMiddleware = (storeAPI) => (next) => async (action) => {
             headers,
         });
 
-        // дальше будем обрабатывать 403 и повтор запроса
-        if (res.status === 403) {
+        // дальше будем обрабатывать 403/401 и повтор запроса
+        // Check if error is 403 or 401, and if request hasn't been retried yet
+        if ((res.status === 403 || res.status === 401) && !request._isRetry) {
+            // Mark request as retried to prevent infinite loop
+            request._isRetry = true;
+            
             let refreshRes
             try {
                 refreshRes = await refreshToken();
@@ -59,6 +63,13 @@ export const authMiddleware = (storeAPI) => (next) => async (action) => {
                 ...request.options,
                 headers: retryHeaders,
             });
+            
+            // If retry also fails with 403/401, handle error without retrying again
+            if (res.status === 403 || res.status === 401) {
+                const errData = await res.json().catch(() => ({ message: 'Authentication failed' }));
+                storeAPI.dispatch(showLoginModal(true));
+                return storeAPI.dispatch({type: onError, payload: errData.message || "auth_required"});
+            }
         } else if (!res.ok) {
             const errData = await res.json();
             alert(`response ERROR: ${errData.message || res.status}`);
