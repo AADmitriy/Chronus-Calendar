@@ -78,6 +78,9 @@ export default function EventPopup({event, onClose, onDelete, onEdit}) {
                 {event.link ?
                 <a href={event.link}>Join meet</a>
                 : ""}
+                {event.type === "task" && event.deadline ?
+                <div className={styles.task_deadline}>Task deadline: {beautify_date(event.deadline)}</div>
+                : ""}
             </div>
             <div className={styles.event_participants}>
                 <EventIcon/>

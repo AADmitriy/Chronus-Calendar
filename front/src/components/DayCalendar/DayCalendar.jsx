@@ -191,10 +191,12 @@ export default function DayCalendar({
                 return {
                     // Mongo documents use _id; normalize to id for frontend
                     id: event._id || event.id,
+                    type: event.type || "arrangement",
                     backendId: event._id || event.id,
                     date: startTime,
                     startMinutes,
                     endMinutes,
+                    deadline: (event.type === "task" && event.deadline ? new Date(event.deadline) : null),
                     y,
                     height,
                     isPopupOpen: false,

@@ -168,6 +168,7 @@ export default function EventEditPopup({event, onClose, onSave, onDelete}) {
                     rows={4}
                 />
             </div>
+            {!event.type || event.type === "arrangement" ?
             <div className={styles.event_participants}>
                 <GroupIcon/>
                 <div className={styles.guests_list_input}>
@@ -187,6 +188,7 @@ export default function EventEditPopup({event, onClose, onSave, onDelete}) {
                     </div>
                 </div>
             </div>
+            : ""}
         </div>
         <div className={styles.popup_bottom_buttons}>
             <button className={styles.delete_button} onClick={onDelete}>
