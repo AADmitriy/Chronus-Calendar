@@ -80,6 +80,25 @@ export default function MonthCalendar({currentDate = new Date()}) {
 
     const monthDaysMatrix = getMonthMatrix(currentDate)
 
+    let user = useSelector((state) => state.auth.user) || {
+        login: "no_name",
+        email: "no_name",
+        full_name: "no_name",
+        profile_picture: null
+    }
+
+    const {
+        _id: id,
+        login,
+        full_name,
+        email,
+        avatar,
+    } = user
+
+    const editable_calendars_ids = new Set([...internalCalendars, ...externalCalendars.filter(
+        cal => id in cal.editors && cal.editors[id]
+    )].map(cal => cal._id))
+
 
     // Fetch user's calendars on mount
     useEffect(() => {
@@ -306,11 +325,7 @@ export default function MonthCalendar({currentDate = new Date()}) {
                                 startMinutes: startMinutes,
                                 endMinutes: endMinutes,
                                 calendarId: bev.calendarId,
-                                editable: has_rights_to_modify_event(
-                                    bev.calendarId, 
-                                    internalCalendars,
-                                    externalCalendars
-                                ),
+                                editable: editable_calendars_ids.has(bev.calendarId),
                                 guests_list: bev.guests_list,
                                 link: bev.link,
                                 done: bev.done

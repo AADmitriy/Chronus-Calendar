@@ -9,7 +9,7 @@
     position: sticky;
     background-color: var(--bg-primary);
     border-right: solid 1px var(--border-color);
-    z-index: 1000;
+    z-index: 400;
     top: 0;
 }
 

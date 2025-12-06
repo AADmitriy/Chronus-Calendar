@@ -182,7 +182,7 @@ export default function DayCalendar({
                 const pixelsPerHour = slotHeight;
                 const y = (startMinutes / 60) * pixelsPerHour;
                 const height = ((endMinutes - startMinutes) / 60) * pixelsPerHour;
-                console.log("convert", rawStart, rawEnd)
+                // console.log("convert", rawStart, rawEnd)
                 
                 console.log('[DayCalendar] Converted event:', event.title, 'time:', startMinutes, '-', endMinutes);
                 
@@ -200,7 +200,7 @@ export default function DayCalendar({
                     description: event.description || "",
                     location: event.location || "",
                     calendarId: event.calendarId, // Preserve calendarId from the event
-                    editable: has_rights_to_modify_event(event.calendarId, internalCalendars, externalCalendars),
+                    editable: editable_calendars_ids.has(event.calendarId),
                     guests_list: event.guests_list,
                     link: event.link || "",
                     done: event.done || ""
