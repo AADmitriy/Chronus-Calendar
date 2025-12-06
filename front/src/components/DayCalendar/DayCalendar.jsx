@@ -228,11 +228,10 @@ export default function DayCalendar({
             holidayDate.getDate() === date.getDate()
         );
     });
-
-    const MAX_HOLIDAYS_DISPLAY = 2;
-    const visibleHolidays = todaysHolidays.slice(0, MAX_HOLIDAYS_DISPLAY);
-    const extraHolidaysCount = todaysHolidays.length - visibleHolidays.length;
-
+    const holidayNames = todaysHolidays.map(
+        (holiday) => holiday.localName || holiday.name
+    );
+    const holidaysTooltip = holidayNames.join(", ");
 
     const handleCreateEvent = (e) => {
         if (!(editable_calendars_ids.has(currentCalendarId))) {
@@ -290,23 +289,18 @@ export default function DayCalendar({
                         <div className={styles.day_of_week}>{day}</div>
                         <div className={styles.day_of_month}>{day_of_month}</div>
                     </div>
-                    {todaysHolidays.length > 0 && (
-                        <div className={styles.holidays_row}>
-                            {visibleHolidays.map((holiday) => (
-                                <div
-                                    key={holiday.date + holiday.name}
-                                    className={styles.holiday_label}
-                                >
-                                    {holiday.localName || holiday.name}
-                                </div>
-                            ))}
-                            {extraHolidaysCount > 0 && (
-                                <div className={styles.holiday_more}>
-                                    +{extraHolidaysCount} more
-                                </div>
-                            )}
-                        </div>
-                    )}
+                    <div 
+                        className={styles.holidays_row} 
+                        data-holidays={holidaysTooltip || ''}
+                        data-has-holidays={todaysHolidays.length > 0}
+                    >
+                        {todaysHolidays.length > 0 && holidayNames.map((_, index) => (
+                            <span
+                                key={`holiday-dot-${date.toISOString()}-${index}`}
+                                className={styles.holiday_dot}
+                            />
+                        ))}
+                    </div>
                 </div>
                 <div className={first_row ? styles.first_grid_row : styles.day_grid_rows}>
                     <div className={styles.events_container}>

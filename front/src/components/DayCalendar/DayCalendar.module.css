@@ -96,10 +96,63 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    flex-wrap: wrap;
+    /* Keep a single compact row on desktop so header height stays stable */
+    flex-wrap: nowrap;
     gap: 4px;
-    padding: 4px 6px;
+    padding: 6px 8px;
     width: 100%;
+    min-height: 20px;
+    height: 20px;
+    position: relative;
+    cursor: help;
+}
+
+/* Tooltip that appears on hover */
+.holidays_row[data-has-holidays="true"]:hover::after {
+    content: attr(data-holidays);
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    margin-bottom: 8px;
+    padding: 8px 12px;
+    background-color: var(--bg-tertiary);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 0.75rem;
+    white-space: nowrap;
+    z-index: 1000;
+    box-shadow: 0 4px 12px var(--shadow-color);
+    pointer-events: none;
+    max-width: 300px;
+    white-space: normal;
+    text-align: center;
+}
+
+/* Arrow pointing down from tooltip */
+.holidays_row[data-has-holidays="true"]:hover::before {
+    content: "";
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    margin-bottom: 2px;
+    width: 0;
+    height: 0;
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-top: 6px solid var(--border-color);
+    z-index: 1001;
+    pointer-events: none;
+}
+
+.holiday_dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: #2e7d32;
+    flex-shrink: 0;
 }
 
 .holiday_label {
@@ -170,7 +223,9 @@
     
     .holidays_row {
         gap: 3px;
-        padding: 3px 4px;
+        padding: 4px 6px;
+        min-height: 18px;
+        height: 18px;
     }
     
     .holiday_label {
@@ -201,23 +256,16 @@
     
     .holidays_row {
         gap: 2px;
-        padding: 2px 3px;
-        flex-wrap: wrap;
-        overflow-x: visible;
-        max-width: 100%;
+        padding: 4px 6px;
+        min-height: 18px;
+        height: 18px;
+        flex-wrap: nowrap;
+        overflow: hidden;
     }
     
-    .holiday_label {
-        font-size: 0.7rem;
-        padding: 2px 5px;
-        flex-shrink: 1;
-        min-width: 0;
-        max-width: calc(50% - 2px);
-    }
-    
-    .holiday_more {
-        font-size: 0.7rem;
-        flex-shrink: 0;
+    .holiday_dot {
+        width: 5px;
+        height: 5px;
     }
 }
 
@@ -237,14 +285,15 @@
     }
     
     .holidays_row {
-        gap: 1px;
-        padding: 1px 2px;
+        gap: 2px;
+        padding: 4px 6px;
+        min-height: 16px;
+        height: 16px;
     }
     
-    .holiday_label {
-        font-size: 0.65rem;
-        padding: 2px 4px;
-        max-width: 100%;
+    .holiday_dot {
+        width: 5px;
+        height: 5px;
     }
     
     .holiday_more {
