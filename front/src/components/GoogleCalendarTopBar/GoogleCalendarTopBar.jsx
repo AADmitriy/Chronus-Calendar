@@ -1,3 +1,5 @@
+import { useRef, useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import styles from './GoogleCalendarTopBar.module.css';
 
 export default function GoogleCalendarTopBar({
@@ -26,6 +28,48 @@ export default function GoogleCalendarTopBar({
     const currentMonthYear = getDateDisplay();
 
     const views = ['Day', 'Week', 'Month', 'Year'];
+    const buttonRef = useRef(null);
+    const dropdownRef = useRef(null);
+    const [dropdownStyle, setDropdownStyle] = useState({});
+
+    const updateDropdownPosition = () => {
+        if (buttonRef.current) {
+            const rect = buttonRef.current.getBoundingClientRect();
+            setDropdownStyle({
+                top: `${rect.bottom + 4}px`,
+                right: `${window.innerWidth - rect.right}px`,
+            });
+        }
+    };
+
+    useEffect(() => {
+        if (isViewDropdownOpen && buttonRef.current) {
+            updateDropdownPosition();
+            
+            const handleResize = () => updateDropdownPosition();
+            const handleScroll = () => updateDropdownPosition();
+            const handleClickOutside = (event) => {
+                if (
+                    dropdownRef.current &&
+                    !dropdownRef.current.contains(event.target) &&
+                    buttonRef.current &&
+                    !buttonRef.current.contains(event.target)
+                ) {
+                    setIsViewDropdownOpen(false);
+                }
+            };
+
+            window.addEventListener('resize', handleResize);
+            window.addEventListener('scroll', handleScroll, true);
+            document.addEventListener('mousedown', handleClickOutside);
+
+            return () => {
+                window.removeEventListener('resize', handleResize);
+                window.removeEventListener('scroll', handleScroll, true);
+                document.removeEventListener('mousedown', handleClickOutside);
+            };
+        }
+    }, [isViewDropdownOpen, setIsViewDropdownOpen]);
 
     return (
         <header className={styles.topBar}>
@@ -70,6 +114,7 @@ export default function GoogleCalendarTopBar({
             <div className={styles.rightSection}>
                 <div className={styles.viewSelector}>
                     <button 
+                        ref={buttonRef}
                         className={styles.viewButton}
                         onClick={() => setIsViewDropdownOpen(!isViewDropdownOpen)}
                     >
@@ -78,8 +123,8 @@ export default function GoogleCalendarTopBar({
                             <path d="M7 10l5 5 5-5z" fill="currentColor"/>
                         </svg>
                     </button>
-                    {isViewDropdownOpen && (
-                        <div className={styles.viewDropdown}>
+                    {isViewDropdownOpen && createPortal(
+                        <div ref={dropdownRef} className={styles.viewDropdown} style={dropdownStyle}>
                             {views.map((v) => (
                                 <div
                                     key={v}
@@ -92,7 +137,8 @@ export default function GoogleCalendarTopBar({
                                     {v}
                                 </div>
                             ))}
-                        </div>
+                        </div>,
+                        document.getElementById("modal") || document.body
                     )}
                 </div>
             </div>
