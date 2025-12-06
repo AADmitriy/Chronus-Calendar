@@ -4,16 +4,20 @@ import {validateToken} from "../middlewares/validateToken.js";
 import {validateCalendarPermissions} from "../middlewares/validateCalendarPermissions.js";
 import {validateEventCalendarMatching} from "../middlewares/validateEventcalendarMatching.js";
 import {addNotifiedField} from "../middlewares/addNotified.js";
+import {inviteOutside} from "../middlewares/inviteOutside.js";
 
 const router = Router();
 
+// create calendar
 router.post("/",
     validateToken,
     CalendarController.create);
+// update clendar
 router.patch("/:calendar_id",
     validateToken,
     validateCalendarPermissions,
     CalendarController.update)
+
 router.get("/:calendar_id/calendar",
     validateToken,
     validateCalendarPermissions,
@@ -21,11 +25,15 @@ router.get("/:calendar_id/calendar",
 router.get("/user",
     validateToken,
     CalendarController.get_calendar_list)
+
+// create event
 router.post("/:calendar_id/event",
     validateToken,
     validateCalendarPermissions,
     addNotifiedField,
+    inviteOutside,
     CalendarController.add_event);
+
 router.get("/:calendar_id/event",
     validateToken,
     validateCalendarPermissions,
