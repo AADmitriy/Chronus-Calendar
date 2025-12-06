@@ -5,8 +5,9 @@ import MiniCalendar from '../MiniCalendar/MiniCalendar';
 import CalendarCreationPopup from '../CalendarCreationPopup/CalendarCreationPopup';
 import CalendarEditPopup from '../CalendarEditPopup/CalendarEditPopup';
 import ShareCalendarPopup from '../ShareCalendarPopup/ShareCalendarPopup';
-import { setCurrentCalendar, toggleCalendarVisibility, createNewCalendar, fetchUserCalendars, removeCalendar, leaveSharedCalendar } from '../../store/calendarSlice';
+import { setCurrentCalendar, toggleCalendarVisibility, createNewCalendar, fetchUserCalendars, removeCalendar, leaveSharedCalendar, updateExistingCalendar } from '../../store/calendarSlice';
 import { useNavigate } from 'react-router-dom';
+import { setCookie, CALENDAR_COOKIE_KEYS } from '../../utils/cookieUtils';
 
 export default function GoogleCalendarSidebar({ collapsed, currentDate, onDateSelect, currentView = 'Day' }) {
     const navigate = useNavigate()
@@ -414,15 +415,23 @@ export default function GoogleCalendarSidebar({ collapsed, currentDate, onDateSe
                         onClick={(e) => e.stopPropagation()}
                     >
                         {isExternal ? (
-                            // Shared calendar menu - Edit (if editor) and Leave options
+                            // Shared calendar menu - Edit (if editor), Share with (if editor), and Leave options
                             <>
                                 {canEdit && (
-                                    <button
-                                        className={styles.menuItem}
-                                        onClick={(e) => handleEditClick(e, calendar.id)}
-                                    >
-                                        Edit
-                                    </button>
+                                    <>
+                                        <button
+                                            className={styles.menuItem}
+                                            onClick={(e) => handleEditClick(e, calendar.id)}
+                                        >
+                                            Edit
+                                        </button>
+                                        <button
+                                            className={styles.menuItem}
+                                            onClick={(e) => handleShareClick(e, calendar.id)}
+                                        >
+                                            Share with
+                                        </button>
+                                    </>
                                 )}
                                 <button
                                     className={styles.menuItem}
