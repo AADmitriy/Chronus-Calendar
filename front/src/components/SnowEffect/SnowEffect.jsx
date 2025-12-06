@@ -15,9 +15,9 @@ export default function SnowEffect() {
         const snowflakes = container.querySelectorAll(`.${styles.snowflake}`);
         snowflakes.forEach((snowflake) => {
             if (isLightTheme) {
-                snowflake.classList.add(styles.snowflakeShadow);
+                snowflake.classList.add(styles.snowflakeLight);
             } else {
-                snowflake.classList.remove(styles.snowflakeShadow);
+                snowflake.classList.remove(styles.snowflakeLight);
             }
         });
     }, [isLightTheme]);
@@ -31,9 +31,9 @@ export default function SnowEffect() {
             const snowflake = document.createElement("div");
             snowflake.className = styles.snowflake;
             
-            // Add shadow class for light theme
+            // Add cyan blue color for light theme
             if (isLightTheme) {
-                snowflake.classList.add(styles.snowflakeShadow);
+                snowflake.classList.add(styles.snowflakeLight);
             }
             
             // Random size between 3px and 10px for more variety
