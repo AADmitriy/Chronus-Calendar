@@ -40,6 +40,9 @@ function AppContent(){
             {snowEnabled && <SnowEffect />}
             <Header />
             <div id="modal"></div>
+            <header>
+                <link rel="icon" href="../public/favicon.svg" />
+            </header>
             <main className="main-content-wrapper">
                 <Routes>
                     <Route path="/" element={<LandingPage />} />
