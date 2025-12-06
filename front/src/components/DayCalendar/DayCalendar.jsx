@@ -324,7 +324,7 @@ export default function DayCalendar({
                     currentCalendarId={currentCalendarId}
                     setEvents={setEvents}
                     setPopupEvent={setPopupEvent}
-                    offset={offset}
+                    offset={(offset !== 0 ? offset : new_offset)}
                 />
                 <div className={first_row ? styles.first_grid_row : styles.day_grid_rows}>
                     <div className={styles.events_container}>
@@ -455,7 +455,7 @@ export default function DayCalendar({
     return (
         <div className={styles.day_calendar_wrapper}>
             <TimeLabels
-                offset={offset}
+                offset={(offset !== 0 ? offset : new_offset)}
             />
             {day_grid}
         </div>
