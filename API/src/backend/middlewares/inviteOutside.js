@@ -8,10 +8,8 @@ export async function inviteOutside(req, res, next) {
         return next()
     }
     const outsiders = req.body.guests_list
-    console.log(outsiders)
 
     const recipients = await User.findAllArray("_id", outsiders);
-    console.log(recipients)
     if (recipients.length > 0) {
         const author = await User.findById(req.user);
         for (let recipient of recipients) {

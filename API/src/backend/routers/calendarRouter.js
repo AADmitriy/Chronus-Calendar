@@ -5,6 +5,7 @@ import {validateCalendarPermissions} from "../middlewares/validateCalendarPermis
 import {validateEventCalendarMatching} from "../middlewares/validateEventcalendarMatching.js";
 import {addNotifiedField} from "../middlewares/addNotified.js";
 import {inviteOutside} from "../middlewares/inviteOutside.js";
+import {inviteOutsideUpdate} from "../middlewares/inviteOutsideUpdate.js";
 
 const router = Router();
 
@@ -50,6 +51,7 @@ router.patch("/:calendar_id/:event_id",
     validateCalendarPermissions,
     validateEventCalendarMatching,
     addNotifiedField,
+    inviteOutsideUpdate,
     CalendarController.update_event)
 
 router.delete("/:calendar_id/:event_id",
