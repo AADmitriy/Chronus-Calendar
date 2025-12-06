@@ -24,8 +24,8 @@
     display: flex;
     position: relative;
     flex-shrink: 0;
-    height: 100vh;
-    z-index: 12;
+    height: 170%;
+    z-index: 350;
 }
 
 .time_labels_wrapper::after {
@@ -85,7 +85,7 @@
     .time_labels_wrapper {
         position: sticky;
         left: 0;
-        z-index: 10;
+        height: 250%;
         background-color: var(--bg-primary);
         transition: background-color 0.3s ease;
     }
@@ -134,7 +134,6 @@
     .time_labels_wrapper {
         position: sticky;
         left: 0;
-        z-index: 10;
         background-color: var(--bg-primary);
         transition: background-color 0.3s ease;
     }
