@@ -106,10 +106,6 @@ export default function CalendarEvent({
 
     function handleMouseDownForDrag(e) {
         if (e.target.classList.contains(styles.resizeHandle)) return;
-        if (!event.editable && onInvalidAction) {
-            onInvalidAction()
-            return
-        }
         
         e.stopPropagation();
         
@@ -136,6 +132,10 @@ export default function CalendarEvent({
         
         // Only start dragging if mouse moved more than 5 pixels
         if (totalDelta > 5 && !dragState.isDragging) {
+            if (!event.editable && onInvalidAction) {
+                onInvalidAction()
+                return
+            }
             dragState.isDragging = true;
             dragState.hasMoved = true;
             dragState.dragStartY = dragState.mouseDownY;
@@ -159,6 +159,10 @@ export default function CalendarEvent({
         
         if (dragState.isDragging) {
             // Was a drag, stop it
+            if (!event.editable && onInvalidAction) {
+                onInvalidAction()
+                return
+            }
             stopDrag();
         } else if (!dragState.hasMoved) {
             // Was a click, open popup
