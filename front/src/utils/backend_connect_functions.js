@@ -175,7 +175,12 @@ export async function update_event(event, dispatch, currentCalendarId) {
     } 
     catch (error) {
         console.error('Failed to update event:', error);
-        alert("Failed to update event. Please try again.");
+        // Note: showModal should be passed as parameter if available
+        if (typeof window !== 'undefined' && window.showGlobalModal) {
+            window.showGlobalModal('Error', 'Failed to update event. Please try again.', 'error');
+        } else {
+            alert("Failed to update event. Please try again.");
+        }
     }
 }
 
@@ -205,7 +210,12 @@ export async function create_event(event, dispatch, currentCalendarId) {
         } catch (error) {
             // eslint-disable-next-line no-console
             console.error("[create_event] Failed to save event:", error);
-            alert("Failed to save event. Please try again.");
+            // Note: showModal should be passed as parameter if available
+            if (typeof window !== 'undefined' && window.showGlobalModal) {
+                window.showGlobalModal('Error', 'Failed to save event. Please try again.', 'error');
+            } else {
+                alert("Failed to save event. Please try again.");
+            }
         }
     }
     else {

@@ -25,7 +25,7 @@ export function onEdit(popupEvent, setEventInEdit, setPopupEvent) {
 export async function onDelete(
     dispatch, currentCalendarId, popupEvent,
     setEvents, setPopupEvent,
-    listPopupEvents=null, setListPopupEvents=null) {
+    listPopupEvents=null, setListPopupEvents=null, showModal=null) {
     // Delete from backend if it has a backendId
     if (popupEvent.backendId && currentCalendarId) {
         try {
@@ -35,7 +35,11 @@ export async function onDelete(
             })).unwrap();
         } catch (error) {
             console.error('[DayCalendar] Failed to delete event:', error);
-            alert("Failed to delete event. Please try again.");
+            if (showModal) {
+                showModal('Error', 'Failed to delete event. Please try again.', 'error');
+            } else {
+                alert("Failed to delete event. Please try again.");
+            }
             return;
         }
     }

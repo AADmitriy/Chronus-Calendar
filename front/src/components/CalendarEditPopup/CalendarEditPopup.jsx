@@ -7,9 +7,11 @@ import { getCalendarUsers, unshareCalendar } from "../../apiSevises/calendar";
 import { refreshToken } from "../../apiSevises/authorization";
 import { updateToken, logout, showLoginModal } from "../../store/authSlice";
 import { fetchUserCalendars } from "../../store/calendarSlice";
+import { useGlobalModal } from '../GlobalModal/useGlobalModal';
 
 export default function CalendarEditPopup({ calendar, onClose, onSave }) {
     const dispatch = useDispatch();
+    const { showModal } = useGlobalModal();
     const token = useSelector((state) => state.auth.token);
     const user = useSelector((state) => state.auth.user);
     const [name, setName] = useState("");
@@ -85,7 +87,7 @@ export default function CalendarEditPopup({ calendar, onClose, onSave }) {
     
     const handleSave = async () => {
         if (!name.trim()) {
-            alert("Please enter a calendar name");
+            showModal('Validation Error', 'Please enter a calendar name', 'error');
             return;
         }
 
@@ -134,11 +136,11 @@ export default function CalendarEditPopup({ calendar, onClose, onSave }) {
                         return; // Exit early since user no longer has access
                     }
                 } else {
-                    alert('Failed to remove some users: ' + (response.message || 'Unknown error'));
+                    showModal('Error', 'Failed to remove some users: ' + (response.message || 'Unknown error'), 'error');
                 }
             } catch (error) {
                 console.error("Failed to remove users:", error);
-                alert('Failed to remove users: ' + (error?.message || 'Unknown error'));
+                showModal('Error', 'Failed to remove users: ' + (error?.message || 'Unknown error'), 'error');
             }
         }
         

@@ -17,6 +17,7 @@ import PasswordRecoveryPage from './pages/PasswordRecoveryPage/PasswordRecoveryP
 import { useSelector } from "react-redux";
 import { useEffect } from "react";
 import EventCreatePage from './pages/EventCreatePage/EventCreatePage';
+import { GlobalModalProvider } from "./components/GlobalModal/GlobalModalContext.jsx";
 
 function AppContent(){
     useCheck();
@@ -57,9 +58,11 @@ function AppContent(){
 
 function App(){
     return (
-        <BrowserRouter>
-            <AppContent />
-        </BrowserRouter>
+        <GlobalModalProvider>
+            <BrowserRouter>
+                <AppContent />
+            </BrowserRouter>
+        </GlobalModalProvider>
     );
 }
 

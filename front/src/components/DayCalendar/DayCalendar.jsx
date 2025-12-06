@@ -20,6 +20,7 @@ import {
 import handleEventCreationPopup from "../../utils/EventCreationPopupHandlers";
 import handleEventEditPopup from "../../utils/EventEditPopupHandlers"
 import handleEventPopup from "../../utils/EventPopupHandlers"
+import { useGlobalModal } from '../GlobalModal/useGlobalModal';
 
 export default function DayCalendar({
     first_row = false,
@@ -30,6 +31,7 @@ export default function DayCalendar({
     offset=0, setOffset=null
 }) {
     const dispatch = useDispatch();
+    const { showModal } = useGlobalModal();
     const currentCalendarId = useSelector((state) => state.calendar.currentCalendarId);
     const visibleCalendars = useSelector((state) => state.calendar.visibleCalendars);
     const allEvents = useSelector((state) => state.calendar.events);
@@ -368,7 +370,7 @@ export default function DayCalendar({
                         }
                         onDelete={async () => handleEventPopup.onDelete(
                                                     dispatch, currentCalendarId, popupEvent,
-                                                    setEvents, setPopupEvent)
+                                                    setEvents, setPopupEvent, null, null, showModal)
                         }
                     />
                 : ""}
@@ -381,12 +383,13 @@ export default function DayCalendar({
                                 handleEventEditPopup.onSave(
                                     dispatch, currentCalendarId, eventInEdit,
                                     setEvents, setEventInEdit,
-                                    { title, description, startMinutes, endMinutes, date, guests_list }
+                                    { title, description, startMinutes, endMinutes, date, guests_list },
+                                    null, null, showModal
                                 )}
                         }
                         onDelete={async () => handleEventEditPopup.onDelete(
                                                     dispatch, currentCalendarId, eventInEdit,
-                                                    setEvents, setEventInEdit)
+                                                    setEvents, setEventInEdit, showModal)
                         }
                     />
                 : ""}
@@ -412,7 +415,7 @@ export default function DayCalendar({
                         }
                         onSave={async () => handleEventCreationPopup.onSave(
                                                 dispatch, currentCalendarId,  eventInCreation, 
-                                            setEvents, setEventInCreation)
+                                            setEvents, setEventInCreation, showModal)
                         }
                         onTypeChange={(new_type) => handleEventCreationPopup.onTypeChange(
                                                         new_type, setEvents, eventInCreation,

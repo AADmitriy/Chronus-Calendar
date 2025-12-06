@@ -8,10 +8,12 @@ import ShareCalendarPopup from '../ShareCalendarPopup/ShareCalendarPopup';
 import { setCurrentCalendar, toggleCalendarVisibility, createNewCalendar, fetchUserCalendars, removeCalendar, leaveSharedCalendar, updateExistingCalendar } from '../../store/calendarSlice';
 import { useNavigate } from 'react-router-dom';
 import { setCookie, CALENDAR_COOKIE_KEYS } from '../../utils/cookieUtils';
+import { useGlobalModal } from '../GlobalModal/useGlobalModal';
 
 export default function GoogleCalendarSidebar({ collapsed, currentDate, onDateSelect, currentView = 'Day' }) {
     const navigate = useNavigate()
     const dispatch = useDispatch();
+    const { showModal, showConfirm } = useGlobalModal();
     const currentCalendarId = useSelector((state) => state.calendar.currentCalendarId);
     const mainCalendarId = useSelector((state) => state.calendar.mainCalendarId);
     const internalCalendars = useSelector((state) => state.calendar.internalCalendars);
@@ -89,24 +91,27 @@ export default function GoogleCalendarSidebar({ collapsed, currentDate, onDateSe
         
         // Prevent deletion of main calendar
         if (calendarId === mainCalendarId) {
-            alert('Main calendar cannot be deleted!');
+            showModal('Error', 'Main calendar cannot be deleted!', 'error');
             return;
         }
 
         // Confirm deletion
-        if (!window.confirm('Are you sure you want to delete this calendar? This action cannot be undone.')) {
-            return;
-        }
-
-        try {
-            await dispatch(removeCalendar(calendarId)).unwrap();
-            // Refetch calendars to update the list
-            await dispatch(fetchUserCalendars()).unwrap();
-            alert('Calendar deleted successfully!');
-        } catch (error) {
-            console.error('[GoogleCalendarSidebar] Failed to delete calendar:', error);
-            alert('Failed to delete calendar: ' + (error || 'Unknown error'));
-        }
+        showConfirm(
+            'Delete Calendar',
+            'Are you sure you want to delete this calendar? This action cannot be undone.',
+            async () => {
+                try {
+                    await dispatch(removeCalendar(calendarId)).unwrap();
+                    // Refetch calendars to update the list
+                    await dispatch(fetchUserCalendars()).unwrap();
+                    showModal('Success', 'Calendar deleted successfully!', 'success');
+                } catch (error) {
+                    console.error('[GoogleCalendarSidebar] Failed to delete calendar:', error);
+                    const errorMessage = typeof error === 'string' ? error : (error?.message || error || 'Unknown error');
+                    showModal('Error', 'Failed to delete calendar: ' + errorMessage, 'error');
+                }
+            }
+        );
     };
 
     const handleLeaveClick = async (e, calendarId) => {
@@ -114,23 +119,25 @@ export default function GoogleCalendarSidebar({ collapsed, currentDate, onDateSe
         setOpenMenuId(null);
 
         // Confirm leaving
-        if (!window.confirm('Are you sure you want to leave this calendar? You will no longer have access to it.')) {
-            return;
-        }
-
-        try {
-            console.log('[GoogleCalendarSidebar] Attempting to leave calendar:', calendarId);
-            const result = await dispatch(leaveSharedCalendar(calendarId)).unwrap();
-            console.log('[GoogleCalendarSidebar] Leave calendar result:', result);
-            
-            // Refetch calendars to update the list
-            await dispatch(fetchUserCalendars()).unwrap();
-            alert('Left calendar successfully!');
-        } catch (error) {
-            console.error('[GoogleCalendarSidebar] Failed to leave calendar:', error);
-            const errorMessage = typeof error === 'string' ? error : (error?.message || error || 'Unknown error');
-            alert('Failed to leave calendar: ' + errorMessage);
-        }
+        showConfirm(
+            'Leave Calendar',
+            'Are you sure you want to leave this calendar? You will no longer have access to it.',
+            async () => {
+                try {
+                    console.log('[GoogleCalendarSidebar] Attempting to leave calendar:', calendarId);
+                    const result = await dispatch(leaveSharedCalendar(calendarId)).unwrap();
+                    console.log('[GoogleCalendarSidebar] Leave calendar result:', result);
+                    
+                    // Refetch calendars to update the list
+                    await dispatch(fetchUserCalendars()).unwrap();
+                    showModal('Success', 'Left calendar successfully!', 'success');
+                } catch (error) {
+                    console.error('[GoogleCalendarSidebar] Failed to leave calendar:', error);
+                    const errorMessage = typeof error === 'string' ? error : (error?.message || error || 'Unknown error');
+                    showModal('Error', 'Failed to leave calendar: ' + errorMessage, 'error');
+                }
+            }
+        );
     };
 
     // Helper function to check if user is an editor for a calendar
@@ -345,10 +352,11 @@ export default function GoogleCalendarSidebar({ collapsed, currentDate, onDateSe
                             
                             setShowCreatePopup(false);
                             
-                            alert('Calendar created successfully!');
+                            showModal('Success', 'Calendar created successfully!', 'success');
                         } catch (error) {
                             console.error('[GoogleCalendarSidebar] Failed to create calendar:', error);
-                            alert('Failed to create calendar: ' + (error || 'Unknown error'));
+                            const errorMessage = typeof error === 'string' ? error : (error?.message || error || 'Unknown error');
+                            showModal('Error', 'Failed to create calendar: ' + errorMessage, 'error');
                         }
                     }}
                 />
@@ -388,10 +396,11 @@ export default function GoogleCalendarSidebar({ collapsed, currentDate, onDateSe
                                 
                                 setEditCalendarId(null);
                                 
-                                alert('Calendar updated successfully!');
+                                showModal('Success', 'Calendar updated successfully!', 'success');
                             } catch (error) {
                                 console.error('[GoogleCalendarSidebar] Failed to update calendar:', error);
-                                alert('Failed to update calendar: ' + (error || 'Unknown error'));
+                                const errorMessage = typeof error === 'string' ? error : (error?.message || error || 'Unknown error');
+                                showModal('Error', 'Failed to update calendar: ' + errorMessage, 'error');
                             }
                         }}
                     />

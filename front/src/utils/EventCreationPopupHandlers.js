@@ -66,7 +66,7 @@ export function onEndTimeSet(minutes, setEvents, eventInCreation, setEventInCrea
 }
 
 export async function onSave(
-    dispatch, currentCalendarId, eventInCreation, setEvents, setEventInCreation) {
+    dispatch, currentCalendarId, eventInCreation, setEvents, setEventInCreation, showModal=null) {
 
     console.log('[DayCalendar] onSave called! currentCalendarId:', currentCalendarId, 
                 'eventInCreation:', eventInCreation);
@@ -98,7 +98,11 @@ export async function onSave(
         } catch (error) {
             // eslint-disable-next-line no-console
             console.error("[DayCalendar] Failed to save event:", error);
-            alert("Failed to save event. Please try again.");
+            if (showModal) {
+                showModal('Error', 'Failed to save event. Please try again.', 'error');
+            } else {
+                alert("Failed to save event. Please try again.");
+            }
         }
     } 
     else {

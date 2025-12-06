@@ -13,7 +13,7 @@ export function onClose(setEventInEdit) {
 export async function onSave(
     dispatch, currentCalendarId, eventInEdit, setEvents, setEventInEdit,
     { title, description, startMinutes, endMinutes, date, guests_list },
-    listPopupEvents=null, setListPopupEvents=null) {
+    listPopupEvents=null, setListPopupEvents=null, showModal=null) {
     if (eventInEdit.backendId && currentCalendarId) {
         try {
             console.log('[DayCalendar] Updating event:', eventInEdit.backendId);
@@ -91,7 +91,11 @@ export async function onSave(
             dispatch(fetchCalendarEvents(eventInEdit.calendarId || currentCalendarId));
         } catch (error) {
             console.error('[DayCalendar] Failed to update event:', error);
-            alert("Failed to update event. Please try again.");
+            if (showModal) {
+                showModal('Error', 'Failed to update event. Please try again.', 'error');
+            } else {
+                alert("Failed to update event. Please try again.");
+            }
         }
     } else {
         setEventInEdit(null);
@@ -101,7 +105,7 @@ export async function onSave(
 
 export async function onDelete(
     dispatch, currentCalendarId, eventInEdit,
-    setEvents, setEventInEdit) {
+    setEvents, setEventInEdit, showModal=null) {
     // Delete from backend if it has a backendId
     if (eventInEdit.backendId && currentCalendarId) {
         try {
@@ -111,7 +115,11 @@ export async function onDelete(
             })).unwrap();
         } catch (error) {
             console.error('[DayCalendar] Failed to delete event:', error);
-            alert("Failed to delete event. Please try again.");
+            if (showModal) {
+                showModal('Error', 'Failed to delete event. Please try again.', 'error');
+            } else {
+                alert("Failed to delete event. Please try again.");
+            }
             return;
         }
     }
