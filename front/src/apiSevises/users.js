@@ -67,7 +67,7 @@ export const updateUser = (id, body, onSuccess, onError) => ({
     type: "api/call",
     payload: {
         request: {
-            url: `/api/users/${id}`,
+            url: `/api/users`,
             options: {
                 method: "PATCH",
                 headers: {"Content-Type": "application/json"},

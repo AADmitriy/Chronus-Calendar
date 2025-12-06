@@ -1,5 +1,8 @@
 import {User} from "../models/userModel.js";
-import {err_resp} from "./authController.js";
+import {err_resp, saltRounds} from "./authController.js";
+import bcrypt from "bcrypt";
+import {validPass} from "../middlewares/validatePassword.js";
+import {validate} from "../middlewares/validateLogin.js";
 
 import multer from 'multer';
 import path from 'path';
@@ -83,8 +86,27 @@ export class UserController {
     static async update_user(req, res) {
         const id = req.user
 
-
         try {
+            // Handle password update with hashing and validation
+            if (req.body.password) {
+                // Validate password format
+                if (!(req.body.password && validate(req.body.password, validPass))) {
+                    return res.status(400).json(err_resp('Invalid password'));
+                }
+                
+                // Validate password confirmation
+                if (req.body.confirmation !== req.body.password) {
+                    return res.status(400).json(err_resp('confirmation error'));
+                }
+                
+                // Remove confirmation from body (it's not a user field)
+                delete req.body.confirmation;
+                
+                // Hash the password before saving
+                const pass_hash = await bcrypt.hash(req.body.password, saltRounds);
+                req.body.password = pass_hash;
+            }
+            
             let newUser = new User(req.body);
             const result = await newUser.update(id);
             if (result?.modifiedCount === 0) {
