@@ -27,7 +27,8 @@ export default function TimeLabels({date=new Date(), offset=0}) {
     const offsetInHours = offsetInMinutes / 60
 
     return (
-        <div className={styles.time_labels_wrapper}>
+        <div className={styles.time_labels_wrapper}
+             style={{height: 25 * 48 + 10 + offset}}>
             <div className={styles.time_column}>
                 <div className={styles.timezone}
                      style={{height: 48 + 4 + offset}}>

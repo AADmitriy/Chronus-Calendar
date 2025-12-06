@@ -111,6 +111,53 @@ export class EmailModel {
 
     }
 
+
+    // createMeeting(sender, event_obj) {
+    //
+    //     return {
+    //         from: this.__my_mail,
+    //         to: this.recipient_mail,
+    //         subject: "New Invitation",
+    //         text: `Dear user ${this.user_name}!\nUser ${sender} invite you on the meeting "${event_obj.title}" ` +
+    //             `\nat ${event_obj.begin}` +
+    //             `\nDescription: ${event_obj.description}` +
+    //             `\nMeeting room:"${event_obj.link || "offline"}"`
+    //     }
+    //
+    // }
+
+
+    createMeeting(sender, event_obj) {
+
+        const at = new Date(event_obj.begin).toLocaleString('en-GB', {
+            year: 'numeric',
+            month: '2-digit',
+            day: '2-digit',
+            hour: '2-digit',
+            minute: '2-digit',
+            timeZoneName: 'short'   // покажет GMT+02 и т.п.
+        });
+
+        // Room
+        const room = event_obj.link
+            ? `Meeting room: <a href="${event_obj.link}" target="_blank">${event_obj.link}</a>`
+            : `Meeting room: offline`;
+
+        return {
+            from: this.__my_mail,
+            to: this.recipient_mail,
+            subject: "New Invitation",
+            html: `
+            <p>Dear user <b>${this.user_name}</b>!</p>
+            <p>User <b>${sender}</b> invites you to the meeting "<b>${event_obj.title}</b>".</p>
+            <p><b>At:</b> ${at}</p>
+            <p><b>Description:</b> ${event_obj.description}</p>
+            <p>${room}</p>
+        `
+        };
+    }
+
+
     createTimeNotification(calendarName, event_name,  event_text ) {
 
         return {
@@ -196,6 +243,10 @@ export class EmailModel {
 
     async sendCreateNotification(sender, calendarName, text) {
         await this.__send(this.createNotification(sender, calendarName, text))
+    }
+
+    async sendCreateMeeting(sender, event_obj) {
+        await this.__send(this.createMeeting(sender, event_obj))
     }
 
     async sendTimeNotification(calendarName, event_name, event_text) {
