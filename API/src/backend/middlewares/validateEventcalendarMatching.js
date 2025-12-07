@@ -8,6 +8,7 @@ export async function validateEventCalendarMatching(req, res, next) {
     let event = null
     try {
         event = await Event.findById(event_id);
+        req.event = event;
     } catch (e) {
         return res.status(404).send(err_resp("event not found"));
     }

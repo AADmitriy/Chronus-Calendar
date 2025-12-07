@@ -80,10 +80,7 @@ export class CalendarController {
             const userIds = Object.keys(req.body.editors)
             const users_to_send = await User.findAllArray("_id", userIds)
             for (const user of users_to_send) {
-                // const payload = {
-                //     invited_id: user._id,
-                //     calendar_id: req.body.calendar_id
-                // }
+
                 const email = new EmailModel(user.full_name || user.login, user.email);
                 email.sendExclusion(donor.full_name || donor.login,
                     req.calendar.name);
@@ -192,7 +189,7 @@ export class CalendarController {
                     for (let recipient of recipients) {
                         const email = new EmailModel(recipient.full_name, recipient.email);
                         email.sendDeleteNotification(author.full_name || author.login,
-                            req.calendar.name, JSON.stringify(req.body)
+                            req.calendar.name, req.event
                         );
                     }
                 }
@@ -238,13 +235,14 @@ export class CalendarController {
                 userIds.push(calendar.owner_id);
                 const index = userIds.indexOf(user);
                 if (index !== -1) userIds.splice(index, 1);
+
                 const recipients = await CalendarController._getRecipientsList(userIds, calendar._id);
                 if (recipients.length > 0) {
                     const author = await User.findById(user);
                     for (let recipient of recipients) {
                         const email = new EmailModel(recipient.full_name, recipient.email);
                         email.sendCreateNotification(author.full_name || author.login,
-                            req.calendar.name, JSON.stringify(req.body)
+                            req.calendar.name, req.body
                         );
                     }
                 }
@@ -257,20 +255,17 @@ export class CalendarController {
     };
 
 
-    static async _getRecipientsList(userIds, calendar_id) {
+    static async _getRecipientsList(userIds) {
         const recipients = [];
         const users = await User.findAllArray('_id', userIds)
         for (let user of users) {
             const {_id, email, full_name} = user;
-            const approved = Boolean(user.external && user.external.includes(calendar_id))
-            if (approved) {
                 user = {
                     _id,
                     email,
                     full_name: full_name || 'No name',
                 };
                 recipients.push(user);
-            }
         }
         return recipients;
     }
@@ -301,7 +296,7 @@ export class CalendarController {
                     for (let recipient of recipients) {
                         const email = new EmailModel(recipient.full_name, recipient.email);
                         email.sendUpdateNotification(author.full_name || author.login,
-                            req.calendar.name, JSON.stringify(req.body)
+                            req.calendar.name, req.body
                         );
                     }
                 }

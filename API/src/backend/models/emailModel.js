@@ -22,18 +22,17 @@ export class EmailModel {
         }
     };
 
-    // invitation(sender, calendarName, role, confirm_url) {
-    //     return {
-    //         from: this.__my_mail,
-    //         to: this.recipient_mail,
-    //         subject: "Invitation to join the calendar",
-    //         text: `Dear user ${this.user_name}!\nUser ${sender} invites you to join the calendar "${calendarName}" as` +
-    //             ` the ${role}.\nUse this link to confirm adding a new calendar \n` + confirm_url +
-    //             '\nJust ignore this letter if you dont want to.' +
-    //             '\nIgnore this letter if you are a user of this calendar and your role has been changed.'
-    //
-    //     }
-    // };
+
+    getTime(time) {
+        return new Date(time).toLocaleString('en-GB', {
+            year: 'numeric',
+            month: '2-digit',
+            day: '2-digit',
+            hour: '2-digit',
+            minute: '2-digit',
+            timeZoneName: 'short'   // покажет GMT+02 и т.п.
+        });
+    }
 
     invitation(sender, calendarName, role, confirm_url) {
         return {
@@ -71,20 +70,6 @@ export class EmailModel {
     }
 
 
-
-
-
-    // exclusion(sender, calendarName, confirm_url) {
-    //     return {
-    //         from: this.__my_mail,
-    //         to: this.recipient_mail,
-    //         subject: "Exclusion from the calendar users list",
-    //         text: `Dear user ${this.user_name}!\nUser ${sender} removed` +
-    //             `you from the participants list of the calendar "${calendarName}"` +
-    //             `\nUse this link to remove this calendar from your list \n` + confirm_url
-    //     }
-    // };
-
     exclusion(sender, calendarName) {
         return {
             from: this.__my_mail,
@@ -99,44 +84,30 @@ export class EmailModel {
     }
 
 
-    createNotification(sender, calendarName, text = " NEED ATTRIBUTE NAME ") {
+    createNotification(sender, calendarName, event_obj) {
 
+        const at = this.getTime(event_obj.begin)
         return {
             from: this.__my_mail,
             to: this.recipient_mail,
-            subject: "New Notification",
-            text: `Dear user ${this.user_name}!\nUser ${sender} added new Event "${text}" ` +
-                `to the calendar "${calendarName}"`
-        }
+            subject: `New Event "${event_obj.type}"`,
+            html: `
+            <p>Dear user <b>${this.user_name}</b>!</p>
+            <p>User <b>${sender}</b> added new Event "<b>${event_obj.title}</b>".</p>
+            <p><b>At:</b> ${at}</p>
+            <p><b>Description:</b> ${event_obj.description}</p>
+            <p>To the calendar ${calendarName}</p>
+        `
+        };
 
     }
 
 
-    // createMeeting(sender, event_obj) {
-    //
-    //     return {
-    //         from: this.__my_mail,
-    //         to: this.recipient_mail,
-    //         subject: "New Invitation",
-    //         text: `Dear user ${this.user_name}!\nUser ${sender} invite you on the meeting "${event_obj.title}" ` +
-    //             `\nat ${event_obj.begin}` +
-    //             `\nDescription: ${event_obj.description}` +
-    //             `\nMeeting room:"${event_obj.link || "offline"}"`
-    //     }
-    //
-    // }
 
 
     createMeeting(sender, event_obj) {
 
-        const at = new Date(event_obj.begin).toLocaleString('en-GB', {
-            year: 'numeric',
-            month: '2-digit',
-            day: '2-digit',
-            hour: '2-digit',
-            minute: '2-digit',
-            timeZoneName: 'short'   // покажет GMT+02 и т.п.
-        });
+        const at = this.getTime(event_obj.begin)
 
         // Room
         const room = event_obj.link
@@ -158,7 +129,7 @@ export class EmailModel {
     }
 
 
-    createTimeNotification(calendarName, event_name,  event_text ) {
+    createTimeNotification(calendarName, event_name, event_text) {
 
         return {
             from: this.__my_mail,
@@ -171,27 +142,35 @@ export class EmailModel {
     }
 
 
+    updateNotification(sender, calendarName, event_obj) {
 
-    updateNotification(sender, calendarName, text = " NEED ATTRIBUTE NAME ") {
+
+        const at = this.getTime(event_obj.begin)
         return {
             from: this.__my_mail,
             to: this.recipient_mail,
-            subject: "New Notification",
-            text: `Dear user ${this.user_name}!\nUser ${sender} updated Notification "${text}" ` +
-                `in the calendar "${calendarName}"`
-        }
+            subject: `Update Event "${event_obj.title}"`,
+            html: `
+            <p>Dear user <b>${this.user_name}</b>!</p>
+            <p>User <b>${sender}</b> updated Event "<b>${event_obj.title}</b>".</p>
+            <p><b>At:</b> ${at}</p>
+            <p><b>Description:</b> ${event_obj.description}</p>
+            <p>In the calendar ${calendarName}</p>
+        `
+        };
 
     }
 
 
-    deleteNotification(sender, calendarName, text = " NEED ATTRIBUTE NAME ") {
+    deleteNotification(sender, calendarName, event_obj) {
+        const at = this.getTime(event_obj.begin)
 
         return {
             from: this.__my_mail,
             to: this.recipient_mail,
-            subject: "New Notification",
-            text: `Dear user ${this.user_name}!\nUser ${sender} deleted Notification "${text}" ` +
-                `from the calendar "${calendarName}"`
+            subject: `Notification "${event_obj.title}" deletion`,
+            text: `Dear user ${this.user_name}!\nUser ${sender} deleted Notification "${event_obj.title}" ` +
+                `at ${at} from the calendar "${calendarName}"`
         }
 
     }
@@ -241,8 +220,8 @@ export class EmailModel {
         await this.__send(this.invitation(sender, calendarName, role, confirm_url))
     }
 
-    async sendCreateNotification(sender, calendarName, text) {
-        await this.__send(this.createNotification(sender, calendarName, text))
+    async sendCreateNotification(sender, calendarName, event_obj) {
+        await this.__send(this.createNotification(sender, calendarName, event_obj))
     }
 
     async sendCreateMeeting(sender, event_obj) {
@@ -253,13 +232,13 @@ export class EmailModel {
         await this.__send(this.createTimeNotification(calendarName, event_name, event_text))
     }
 
-    async sendUpdateNotification(sender, calendarName, text) {
-        await this.__send(this.updateNotification(sender, calendarName, text))
+    async sendUpdateNotification(sender, calendarName, event_obj) {
+        await this.__send(this.updateNotification(sender, calendarName, event_obj))
     }
 
 
-    async sendDeleteNotification(sender, calendarName, text) {
-        await this.__send(this.deleteNotification(sender, calendarName, text))
+    async sendDeleteNotification(sender, calendarName, event_obj) {
+        await this.__send(this.deleteNotification(sender, calendarName, event_obj))
     }
 }
 

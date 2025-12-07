@@ -46,8 +46,11 @@ The easiest way to set up MongoDB is using Docker:
 ```bash
 # From the root directory
 npm run start:db_server
+```
+
 
 # Then create database and collections
+```bash
 npm run create:db_collections
 ```
 

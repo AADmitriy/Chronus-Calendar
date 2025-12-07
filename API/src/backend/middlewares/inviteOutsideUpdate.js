@@ -17,6 +17,9 @@ export async function inviteOutsideUpdate(req, res, next) {
     } else {
         outsiders_new = outsiders.filter(outsider => !eventOld.guests_list.includes(outsider))
     }
+    if (!body.link){
+        body["link"] = eventOld.link
+    }
 
     const recipients = await User.findAllArray("_id", outsiders_new);
     if (recipients.length > 0) {
