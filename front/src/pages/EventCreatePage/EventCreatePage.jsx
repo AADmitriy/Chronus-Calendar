@@ -1,38 +1,30 @@
 import styles from "./EventCreatePage.module.css"
 import { useState, useEffect } from "react"
-import ArrangmentIcon from '../../svgs/Arrangment.svg?react';
-import TaskIcon from '../../svgs/Task.svg?react';
-import ReminderIcon from '../../svgs/Reminder.svg?react';
-import ArrowIcon from '../../svgs/Arrow.svg?react';
-import TimeSelector from '../../components/TimeSelector/TimeSelector'
-import DaylongCheckbox from "../../components/DaylongCheckbox/DaylongCheckbox";
-import DateSelector from "../../components/DateSelector/DateSelector";
-import GuestsSelector from "../../components/GuestsSelector/GuestsSelector"
-import GuestDataPreview from "../../components/GuestDataPreview/GuestDataPreview";
-import CalendarSelector from "../../components/CalendarSelector/CalendarSelector";
-import GenerateMeetButton from "../../components/GenerateMeetButton/GenerateMeetButton"
 import { useDispatch, useSelector } from "react-redux";
-
-import { create_event, convert_time_to_backend_format } from "../../utils/backend_connect_functions"
-import { fetchUserCalendars } from "../../store/calendarSlice";
 import { useNavigate } from "react-router-dom"
+
+import ArrangmentIcon from '@/assets/Arrangment.svg?react';
+import TaskIcon from '@/assets/Task.svg?react';
+import ReminderIcon from '@/assets/Reminder.svg?react';
+import ArrowIcon from '@/assets/Arrow.svg?react';
+
+import TimeSelector from '@/components/ui/TimeSelector';
+import LabeledCheckbox from "@/components/ui/LabeledCheckbox";
+import DateSelector from "@/components/ui/DateSelector";
+
+import GuestsSelector from "@/components/common/GuestsSelector"
+import GuestDataPreview from "@/components/common/GuestDataPreview";
+import CalendarSelector from "@/components/common/CalendarSelector";
+import GenerateMeetButton from "@/components/common/GenerateMeetButton"
+
+import { create_event, convert_time_to_backend_format } from "@/utils/backend_connect_functions"
+import { fetchUserCalendars } from "@/store/calendarSlice";
+
 
 export default function EventCreatePage({date = new Date()}) {
     const navigate = useNavigate()
     const dispatch = useDispatch()
     const currentCalendarId = useSelector((state) => state.calendar.currentCalendarId);
-    // const mainCalendarId = useSelector((state) => state.calendar.mainCalendarId);
-    // const internalCalendars = useSelector((state) => state.calendar.internalCalendars);
-    // const externalCalendars = useSelector((state) => state.calendar.externalCalendars);
-
-    // useEffect(() => {
-    //     console.log('[EventCreatePage] Calendars loaded:', {
-    //         mainCalendarId,
-    //         internalCalendars,
-    //         externalCalendars,
-    //         currentCalendarId,
-    //     });
-    // }, [mainCalendarId, internalCalendars, externalCalendars, currentCalendarId]);
 
     useEffect(() => {
         console.log('[DayCalendar] Component mounted, fetching user calendars...');
@@ -202,9 +194,10 @@ export default function EventCreatePage({date = new Date()}) {
                     </div>
                     <div className={styles.daylong_checkbox_wrapper}>
                         {/* checkbox for daylong */}
-                        <DaylongCheckbox
+                        <LabeledCheckbox
                           isChecked={daylongChecked}
                           onDaylongChecked={handleDaylongChecked}
+                          label={"Daylong"}
                         />
                     </div>
                     

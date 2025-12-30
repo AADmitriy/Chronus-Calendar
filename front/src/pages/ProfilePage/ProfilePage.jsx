@@ -1,11 +1,11 @@
 import {useDispatch, useSelector} from "react-redux";
 import styles from "./ProfilePage.module.css"
-import AuthorizedButton from "../../components/Button/AuthorizedButton.jsx";
-import ProfilePhoto from "../../components/FilePicker/FilePicker.jsx";
-import {updateShowAvaPopup} from "../../store/userSlice.js";
+import AuthorizedButton from "@/components/Button/AuthorizedButton.jsx";
+import ProfilePhoto from "./FilePicker";
+import {updateShowAvaPopup} from "@/store/userSlice.js";
 import React, {useEffect, useRef, useState} from "react";
-import {getProfile, updateUser} from "../../apiSevises/users.js";
-import "../../components/RegistrationForm/RegistrationForm.css";
+import {getProfile, updateUser} from "@/apiSevises/users.js";
+import "@/features/Auth/RegistrationForm/RegistrationForm.css";
 
 
 export default function ProfilePage() {

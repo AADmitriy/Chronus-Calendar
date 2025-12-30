@@ -115,11 +115,9 @@ export class AuthController {
         }
 
         const newUser = new User(user_info.user_info);
-        for (const key in newUser) {
-            if (["expires", "code"].includes(key)) {
-                delete newUser[key];
-            }
-        }
+        
+        ["expires", "code"].forEach(k => delete newUser[k]);
+
         newUser.password = await bcrypt.hash(newUser.password, saltRounds);
         let main_calendar = null;
         try {

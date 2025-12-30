@@ -1,0 +1,84 @@
+
+import {useDispatch, useSelector} from "react-redux";
+import {useEffect, useState} from "react";
+import {fetchUsers} from "@/store/userSlice.js";
+import Button from "../../Button/Button.jsx";
+import {useNavigate} from "react-router-dom";
+import {logout, showLoginModal} from "@/store/authSlice.js";
+import AuthorizationPopup from "@/features/Auth/AuthorizationPopup";
+import {logoutUser} from "@/apiSevises/authorization.js";
+import {getProfile} from "@/apiSevises/users.js";
+import SlideMenu from "./SlideMenu.jsx";
+import ThemeToggle from "./ThemeToggle.jsx";
+import SnowToggle from "./SnowToggle.jsx";
+import styles from "./Header.module.css";
+
+export default function Header() {
+    const dispatch = useDispatch();
+    const navigate = useNavigate();
+    const loginModal = useSelector(state => state.auth.loginModal);
+    const user = useSelector(state => state.auth.user);
+    const [avatar, setAvatar] = useState("https://avatarfiles.alphacoders.com/377/thumb-1920-377617.png");
+
+    async function logOut() {
+        try {
+            await logoutUser();
+        } catch (err) {
+            console.error(err);
+        } finally {
+            dispatch(logout());
+            navigate("/");
+        }
+    }
+
+    const goToRegistration = () => {
+        navigate(`/registration`);
+    };
+
+    useEffect(() => {
+        dispatch(fetchUsers());
+    }, [dispatch]);
+
+    useEffect(() => {
+        if (user?.avatar) {
+            setAvatar(`/api/upload/${user.avatar}`);
+        } else {
+            setAvatar('https://avatarfiles.alphacoders.com/377/thumb-1920-377617.png');
+        }
+    }, [user]);
+
+    const goToProfile = () => {
+        if (user?._id) {
+            dispatch(getProfile(user._id, "profile/getSuccess"));
+            navigate(`/profile`);
+        } else {
+            dispatch(showLoginModal(true));
+        }
+    }
+
+    return (
+        <header className={styles.header}>
+            <div className={styles.left}>
+                <div className={styles.menu}>
+                    <SlideMenu navigate={navigate}></SlideMenu>
+                </div>
+            </div>
+            <div className={styles.right}>
+                <div className={styles.userSection}>
+                <ThemeToggle />
+                <SnowToggle />
+                <div className={styles.user} onClick={goToProfile}>
+                    <img src={avatar} alt="User avatar" className={styles.avatar}/>
+                    <h5 className={styles.username}>{user ? (user.full_name || user.login || "User") : "Not Authorized"}</h5>
+                </div>
+                <div className={styles.buttons}>
+                    {!user && <Button className={styles.headerButton} onChange={() => dispatch(showLoginModal(true))}>Sign IN</Button>}
+                    {!user && <Button className={styles.headerButton} onChange={goToRegistration}>Sign UP</Button>}
+                    {user && <Button className={styles.headerButton} onChange={logOut}>Sign OUT</Button>}
+                </div>
+                </div>
+            </div>
+            {loginModal && <AuthorizationPopup onClose={() => dispatch(showLoginModal(false))}/>}
+        </header>
+    )
+}

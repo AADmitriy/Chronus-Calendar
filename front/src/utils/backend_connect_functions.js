@@ -1,5 +1,3 @@
-import { calculate_height_and_y } from './slot_position_functions'
-
 import {
     fetchCalendarEvents,
     createNewEvent,
@@ -78,60 +76,6 @@ export function convert_event_to_backend_format(event) {
     return eventData
 }
 
-
-/**
- * Converts backend event (UTC) to frontend format (local time).
- * 
- * Timezone handling:
- * - Input: ISO strings from MongoDB in UTC (GMT+0, e.g., "2024-01-01T08:00:00.000Z")
- * - Process: new Date() automatically converts UTC to user's local timezone
- * - Output: startMinutes/endMinutes in LOCAL timezone (e.g., 10:00 GMT+2)
- * 
- * This ensures events display correctly for users in different timezones.
- */
-export function convert_event_to_frontend_format(event, {calculate_pos=true, log=true}) {
-    const rawStart = event.start_time || event.begin;
-    const rawEnd = event.end_time || event.end;
-
-    // new Date() automatically converts UTC ISO string to local timezone
-    const startTime = new Date(rawStart);
-    const endTime = new Date(rawEnd);
-    
-    // getHours() and getMinutes() return LOCAL timezone values
-    const startMinutes = startTime.getHours() * 60 + startTime.getMinutes();
-    const endMinutes = endTime.getHours() * 60 + endTime.getMinutes();
-    
-    if (log) {
-        console.log('[DayCalendar] Converted event:', event.title, 'time:', startMinutes, '-', endMinutes);
-    }
-
-    const eventMainFields = {
-        // Mongo documents use _id; normalize to id for frontend
-        id: event._id || event.id,
-        backendId: event.originalId || event.id ,
-        originalId: event.originalId || event.id,
-        date: startTime,
-        startMinutes,
-        endMinutes,
-        isPopupOpen: false,
-        header: event.title || "",
-        description: event.description || "",
-        location: event.location || "",
-        calendarId: event.calendarId
-    }
-    
-    if (calculate_pos) {
-        const { y, height } = calculate_height_and_y(startMinutes, endMinutes)
-        
-        return {
-            ...eventMainFields,
-            y,
-            height,
-        };
-    }
-
-    return eventMainFields
-}
 
 export async function update_event(event, dispatch, currentCalendarId) {
     console.log('[update_event] called! currentCalendarId:', currentCalendarId, 
@@ -223,14 +167,6 @@ export async function create_event(event, dispatch, currentCalendarId) {
     }
 }
 
-export function has_rights_to_modify_event(eventCalendarId, internalCalendar, externalCalendars) {
-    const internalCalendarsIds = new Set(internalCalendar.map(cal => cal._id))
-    const editableExternalCalendarsIds = new Set(externalCalendars.filter(
-        cal => (eventCalendarId in cal.editors && cal.editors[eventCalendarId])
-    ).map(cal => cal._id))
-
-    return internalCalendarsIds.has(eventCalendarId) || editableExternalCalendarsIds.has(eventCalendarId)
-}
 
 export function get_calendar_name_by_id(calendar_id, internalCalendars, externalCalendars) {
     const currentCalendar = [...internalCalendars, ...externalCalendars].filter(

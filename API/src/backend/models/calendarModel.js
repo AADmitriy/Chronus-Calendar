@@ -31,10 +31,4 @@ export class Calendar extends Model {
             {$unset: updateObject}
         );
     }
-
-
-
-
-
-
 }

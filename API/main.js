@@ -3,6 +3,8 @@ import cookieParser from "cookie-parser";
 import apiRouter from "./src/backend/routers/apiRouter.js";
 import "./src/backend/cron/notifications.js"
 
+console.log(process.env)
+
 const port = Number(process.env.BACK_PORT);
 const app = express();
 app.use(express.json());

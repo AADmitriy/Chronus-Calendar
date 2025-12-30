@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import "./RegistrationPage.css";
-import RegistrationForm from "../../components/RegistrationForm/RegistrationForm.jsx";
-import ConfirmationForm from "../../components/ConfirmationForm/ConfirmationForm.jsx";
+import RegistrationForm from "@/features/Auth/RegistrationForm/";
+import ConfirmationForm from "@/features/Auth/ConfirmationForm/";
 
 
 

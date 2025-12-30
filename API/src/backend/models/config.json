@@ -1,4 +1,4 @@
 {
-  "url": "mongodb://host.docker.internal:27017",
-  "dbName": "chronus"
+  "url": "mongodb://localhost:27017",
+  "dbName": "mongodb"
 }

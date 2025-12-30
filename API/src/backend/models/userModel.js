@@ -49,8 +49,6 @@ export class User extends Model {
             { $pull: { external: calendarId } },
         )
     }
-
-
 }
 
 

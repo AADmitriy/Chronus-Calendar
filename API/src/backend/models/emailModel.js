@@ -3,6 +3,7 @@ import config from './mailconfig.json' with {type: 'json'};
 
 
 export class EmailModel {
+    __my_mail_host = config.mail_host
     __my_mail = config.mail_login
     __my_mail_pass = config.mail_password;
 
@@ -103,8 +104,6 @@ export class EmailModel {
     }
 
 
-
-
     createMeeting(sender, event_obj) {
 
         const at = this.getTime(event_obj.begin)
@@ -187,7 +186,7 @@ export class EmailModel {
 
     async __send(mailOptions) {
         const transporter = nodemailer.createTransport({
-            host: 'smtp.ukr.net',
+            host: this.__my_mail_host,
             port: 465,
             secure: true,
             auth: {
@@ -235,7 +234,6 @@ export class EmailModel {
     async sendUpdateNotification(sender, calendarName, event_obj) {
         await this.__send(this.updateNotification(sender, calendarName, event_obj))
     }
-
 
     async sendDeleteNotification(sender, calendarName, event_obj) {
         await this.__send(this.deleteNotification(sender, calendarName, event_obj))

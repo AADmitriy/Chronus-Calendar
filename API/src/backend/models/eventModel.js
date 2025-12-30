@@ -48,5 +48,4 @@ export class Event extends Model {
             { $set: { notified: true } }
         );
     }
-
 }

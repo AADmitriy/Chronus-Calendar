@@ -35,13 +35,11 @@ export class Model {
         return db.collection(this.collection);
     }
 
-
     async create() {
         const collection = await this.constructor._set_collection();
         await collection.insertOne(this);
         return this;
     }
-
 
     static async findByUnique(field, val) {
         const collection = await this._set_collection();
@@ -53,13 +51,10 @@ export class Model {
             return await collection.findOne({_id: id});
     }
 
-
-
     static async findAll(field, val) {
         const collection = await this._set_collection();
         return collection.find({[field]: val}).toArray();
     }
-
 
     static async findAllArray(field, valArr) {
         const collection = await this._set_collection();
@@ -67,7 +62,6 @@ export class Model {
             .find({[field]: {$in: valArr}})
             .toArray();
     }
-
 
     async update(id) {
         const collection = await this.constructor._set_collection();
@@ -84,7 +78,4 @@ export class Model {
         const collection = await this._set_collection();
         return await collection.deleteMany({[field]: val});
     }
-
-
-
 }

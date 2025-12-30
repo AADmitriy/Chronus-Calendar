@@ -1,7 +1,7 @@
 import { useState } from "react";
 import "./PasswordRecoveryPage.css";
-import PasswordResetForm from "../../components/PasswordResetForm/PasswordResetForm.jsx";
-import PasswordResetConfirmForm from "../../components/PasswordResetConfirmForm/PasswordResetConfirmForm.jsx";
+import PasswordResetForm from "@/features/Auth/PasswordResetForm";
+import PasswordResetConfirmForm from "@/features/Auth/PasswordResetConfirmForm";
 
 export default function PasswordRecoveryPage() {
     const [step, setStep] = useState("request");
